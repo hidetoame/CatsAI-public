@@ -78,7 +78,7 @@ h2.sec::after{content:"";flex:1;height:1px;background:var(--line)}
 .panel .fobl{font-size:12px;color:var(--mute);margin-bottom:16px}
 .quote{background:var(--soft);border-radius:4px;padding:14px;margin:14px 0}
 .quote .row2{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
-.quote .total{border-top:1px solid #ccc;margin-top:6px;padding-top:10px;font-weight:800;font-size:18px}
+.quote .qg{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:10px 0 2px}.quote .subt{border-top:1px solid #ccc;margin-top:4px;padding-top:6px;font-weight:700}.tag{font-style:normal;font-size:10px;border-radius:99px;padding:0 6px;margin-inline-start:6px;border:1px solid var(--line);background:#fff;color:var(--mute)}.tag.f{color:var(--ok);border-color:#b7dfc2}.tag.e{color:var(--warn);border-color:#f0d5b0}.pr b.mid{font-size:17px}.quote .total{border-top:1px solid #ccc;margin-top:6px;padding-top:10px;font-weight:800;font-size:18px}
 .note{font-size:12px;color:var(--mute);margin-top:8px}
 .note.warn{color:var(--warn)}
 .steps{display:flex;flex-direction:column;gap:6px;margin:10px 0 0;padding:0;list-style:none;font-size:13px}
@@ -188,7 +188,7 @@ en:{
  fuel:"Fuel",gasoline:"Gasoline",doors:"Doors",seats:"Seats",power:"Power",disp:"Displacement",port:"Export port",mods:"Modifications",service:"Service records",odo:"Odometer verified",shaken:"Japanese inspection (shaken) valid until",
  imp:"Import eligibility",imp_ok:"Likely importable",imp_ng:"Not yet importable ({y})",imp_chk:"Check local rules with us",imp_note:"Sample rules for demo only. Final rules must be confirmed with the export partner for your country.",
  agent_warn:"⚠ This country may require a local agent for import. We will guide you through it.",
- vehicle:"Vehicle (FOB)",export_fee:"Export procedures & inland transport",ocean:"Ocean shipping (RoRo) to {d}",total:"Estimated total",transit:"Estimated transit: {d} days. Import duty/taxes at destination are not included.",
+ vehicle:"Vehicle (FOB)",export_fee:"Export procedures & inland transport",ocean:"Ocean shipping (RoRo) to {d}",total:"Estimated total",transit:"Estimated transit: {d} days.",
  st1:"Export deregistration & documents",st2:"Licensed export partner handles shipping",st3:"Tracking from yard to port to arrival",
  request:"Request this car",req_msg:"Demo only: in the real site this starts a request with the seller, with the quote above attached.",
  grade:"Overall grade",ext:"Exterior",int:"Interior",acc:"Accident history",
@@ -197,6 +197,7 @@ en:{
  verified:"Verified seller",spoken:"Languages",stand:"Photo standard met: {n} / {n}",stand_d:"This listing is published only because every required shot is present.",
  orig:"Original (Japanese)",trl:"Translated",machine:"Machine-translated for this demo. The production site uses reviewed translations and a car-term dictionary.",
  back:"Back to cars",
+ q_a:"Vehicle",q_b:"Costs in Japan",q_c:"International shipping",q_d:"Costs in {d}",l_docs:"Export documents & deregistration",l_inland:"Inland transport to port",l_expcust:"Export customs clearance",l_thc:"Port handling in Japan",l_pre:"Pre-shipment inspection (required in this country)",l_freight:"Ocean freight (RoRo)",l_ins:"Marine insurance",l_duty:"Import duty",l_vat:"VAT / sales tax",l_clear:"Port fees & customs broker",l_comp:"Compliance & registration (estimate)",l_deliv:"Delivery from port to you",l_agent:"Local agent fee",sub_port:"Total delivered to {d} port",sub_door:"Estimated total to your door",tag_fix:"Fixed",tag_est:"Estimate",excl:"Not included: optional extras (e.g. extended warranty), road tax and insurance after registration, personal import permits where required.",costnote:"All amounts are sample values for the demo. Real amounts will come from export partners and local customs brokers.",row_port:"Delivered to {d} port",row_door:"Est. to your door",
  origin:"Vehicle type",dom:"Japan domestic model (official dealer)",par:"Parallel import",par_note:"Imported to Japan outside the manufacturer's official channel. Original market shown below.",mkt:"Original market",
  category:"Category",cat_stock:"Stock Model",cat_custom:"Customized Model",cat_restored:"Restored Model",sub_original:"Original",sub_base:"Base Model",sub_general:"General",sub_certified:"Certified",sub_restomod:"Restomod",d_stock_original:"Almost exactly as sold by the official dealer, with no modifications.",d_stock_base:"As sold by the official dealer, with only minor changes such as an audio replacement.",d_custom_general:"The original car with parts added or changed. The modifications are not officially certified.",d_custom_certified:"The original car with parts added or changed. The modifications are certified by the shop that carried them out.",d_restored_original:"Problem areas fully repaired and restored to the original condition. Non-genuine parts may be included.",d_restored_restomod:"Not original: problem areas fully repaired and rebuilt with higher-performance parts, for a more refined, higher-quality vehicle (restomod).",
  c_k:"Concept · Cars",c_h:"Japanese cars you can trust — without seeing them in person.",
@@ -232,7 +233,7 @@ ja:{
  fuel:"燃料",gasoline:"ガソリン",doors:"ドア数",seats:"乗車定員",power:"出力",disp:"排気量",port:"輸出港",mods:"改造内容",service:"整備記録",odo:"走行距離の確認",shaken:"車検の有効期限",
  imp:"輸入の可否",imp_ok:"輸入できる見込み",imp_ng:"まだ輸入できません({y}年〜)",imp_chk:"各国の規制を要確認",imp_note:"デモ用の簡易ルールです。最終的な可否は輸出パートナーが国ごとに確認します。",
  agent_warn:"⚠ この国では現地の代理人が必要な場合があります。手続きをご案内します。",
- vehicle:"車両価格(FOB)",export_fee:"輸出手続き・国内輸送費",ocean:"{d}までの海上輸送(RoRo)",total:"総額目安",transit:"輸送日数の目安:{d}日。到着国の関税・税金は含みません。",
+ vehicle:"車両価格(FOB)",export_fee:"輸出手続き・国内輸送費",ocean:"{d}までの海上輸送(RoRo)",total:"総額目安",transit:"輸送日数の目安:{d}日。",
  st1:"輸出抹消登録・書類",st2:"輸出の専門業者が船積みまで対応",st3:"ヤードから港、到着まで追跡",
  request:"この車を問い合わせる",req_msg:"デモです。実際には、上の見積もりを添えて販売店への問い合わせが始まります。",
  grade:"総合評価",ext:"外装",int:"内装",acc:"事故歴",
@@ -241,6 +242,7 @@ ja:{
  verified:"審査済み販売店",spoken:"対応言語",stand:"写真基準を満たしています:{n} / {n}",stand_d:"必須の写真がすべてそろっているため、この車を掲載しています。",
  orig:"原文(日本語)",trl:"翻訳",machine:"このデモでは機械翻訳です。本番では、確認済みの翻訳と車用語辞書を使います。",
  back:"車の一覧へ",
+ q_a:"車両",q_b:"日本国内の費用",q_c:"国際輸送",q_d:"{d}での費用",l_docs:"輸出書類・抹消登録",l_inland:"港までの国内輸送",l_expcust:"輸出通関",l_thc:"日本の港湾荷役",l_pre:"出荷前検査(この国では必須)",l_freight:"海上輸送(RoRo)",l_ins:"海上保険",l_duty:"輸入関税",l_vat:"付加価値税・消費税",l_clear:"港湾費用・通関業者",l_comp:"適合検査・登録(目安)",l_deliv:"港からお届け先までの輸送",l_agent:"現地代理人の費用",sub_port:"{d}の港までの合計",sub_door:"お届け先までの総額目安",tag_fix:"確定",tag_est:"目安",excl:"含まれないもの:任意のオプション(延長保証など)、登録後の自動車税・保険、必要な場合の個人輸入許可。",costnote:"金額はすべてデモ用のサンプルです。実際の金額は、輸出パートナーと現地の通関業者から取得します。",row_port:"{d}の港まで",row_door:"お届け先まで(目安)",
  origin:"車両区分",dom:"日本国内正規販売車",par:"並行輸入車",par_note:"メーカーの正規ルート以外で日本に輸入された車です。元の仕向け地を併記しています。",mkt:"元の仕向け地",
  category:"状態カテゴリー",cat_stock:"ストックモデル",cat_custom:"カスタマイズモデル",cat_restored:"レストアモデル",sub_original:"オリジナル",sub_base:"ベースモデル",sub_general:"一般",sub_certified:"認定",sub_restomod:"レストモッド",d_stock_original:"正規販売車として売られていた状態から、ほぼそのままの車体です。",d_stock_base:"正規販売車の状態から、オーディオ交換などの軽微な変更のみの車体です。",d_custom_general:"オリジナルの車両にパーツが加わり、手が加えられた車体です。認定は受けていません。",d_custom_certified:"オリジナルの車両にパーツが加わり、手が加えられた車体です。カスタマイズを行ったショップが、その内容を認定しています。",d_restored_original:"問題のあった箇所を完全に直し、オリジナルな状態に復元した車体です。純正以外の部品が含まれる場合があります。",d_restored_restomod:"オリジナルではありません。問題のあった箇所を完全に直し、より性能の高い部品で仕上げて、完成度を高めた車両です(レストモッド)。",
  c_k:"コンセプト · 車",c_h:"実物を見られなくても、信頼して買える日本車。",
@@ -276,7 +278,7 @@ zh:{
  fuel:"燃料",gasoline:"汽油",doors:"车门数",seats:"座位数",power:"功率",disp:"排量",port:"出口港",mods:"改装内容",service:"保养记录",odo:"里程已核实",shaken:"日本车检(shaken)有效期至",
  imp:"进口资格",imp_ok:"预计可以进口",imp_ng:"暂不可进口({y}年起)",imp_chk:"需确认当地法规",imp_note:"仅为演示用的简化规则。最终是否可进口,须由出口合作方按您所在国家确认。",
  agent_warn:"⚠ 该国家进口可能需要当地代理人。我们会为您提供指引。",
- vehicle:"车价(FOB)",export_fee:"出口手续及国内运输",ocean:"到{d}的海运(RoRo)",total:"预计总价",transit:"预计运输时间:{d}天。不含目的地的关税和税费。",
+ vehicle:"车价(FOB)",export_fee:"出口手续及国内运输",ocean:"到{d}的海运(RoRo)",total:"预计总价",transit:"预计运输时间:{d}天。",
  st1:"出口注销登记及文件",st2:"由持牌出口合作方负责装运",st3:"从堆场到港口到抵达全程追踪",
  request:"咨询这辆车",req_msg:"仅为演示:实际网站将附上上方报价,向卖家发起咨询。",
  grade:"综合评分",ext:"外观",int:"内饰",acc:"事故记录",
@@ -285,6 +287,7 @@ zh:{
  verified:"已审核卖家",spoken:"服务语言",stand:"已满足照片标准:{n} / {n}",stand_d:"必需照片全部齐全,因此才予以上架。",
  orig:"原文(日语)",trl:"译文",machine:"本演示使用机器翻译。正式网站将使用经审校的翻译和汽车术语词典。",
  back:"返回车辆列表",
+ q_a:"车辆",q_b:"日本国内费用",q_c:"国际运输",q_d:"{d}的费用",l_docs:"出口文件及注销登记",l_inland:"运至港口的国内运输",l_expcust:"出口报关",l_thc:"日本港口装卸",l_pre:"装运前检验(该国必需)",l_freight:"海运(RoRo)",l_ins:"海运保险",l_duty:"进口关税",l_vat:"增值税/销售税",l_clear:"港口费用及报关代理",l_comp:"合规检测及注册(估算)",l_deliv:"港口至您手中的运输",l_agent:"当地代理人费用",sub_port:"到{d}港口的合计",sub_door:"送到您手中的预计总价",tag_fix:"固定",tag_est:"估算",excl:"不包含:可选项目(如延长保修)、注册后的车辆税和保险、需要时的个人进口许可。",costnote:"所有金额均为演示用的示例值。实际金额将来自出口合作方和当地报关代理。",row_port:"到{d}港口",row_door:"送到您手中(估算)",
  origin:"车辆类型",dom:"日本国内正规销售车",par:"平行进口车",par_note:"通过厂商官方渠道以外进口到日本的车辆,并标注原销售市场。",mkt:"原销售市场",
  category:"状态类别",cat_stock:"原厂车型",cat_custom:"改装车型",cat_restored:"复原车型",sub_original:"原版",sub_base:"基础车型",sub_general:"一般",sub_certified:"认证",sub_restomod:"复原改装(Restomod)",d_stock_original:"与官方销售时的状态几乎完全相同,未经改装。",d_stock_base:"与官方销售时的状态相同,仅有更换音响等轻微改动。",d_custom_general:"在原版车辆上加装或改动了部件,改装内容未经认证。",d_custom_certified:"在原版车辆上加装或改动了部件。改装内容由实施改装的店铺认证。",d_restored_original:"有问题的部位已被彻底修复,并复原到原版状态。可能包含非原厂部件。",d_restored_restomod:"非原版:有问题的部位已被彻底修复,并采用性能更高的部件重新打造,是完成度更高的车辆(复原改装)。",
  c_k:"理念 · 汽车",c_h:"即使看不到实车,也能放心购买的日本车。",
@@ -320,7 +323,7 @@ ko:{
  fuel:"연료",gasoline:"가솔린",doors:"도어 수",seats:"승차 정원",power:"출력",disp:"배기량",port:"수출항",mods:"개조 내용",service:"정비 기록",odo:"주행거리 확인",shaken:"일본 차검(샤켄) 유효기간",
  imp:"수입 가능 여부",imp_ok:"수입 가능 예상",imp_ng:"아직 수입 불가({y}년부터)",imp_chk:"현지 규정 확인 필요",imp_note:"데모용 간이 규칙입니다. 최종 가능 여부는 수출 파트너가 국가별로 확인합니다.",
  agent_warn:"⚠ 이 국가는 수입 시 현지 대리인이 필요할 수 있습니다. 절차를 안내해 드립니다.",
- vehicle:"차량 가격(FOB)",export_fee:"수출 절차 및 국내 운송",ocean:"{d}까지 해상 운송(RoRo)",total:"예상 총액",transit:"예상 운송 기간: {d}일. 도착지의 관세·세금은 포함되지 않습니다.",
+ vehicle:"차량 가격(FOB)",export_fee:"수출 절차 및 국내 운송",ocean:"{d}까지 해상 운송(RoRo)",total:"예상 총액",transit:"예상 운송 기간: {d}일.",
  st1:"수출 말소 등록 및 서류",st2:"면허를 가진 수출 파트너가 선적 담당",st3:"야적장에서 항구, 도착까지 추적",
  request:"이 차량 문의하기",req_msg:"데모입니다. 실제 사이트에서는 위 견적을 첨부해 판매자에게 문의가 시작됩니다.",
  grade:"종합 평가",ext:"외관",int:"실내",acc:"사고 이력",
@@ -329,6 +332,7 @@ ko:{
  verified:"검증된 판매자",spoken:"지원 언어",stand:"사진 기준 충족: {n} / {n}",stand_d:"필수 사진이 모두 갖춰져 있어 이 차량을 게시했습니다.",
  orig:"원문(일본어)",trl:"번역",machine:"이 데모는 기계 번역을 사용합니다. 실제 사이트는 검수된 번역과 자동차 용어 사전을 사용합니다.",
  back:"차량 목록으로",
+ q_a:"차량",q_b:"일본 내 비용",q_c:"국제 운송",q_d:"{d} 내 비용",l_docs:"수출 서류 및 말소 등록",l_inland:"항구까지 국내 운송",l_expcust:"수출 통관",l_thc:"일본 항만 하역",l_pre:"선적 전 검사(이 국가에서 필수)",l_freight:"해상 운송(RoRo)",l_ins:"해상 보험",l_duty:"수입 관세",l_vat:"부가세/판매세",l_clear:"항만 비용 및 통관 업체",l_comp:"적합 검사 및 등록(예상)",l_deliv:"항구에서 고객님까지 배송",l_agent:"현지 대리인 비용",sub_port:"{d} 항구까지 합계",sub_door:"고객님께 도착하기까지 예상 총액",tag_fix:"확정",tag_est:"예상",excl:"포함되지 않음: 선택 옵션(연장 보증 등), 등록 후 자동차세·보험, 필요 시 개인 수입 허가.",costnote:"모든 금액은 데모용 샘플입니다. 실제 금액은 수출 파트너와 현지 통관 업체에서 받습니다.",row_port:"{d} 항구까지",row_door:"고객님께 도착(예상)",
  origin:"차량 구분",dom:"일본 내수 정규 판매차",par:"병행수입차",par_note:"제조사 공식 경로가 아닌 방법으로 일본에 수입된 차량입니다. 원래 판매 시장을 함께 표시합니다.",mkt:"원래 판매 시장",
  category:"상태 분류",cat_stock:"스톡 모델",cat_custom:"커스터마이즈 모델",cat_restored:"레스토어 모델",sub_original:"오리지널",sub_base:"베이스 모델",sub_general:"일반",sub_certified:"인증",sub_restomod:"레스토모드",d_stock_original:"정규 판매 당시의 상태 그대로인 차량입니다. 개조는 없습니다.",d_stock_base:"정규 판매 당시의 상태에서 오디오 교체 정도의 경미한 변경만 있는 차량입니다.",d_custom_general:"오리지널 차량에 부품을 추가하거나 변경한 차량입니다. 개조 내용은 인증을 받지 않았습니다.",d_custom_certified:"오리지널 차량에 부품을 추가하거나 변경한 차량입니다. 커스터마이즈를 진행한 숍이 그 내용을 인증합니다.",d_restored_original:"문제가 있던 부분을 완전히 수리해 오리지널 상태로 복원한 차량입니다. 비순정 부품이 포함될 수 있습니다.",d_restored_restomod:"오리지널이 아닙니다. 문제가 있던 부분을 완전히 수리하고, 성능이 더 높은 부품으로 완성도를 끌어올린 차량입니다(레스토모드).",
  c_k:"컨셉 · 자동차",c_h:"직접 보지 않고도 믿고 살 수 있는 일본 자동차.",
@@ -364,7 +368,7 @@ es:{
  fuel:"Combustible",gasoline:"Gasolina",doors:"Puertas",seats:"Plazas",power:"Potencia",disp:"Cilindrada",port:"Puerto de exportación",mods:"Modificaciones",service:"Historial de mantenimiento",odo:"Kilometraje verificado",shaken:"Inspección japonesa (shaken) válida hasta",
  imp:"Elegibilidad de importación",imp_ok:"Probablemente importable",imp_ng:"Aún no importable ({y})",imp_chk:"Consulte la normativa local con nosotros",imp_note:"Reglas simplificadas solo para la demo. La normativa definitiva debe confirmarla el socio de exportación para su país.",
  agent_warn:"⚠ Este país puede exigir un agente local para la importación. Le guiaremos en el proceso.",
- vehicle:"Vehículo (FOB)",export_fee:"Trámites de exportación y transporte interno",ocean:"Transporte marítimo (RoRo) a {d}",total:"Total estimado",transit:"Tránsito estimado: {d} días. No incluye aranceles ni impuestos en destino.",
+ vehicle:"Vehículo (FOB)",export_fee:"Trámites de exportación y transporte interno",ocean:"Transporte marítimo (RoRo) a {d}",total:"Total estimado",transit:"Tránsito estimado: {d} días.",
  st1:"Baja para exportación y documentos",st2:"Un socio de exportación autorizado gestiona el envío",st3:"Seguimiento del depósito al puerto y a la llegada",
  request:"Solicitar este coche",req_msg:"Solo demo: en el sitio real esto inicia una solicitud al vendedor con el presupuesto adjunto.",
  grade:"Calificación general",ext:"Exterior",int:"Interior",acc:"Historial de accidentes",
@@ -373,6 +377,7 @@ es:{
  verified:"Vendedor verificado",spoken:"Idiomas",stand:"Estándar de fotos cumplido: {n} / {n}",stand_d:"Este anuncio solo se publica porque están todas las fotos obligatorias.",
  orig:"Original (japonés)",trl:"Traducción",machine:"Traducción automática solo para esta demo. El sitio real usa traducciones revisadas y un diccionario de términos de automoción.",
  back:"Volver a coches",
+ q_a:"Vehículo",q_b:"Costes en Japón",q_c:"Transporte internacional",q_d:"Costes en {d}",l_docs:"Documentos de exportación y baja",l_inland:"Transporte interno al puerto",l_expcust:"Despacho de aduana de exportación",l_thc:"Manipulación portuaria en Japón",l_pre:"Inspección previa al embarque (obligatoria en este país)",l_freight:"Flete marítimo (RoRo)",l_ins:"Seguro marítimo",l_duty:"Arancel de importación",l_vat:"IVA / impuesto sobre ventas",l_clear:"Tasas portuarias y agente de aduanas",l_comp:"Homologación y matriculación (estimado)",l_deliv:"Entrega del puerto a su domicilio",l_agent:"Honorarios del agente local",sub_port:"Total entregado en el puerto de {d}",sub_door:"Total estimado hasta su puerta",tag_fix:"Fijo",tag_est:"Estimado",excl:"No incluido: extras opcionales (p. ej., garantía ampliada), impuesto de circulación y seguro tras la matriculación, permisos de importación personal cuando se exijan.",costnote:"Todos los importes son valores de ejemplo para la demo. Los importes reales los facilitarán los socios de exportación y los agentes de aduanas locales.",row_port:"Hasta el puerto de {d}",row_door:"Hasta su puerta (est.)",
  origin:"Tipo de vehículo",dom:"Modelo oficial del mercado japonés",par:"Importación paralela",par_note:"Importado a Japón fuera del canal oficial del fabricante. Se indica el mercado de origen.",mkt:"Mercado de origen",
  category:"Categoría",cat_stock:"Modelo de serie (Stock)",cat_custom:"Modelo personalizado",cat_restored:"Modelo restaurado",sub_original:"Original",sub_base:"Modelo base",sub_general:"General",sub_certified:"Certificado",sub_restomod:"Restomod",d_stock_original:"Casi exactamente como lo vendió el concesionario oficial, sin modificaciones.",d_stock_base:"Como lo vendió el concesionario oficial, con solo cambios menores, como sustituir el equipo de audio.",d_custom_general:"El coche original con piezas añadidas o cambiadas. Las modificaciones no están certificadas.",d_custom_certified:"El coche original con piezas añadidas o cambiadas. Las modificaciones las certifica el taller que las realizó.",d_restored_original:"Zonas con problemas reparadas por completo y restauradas a su estado original. Puede incluir piezas no originales.",d_restored_restomod:"No es original: zonas con problemas reparadas por completo y reconstruidas con piezas de mayor rendimiento, para un vehículo más refinado y de mayor calidad (restomod).",
  c_k:"Concepto · Coches",c_h:"Coches japoneses en los que puede confiar, sin verlos en persona.",
@@ -408,7 +413,7 @@ ar:{
  fuel:"الوقود",gasoline:"بنزين",doors:"الأبواب",seats:"المقاعد",power:"القدرة",disp:"سعة المحرك",port:"ميناء التصدير",mods:"التعديلات",service:"سجل الصيانة",odo:"تم التحقق من العداد",shaken:"الفحص الياباني (شاكن) ساري حتى",
  imp:"أهلية الاستيراد",imp_ok:"يُحتمل استيرادها",imp_ng:"غير قابلة للاستيراد بعد ({y})",imp_chk:"يلزم التحقق من اللوائح المحلية",imp_note:"قواعد مبسّطة للعرض التجريبي فقط. يجب أن يؤكد شريك التصدير القواعد النهائية لبلدك.",
  agent_warn:"⚠ قد تتطلب هذه الدولة وكيلًا محليًا للاستيراد. سنرشدك خلال الإجراءات.",
- vehicle:"السيارة (FOB)",export_fee:"إجراءات التصدير والنقل الداخلي",ocean:"الشحن البحري (RoRo) إلى {d}",total:"الإجمالي التقديري",transit:"مدة النقل المتوقعة: {d} يومًا. لا تشمل الرسوم الجمركية والضرائب في بلد الوصول.",
+ vehicle:"السيارة (FOB)",export_fee:"إجراءات التصدير والنقل الداخلي",ocean:"الشحن البحري (RoRo) إلى {d}",total:"الإجمالي التقديري",transit:"مدة النقل المتوقعة: {d} يومًا.",
  st1:"إلغاء التسجيل للتصدير والمستندات",st2:"شريك تصدير مرخّص يتولى الشحن",st3:"تتبّع من الساحة إلى الميناء حتى الوصول",
  request:"اطلب هذه السيارة",req_msg:"عرض تجريبي فقط: في الموقع الحقيقي يبدأ هذا طلبًا إلى البائع مرفقًا به العرض أعلاه.",
  grade:"التقييم العام",ext:"الخارج",int:"الداخل",acc:"سجل الحوادث",
@@ -417,6 +422,7 @@ ar:{
  verified:"بائع موثّق",spoken:"اللغات",stand:"تم استيفاء معيار الصور: {n} / {n}",stand_d:"لا تُنشر هذه السيارة إلا لأن جميع الصور المطلوبة موجودة.",
  orig:"النص الأصلي (ياباني)",trl:"الترجمة",machine:"ترجمة آلية لهذا العرض فقط. يستخدم الموقع الحقيقي ترجمات مراجَعة وقاموس مصطلحات السيارات.",
  back:"العودة إلى السيارات",
+ q_a:"السيارة",q_b:"التكاليف داخل اليابان",q_c:"الشحن الدولي",q_d:"التكاليف في {d}",l_docs:"مستندات التصدير وإلغاء التسجيل",l_inland:"النقل الداخلي إلى الميناء",l_expcust:"التخليص الجمركي للتصدير",l_thc:"مناولة الميناء في اليابان",l_pre:"الفحص قبل الشحن (إلزامي في هذا البلد)",l_freight:"الشحن البحري (RoRo)",l_ins:"التأمين البحري",l_duty:"رسوم الاستيراد الجمركية",l_vat:"ضريبة القيمة المضافة / المبيعات",l_clear:"رسوم الميناء ومخلّص الجمارك",l_comp:"الفحص والتسجيل (تقديري)",l_deliv:"التوصيل من الميناء إليك",l_agent:"أتعاب الوكيل المحلي",sub_port:"الإجمالي حتى ميناء {d}",sub_door:"الإجمالي التقديري حتى باب منزلك",tag_fix:"ثابت",tag_est:"تقديري",excl:"غير مشمول: الإضافات الاختيارية (مثل الضمان الممتد)، ورسوم السيارة والتأمين بعد التسجيل، وتصاريح الاستيراد الشخصية عند الاقتضاء.",costnote:"جميع المبالغ قيم تجريبية للعرض فقط. ستأتي المبالغ الفعلية من شركاء التصدير ومخلّصي الجمارك المحليين.",row_port:"حتى ميناء {d}",row_door:"حتى بابك (تقديري)",
  origin:"نوع السيارة",dom:"سيارة رسمية مباعة في السوق الياباني",par:"استيراد موازٍ",par_note:"سيارة استُوردت إلى اليابان من خارج القناة الرسمية للمصنّع. يُذكر السوق الأصلي.",mkt:"السوق الأصلي",
  category:"الفئة",cat_stock:"طراز أصلي (Stock)",cat_custom:"طراز معدّل",cat_restored:"طراز مُرمَّم",sub_original:"أصلي",sub_base:"الطراز الأساسي",sub_general:"عام",sub_certified:"معتمد",sub_restomod:"ريستومود",d_stock_original:"تقريبًا كما بيعت لدى الوكيل الرسمي، دون أي تعديل.",d_stock_base:"كما بيعت لدى الوكيل الرسمي، مع تغييرات طفيفة فقط مثل استبدال نظام الصوت.",d_custom_general:"السيارة الأصلية مع قطع مضافة أو مبدّلة. التعديلات غير معتمدة.",d_custom_certified:"السيارة الأصلية مع قطع مضافة أو مبدّلة. تعتمد الورشة التي نفّذت التعديلات هذه التعديلات.",d_restored_original:"تم إصلاح المواضع المتضررة بالكامل وترميمها إلى الحالة الأصلية. وقد تشمل قطعًا غير أصلية.",d_restored_restomod:"ليست أصلية: تم إصلاح المواضع المتضررة بالكامل وإعادة بنائها بقطع أعلى أداءً، للحصول على مركبة أكثر إتقانًا وجودة (ريستومود).",
  c_k:"الفكرة · السيارات",c_h:"سيارات يابانية يمكنك الوثوق بها دون رؤيتها شخصيًا.",
@@ -471,15 +477,15 @@ const MODNOTE={"jdm-003":"Full restoration to original condition (engine, body, 
 CARS.forEach(c=>{c.steer=c.steer||"RHD";c.origin=c.origin||"domestic";[c.cat,c.sub]=CAT[c.id];if(MODNOTE[c.id])c.modlist=MODNOTE[c.id];});
 const catLabel=c=>t("cat_"+c.cat)+" · "+t("sub_"+c.sub);
 const DEST={
- "United States":{roro:2150,exp:690,agent:false,days:"35–50",rule:{type:"age",years:25}},
- "United Kingdom":{roro:2480,exp:690,agent:false,days:"45–60",rule:{type:"check"}},
- "Australia":{roro:1820,exp:690,agent:true,days:"30–45",rule:{type:"age",years:25}},
- "New Zealand":{roro:1650,exp:690,agent:false,days:"30–40",rule:{type:"ok"}},
- "Germany":{roro:2390,exp:690,agent:false,days:"45–60",rule:{type:"check"}},
- "United Arab Emirates":{roro:1480,exp:690,agent:true,days:"25–35",rule:{type:"check"}},
- "Thailand":{roro:1190,exp:690,agent:true,days:"15–25",rule:{type:"check"}},
- "Canada":{roro:2250,exp:690,agent:false,days:"40–55",rule:{type:"age",years:15}}
-};
+ "United States":{roro:2150,agent:false,days:"35–50",rule:{type:"age",years:25},duty:.025,vat:0,clear:450,comp:800,deliv:600,pre:false,agentFee:0},
+ "United Kingdom":{roro:2480,agent:false,days:"45–60",rule:{type:"check"},duty:.10,vat:.20,clear:520,comp:900,deliv:450,pre:false,agentFee:0},
+ "Australia":{roro:1820,agent:true,days:"30–45",rule:{type:"age",years:25},duty:.05,vat:.10,clear:480,comp:1500,deliv:500,pre:false,agentFee:400},
+ "New Zealand":{roro:1650,agent:false,days:"30–40",rule:{type:"ok"},duty:0,vat:.15,clear:420,comp:700,deliv:400,pre:false,agentFee:0},
+ "Germany":{roro:2390,agent:false,days:"45–60",rule:{type:"check"},duty:.10,vat:.19,clear:500,comp:1100,deliv:650,pre:false,agentFee:0},
+ "United Arab Emirates":{roro:1480,agent:true,days:"25–35",rule:{type:"check"},duty:.05,vat:.05,clear:380,comp:600,deliv:300,pre:true,agentFee:350},
+ "Thailand":{roro:1190,agent:true,days:"15–25",rule:{type:"check"},duty:.60,vat:.07,clear:400,comp:700,deliv:250,pre:true,agentFee:300},
+ "Canada":{roro:2250,agent:false,days:"40–55",rule:{type:"age",years:15},duty:.061,vat:.05,clear:480,comp:500,deliv:700,pre:false,agentFee:0}
+}; /* all cost values are SAMPLE numbers for the demo */
 /* simplified demo import rules: ok / ng / check */
 function importStatus(car,dest){
  const r=DEST[dest].rule;
@@ -489,7 +495,23 @@ function importStatus(car,dest){
 }
 const destSaved=()=>localStorage.getItem("av_dest")||"United States";
 const setDest=d=>localStorage.setItem("av_dest",d);
-const total=(c,d)=>c.fob+DEST[d].exp+DEST[d].roro;
+/* cost model: A vehicle / B Japan-side / C international / D destination */
+function costs(c,dn){
+ const d=DEST[dn];
+ const B=[["l_docs",150],["l_inland",240],["l_expcust",120],["l_thc",180]];
+ if(d.pre)B.push(["l_pre",180]);
+ const ins=Math.max(100,Math.round(c.fob*0.012));
+ const C=[["l_freight",d.roro],["l_ins",ins]];
+ const sum=a=>a.reduce((x,y)=>x+y[1],0);
+ const port=c.fob+sum(B)+sum(C);
+ const cif=c.fob+d.roro+ins;
+ const duty=Math.round(cif*d.duty),vat=Math.round((cif+duty)*d.vat);
+ const D=[["l_duty",duty],["l_vat",vat],["l_clear",d.clear],["l_comp",d.comp],["l_deliv",d.deliv]];
+ if(d.agent)D.push(["l_agent",d.agentFee]);
+ const Df=D.filter(x=>x[1]>0);
+ return{B,C,D:Df,port,door:port+sum(Df)};
+}
+const total=(c,d)=>costs(c,d).port;
 
 /* ---------------- placeholder photo ---------------- */
 function photo(car,i){
@@ -600,7 +622,7 @@ function row(c,dest){
    <div class="kv">${kv(t("year"),c.year)}${kv(t("mileage"),kmf(c.km))}${kv(t("repair"),c.repair?t("yes"):t("none"))}${kv(t("engine"),c.cc.toLocaleString("en-US")+" cc")}
     ${kv(t("trans"),t(c.trans))}${kv(t("drive"),tm("dr",c.drive))}${kv(t("steer"),c.steer)}${kv(t("color"),tm("col",c.color))}${kv(t("loc"),c.pref)}${kv(t("owners"),c.owners)}</div>
   </div>
-  <div class="pr"><span>${t("fob")}</span><b>${fmt(c.fob)}</b><span>${t("est_total",{d:dest})}</span><b class="tot">${fmt(total(c,dest))}</b><i class="btn sm">${t("view")}</i></div>
+  <div class="pr"><span>${t("fob")}</span><b>${fmt(c.fob)}</b><span>${t("row_port",{d:dest})}</span><b class="mid">${fmt(costs(c,dest).port)}</b><span>${t("row_door")}</span><b class="tot">${fmt(costs(c,dest).door)}</b><i class="btn sm">${t("view")}</i></div>
  </a>`;
 }
 
@@ -658,11 +680,15 @@ function detail(id){
  document.querySelector(".nav.prev").onclick=()=>step(-1);document.querySelector(".nav.next").onclick=()=>step(1);
  window.onkeydown=e=>{if(!location.hash.startsWith("#/cars/"))return;if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);};
  const q=()=>{const dn=$("#dest").value,d=DEST[dn];setDest(dn);
-  $("#quote").innerHTML=`<div class="row2"><span>${t("vehicle")}</span><span>${fmt(c.fob)}</span></div>
-   <div class="row2"><span>${t("export_fee")}</span><span>${fmt(d.exp)}</span></div>
-   <div class="row2"><span>${t("ocean",{d:dn})}</span><span>${fmt(d.roro)}</span></div>
-   <div class="row2 total"><span>${t("total")}</span><span>${fmt(total(c,dn))}</span></div>
+  const k=costs(c,dn),L=(key,v,tag)=>`<div class="row2"><span>${t(key)}<i class="tag ${tag}">${t("tag_"+(tag==="f"?"fix":"est"))}</i></span><span>${fmt(v)}</span></div>`;
+  $("#quote").innerHTML=`<div class="qg">${t("q_a")}</div>${L("vehicle",c.fob,"f").replace(/<i class="tag f">[^<]*<\/i>/,"").replace(t("vehicle"),t("fob"))}
+   <div class="qg">${t("q_b")}</div>${k.B.map(x=>L(x[0],x[1],"f")).join("")}
+   <div class="qg">${t("q_c")}</div>${k.C.map(x=>L(x[0],x[1],"f")).join("")}
+   <div class="row2 subt"><span>${t("sub_port",{d:dn})}</span><span>${fmt(k.port)}</span></div>
+   <div class="qg">${t("q_d",{d:dn})}</div>${k.D.map(x=>L(x[0],x[1],"e")).join("")}
+   <div class="row2 total"><span>${t("sub_door")}</span><span>${fmt(k.door)}</span></div>
    <div class="note">${t("transit",{d:d.days})}</div>${d.agent?`<div class="note warn">${t("agent_warn")}</div>`:""}
+   <div class="note">${t("excl")}</div><div class="note">${t("costnote")}</div>
    <ul class="steps"><li>${t("st1")}</li><li>${t("st2")}</li><li>${t("st3")}</li></ul>`;
   $("#ovs").innerHTML=tr(t("imp")+" — "+dn,impBadge(c,dn))+tr(t("steer"),c.steer==="LHD"?t("lhd"):t("rhd"))+tr(t("odo"),t("yes"))+tr(t("shaken"),c.shaken);};
  $("#dest").onchange=q;q();paint();
