@@ -116,7 +116,7 @@ nav.main a{font-size:14px}nav.main a.minor{font-weight:500}
 .pagehead{padding:48px 0 8px}.pagehead h1{font-size:36px;margin:0 0 8px}.pagehead p{color:var(--mute);max-width:660px;margin:0}
 
 #langsel{width:auto;padding:6px 8px;font-size:13px;margin-inline-start:6px}
-.badge.origin{background:var(--ink);color:#fff;border-color:var(--ink)}.badge.bad{color:#b00020;border-color:#f0b8c0;background:#fdf1f3}.badge.warn{color:var(--warn);border-color:#f0d5b0;background:#fff8ee}
+.badge.cat-stock{border-color:#bbb;color:#222}.badge.cat-custom{border-color:#c9b6f0;color:#5b2fb3;background:#f6f1ff}.badge.cat-restored{border-color:#f0d5b0;color:#8a4b00;background:#fff8ee}.badge.origin{background:var(--ink);color:#fff;border-color:var(--ink)}.badge.bad{color:#b00020;border-color:#f0b8c0;background:#fdf1f3}.badge.warn{color:var(--warn);border-color:#f0d5b0;background:#fff8ee}
 .row{display:grid;grid-template-columns:240px 1fr 200px;gap:18px;border:1px solid var(--line);border-radius:4px;padding:14px;margin-bottom:16px;background:#fff;transition:box-shadow .15s}
 .row:hover{box-shadow:0 8px 24px #0001}
 .row>img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:2px}
@@ -198,6 +198,7 @@ en:{
  orig:"Original (Japanese)",trl:"Translated",machine:"Machine-translated for this demo. The production site uses reviewed translations and a car-term dictionary.",
  back:"Back to cars",
  origin:"Vehicle type",dom:"Japan domestic model (official dealer)",par:"Parallel import",par_note:"Imported to Japan outside the manufacturer's official channel. Original market shown below.",mkt:"Original market",
+ category:"Category",cat_stock:"Stock Model",cat_custom:"Customized Model",cat_restored:"Restored Model",sub_original:"Original",sub_base:"Base Model",sub_general:"General",sub_certified:"Certified",sub_restomod:"Restomod",d_stock_original:"Almost exactly as sold by the official dealer, with no modifications.",d_stock_base:"As sold by the official dealer, with only minor changes such as an audio replacement.",d_custom_general:"The original car with parts added or changed. The modifications are not officially certified.",d_custom_certified:"The original car with parts added or changed, and the modifications are certified.",d_restored_original:"Problem areas fully repaired, using genuine (OEM) parts.",d_restored_restomod:"Problem areas fully repaired, with some non-original parts used (restomod).",
  c_k:"Concept · Cars",c_h:"Japanese cars you can trust — without seeing them in person.",
  c_p1:"Buying a car from another country is a leap of faith. AUTOVILLE exists to remove that leap. Every car comes from a verified Japanese dealer or tuning shop, and you deal with the seller directly — no brokers who buy at auction and resell to you at a markup.",
  c_p2:"We show you what a car really is: many real photos, the inspection report, and the full cost to your country. When we can't show something clearly, we don't list the car.",
@@ -241,6 +242,7 @@ ja:{
  orig:"原文(日本語)",trl:"翻訳",machine:"このデモでは機械翻訳です。本番では、確認済みの翻訳と車用語辞書を使います。",
  back:"車の一覧へ",
  origin:"車両区分",dom:"日本国内正規販売車",par:"並行輸入車",par_note:"メーカーの正規ルート以外で日本に輸入された車です。元の仕向け地を併記しています。",mkt:"元の仕向け地",
+ category:"状態カテゴリー",cat_stock:"ストックモデル",cat_custom:"カスタマイズモデル",cat_restored:"レストアモデル",sub_original:"オリジナル",sub_base:"ベースモデル",sub_general:"一般",sub_certified:"認定",sub_restomod:"レストモッド",d_stock_original:"正規販売車として売られていた状態から、ほぼそのままの車体です。",d_stock_base:"正規販売車の状態から、オーディオ交換などの軽微な変更のみの車体です。",d_custom_general:"オリジナルの車両にパーツが加わり、手が加えられた車体です。認定は受けていません。",d_custom_certified:"オリジナルの車両にパーツが加わり、手が加えられた車体で、その内容は認定を受けています。",d_restored_original:"問題のあった箇所を完全に直した車体です。純正部品を使って修復しています。",d_restored_restomod:"問題のあった箇所を完全に直した車体です。純正以外の部品も使って修復しています(レストモッド)。",
  c_k:"コンセプト · 車",c_h:"実物を見られなくても、信頼して買える日本車。",
  c_p1:"海外から車を買うのは、不安の大きな決断です。AUTOVILLE はその不安をなくすために作りました。すべての車は審査済みの日本の販売店・チューニングショップのもので、販売店から直接購入できます。オークションで仕入れて上乗せして売るブローカーは介しません。",
  c_p2:"車の本当の姿をお見せします。多くの実車写真、検査表、そしてお住まいの国までの総額。はっきり示せないものがある車は、掲載しません。",
@@ -284,6 +286,7 @@ zh:{
  orig:"原文(日语)",trl:"译文",machine:"本演示使用机器翻译。正式网站将使用经审校的翻译和汽车术语词典。",
  back:"返回车辆列表",
  origin:"车辆类型",dom:"日本国内正规销售车",par:"平行进口车",par_note:"通过厂商官方渠道以外进口到日本的车辆,并标注原销售市场。",mkt:"原销售市场",
+ category:"状态类别",cat_stock:"原厂车型",cat_custom:"改装车型",cat_restored:"复原车型",sub_original:"原版",sub_base:"基础车型",sub_general:"一般",sub_certified:"认证",sub_restomod:"复原改装(Restomod)",d_stock_original:"与官方销售时的状态几乎完全相同,未经改装。",d_stock_base:"与官方销售时的状态相同,仅有更换音响等轻微改动。",d_custom_general:"在原版车辆上加装或改动了部件,改装内容未经认证。",d_custom_certified:"在原版车辆上加装或改动了部件,且改装内容已获认证。",d_restored_original:"有问题的部位已被彻底修复,使用了原厂部件。",d_restored_restomod:"有问题的部位已被彻底修复,部分使用了非原厂部件(复原改装)。",
  c_k:"理念 · 汽车",c_h:"即使看不到实车,也能放心购买的日本车。",
  c_p1:"跨国买车需要很大的信任。AUTOVILLE 就是为了消除这种担忧而存在。所有车辆都来自经过审核的日本经销商或改装店,您直接与卖家交易——没有在拍卖会买进再加价转卖的中间商。",
  c_p2:"我们让您看到车辆的真实状况:大量实拍照片、检测报告,以及到您所在国家的总费用。如果无法清楚展示,我们就不上架这辆车。",
@@ -327,6 +330,7 @@ ko:{
  orig:"원문(일본어)",trl:"번역",machine:"이 데모는 기계 번역을 사용합니다. 실제 사이트는 검수된 번역과 자동차 용어 사전을 사용합니다.",
  back:"차량 목록으로",
  origin:"차량 구분",dom:"일본 내수 정규 판매차",par:"병행수입차",par_note:"제조사 공식 경로가 아닌 방법으로 일본에 수입된 차량입니다. 원래 판매 시장을 함께 표시합니다.",mkt:"원래 판매 시장",
+ category:"상태 분류",cat_stock:"스톡 모델",cat_custom:"커스터마이즈 모델",cat_restored:"레스토어 모델",sub_original:"오리지널",sub_base:"베이스 모델",sub_general:"일반",sub_certified:"인증",sub_restomod:"레스토모드",d_stock_original:"정규 판매 당시의 상태 그대로인 차량입니다. 개조는 없습니다.",d_stock_base:"정규 판매 당시의 상태에서 오디오 교체 정도의 경미한 변경만 있는 차량입니다.",d_custom_general:"오리지널 차량에 부품을 추가하거나 변경한 차량입니다. 개조 내용은 인증을 받지 않았습니다.",d_custom_certified:"오리지널 차량에 부품을 추가하거나 변경한 차량이며, 그 내용은 인증을 받았습니다.",d_restored_original:"문제가 있던 부분을 완전히 수리한 차량입니다. 순정 부품을 사용했습니다.",d_restored_restomod:"문제가 있던 부분을 완전히 수리한 차량입니다. 순정이 아닌 부품도 사용했습니다(레스토모드).",
  c_k:"컨셉 · 자동차",c_h:"직접 보지 않고도 믿고 살 수 있는 일본 자동차.",
  c_p1:"해외에서 차를 사는 것은 큰 믿음이 필요한 결정입니다. AUTOVILLE은 그 불안을 없애기 위해 만들어졌습니다. 모든 차량은 검증된 일본 딜러·튜닝숍의 차량이며, 판매자와 직접 거래합니다. 경매에서 사 와서 마진을 붙여 파는 브로커는 없습니다.",
  c_p2:"차의 진짜 모습을 보여드립니다. 많은 실물 사진, 검사 보고서, 그리고 고객님 국가까지의 총비용. 분명하게 보여줄 수 없는 차량은 게시하지 않습니다.",
@@ -370,6 +374,7 @@ es:{
  orig:"Original (japonés)",trl:"Traducción",machine:"Traducción automática solo para esta demo. El sitio real usa traducciones revisadas y un diccionario de términos de automoción.",
  back:"Volver a coches",
  origin:"Tipo de vehículo",dom:"Modelo oficial del mercado japonés",par:"Importación paralela",par_note:"Importado a Japón fuera del canal oficial del fabricante. Se indica el mercado de origen.",mkt:"Mercado de origen",
+ category:"Categoría",cat_stock:"Modelo de serie (Stock)",cat_custom:"Modelo personalizado",cat_restored:"Modelo restaurado",sub_original:"Original",sub_base:"Modelo base",sub_general:"General",sub_certified:"Certificado",sub_restomod:"Restomod",d_stock_original:"Casi exactamente como lo vendió el concesionario oficial, sin modificaciones.",d_stock_base:"Como lo vendió el concesionario oficial, con solo cambios menores, como sustituir el equipo de audio.",d_custom_general:"El coche original con piezas añadidas o cambiadas. Las modificaciones no están certificadas.",d_custom_certified:"El coche original con piezas añadidas o cambiadas, y las modificaciones están certificadas.",d_restored_original:"Zonas con problemas reparadas por completo, con piezas originales (OEM).",d_restored_restomod:"Zonas con problemas reparadas por completo, usando también piezas no originales (restomod).",
  c_k:"Concepto · Coches",c_h:"Coches japoneses en los que puede confiar, sin verlos en persona.",
  c_p1:"Comprar un coche en otro país exige mucha confianza. AUTOVILLE existe para eliminar ese salto de fe. Cada coche proviene de un concesionario o taller de tuning japonés verificado, y usted trata directamente con el vendedor, sin intermediarios que compran en subasta y revenden con recargo.",
  c_p2:"Le mostramos lo que el coche es de verdad: muchas fotos reales, el informe de inspección y el coste total hasta su país. Si no podemos mostrar algo con claridad, no publicamos el coche.",
@@ -413,6 +418,7 @@ ar:{
  orig:"النص الأصلي (ياباني)",trl:"الترجمة",machine:"ترجمة آلية لهذا العرض فقط. يستخدم الموقع الحقيقي ترجمات مراجَعة وقاموس مصطلحات السيارات.",
  back:"العودة إلى السيارات",
  origin:"نوع السيارة",dom:"سيارة رسمية مباعة في السوق الياباني",par:"استيراد موازٍ",par_note:"سيارة استُوردت إلى اليابان من خارج القناة الرسمية للمصنّع. يُذكر السوق الأصلي.",mkt:"السوق الأصلي",
+ category:"الفئة",cat_stock:"طراز أصلي (Stock)",cat_custom:"طراز معدّل",cat_restored:"طراز مُرمَّم",sub_original:"أصلي",sub_base:"الطراز الأساسي",sub_general:"عام",sub_certified:"معتمد",sub_restomod:"ريستومود",d_stock_original:"تقريبًا كما بيعت لدى الوكيل الرسمي، دون أي تعديل.",d_stock_base:"كما بيعت لدى الوكيل الرسمي، مع تغييرات طفيفة فقط مثل استبدال نظام الصوت.",d_custom_general:"السيارة الأصلية مع قطع مضافة أو مبدّلة. التعديلات غير معتمدة.",d_custom_certified:"السيارة الأصلية مع قطع مضافة أو مبدّلة، والتعديلات معتمدة.",d_restored_original:"تم إصلاح المواضع المتضررة بالكامل باستخدام قطع أصلية (OEM).",d_restored_restomod:"تم إصلاح المواضع المتضررة بالكامل مع استخدام بعض القطع غير الأصلية (ريستومود).",
  c_k:"الفكرة · السيارات",c_h:"سيارات يابانية يمكنك الوثوق بها دون رؤيتها شخصيًا.",
  c_p1:"شراء سيارة من بلد آخر يتطلب ثقة كبيرة. وُجد AUTOVILLE ليزيل هذا القلق. كل سيارة تأتي من وكيل أو ورشة تعديل ياباني موثّق، وتتعامل مع البائع مباشرة — دون وسطاء يشترون من المزاد ويبيعون لك بهامش ربح.",
  c_p2:"نُظهر لك حقيقة السيارة: صور فعلية كثيرة، وتقرير الفحص، والتكلفة الكاملة حتى بلدك. وإذا لم نستطع عرض شيء بوضوح، فلن ننشر السيارة.",
@@ -460,7 +466,10 @@ const CARS=[
  {id:"imp-002",make:"BMW",model:"M3",grade:"Competition",year:2014,km:52000,fob:31000,body:"Sedan",mods:"stock",trans:"mt",drive:"RWD",cc:2979,ps:431,eng:"S55 3.0L twin-turbo I6",color:"gray",colorName:"Space Gray",score:"4",pref:"Kanagawa",port:"Yokohama",shop:"Verified Dealer K",code:"F80",owners:2,repair:false,doors:4,seats:5,shaken:"2026-10",modlist:"None (all original)",eq:["ac","abs","airbag","leather","nav","cam","keyless","bt"],langs:["EN","JA"],c:["#2b2f36","#8a94a3"],steer:"LHD",origin:"parallel",market:"United States",
   note:{ja:"米国仕様の並行輸入車。ワンオーナー期間が長く、状態良好です。",en:"US-specification parallel import. Long single-owner period, good condition."}}
 ];
-CARS.forEach(c=>{c.steer=c.steer||"RHD";c.origin=c.origin||"domestic";});
+const CAT={"jdm-001":["stock","original"],"jdm-002":["custom","certified"],"jdm-003":["restored","original"],"jdm-004":["stock","original"],"jdm-005":["custom","general"],"jdm-006":["stock","base"],"jdm-007":["restored","restomod"],"jdm-008":["stock","base"],"jdm-009":["custom","general"],"imp-001":["stock","original"],"imp-002":["stock","base"]};
+const MODNOTE={"jdm-003":"Full restoration with genuine parts (engine, body, interior)","jdm-007":"Engine rebuilt, coilovers, LSD (non-original parts used)","jdm-006":"Audio head unit replaced","jdm-008":"Audio replaced","imp-002":"Audio head unit replaced"};
+CARS.forEach(c=>{c.steer=c.steer||"RHD";c.origin=c.origin||"domestic";[c.cat,c.sub]=CAT[c.id];if(MODNOTE[c.id])c.modlist=MODNOTE[c.id];});
+const catLabel=c=>t("cat_"+c.cat)+" · "+t("sub_"+c.sub);
 const DEST={
  "United States":{roro:2150,exp:690,agent:false,days:"35–50",rule:{type:"age",years:25}},
  "United Kingdom":{roro:2480,exp:690,agent:false,days:"45–60",rule:{type:"check"}},
@@ -514,7 +523,7 @@ function featCard(c){
   <img class="ph" src="${photo(c,0)}" alt="${esc(c.make+" "+c.model)}">
   <div class="body"><h3>${c.year} ${c.make} ${c.model}</h3>
   <div class="meta">${c.grade} · ${kmf(c.km)} · ${t(c.trans)} · ${tm("dr",c.drive)}</div>
-  <div class="badges"><span class="badge ok">${t("photos",{n:PHOTO_SET.length})}</span><span class="badge">${t(c.mods==="stock"?"stock":"tuned")}</span></div>
+  <div class="badges"><span class="badge ok">${t("photos",{n:PHOTO_SET.length})}</span><span class="badge cat-${c.cat}">${catLabel(c)}</span></div>
   <div class="price"><span class="meta">FOB</span><b>${fmt(c.fob)}</b></div></div></a>`;
 }
 
@@ -558,7 +567,7 @@ function listing(){
    ${sel("fyear",t("year_from"),`<option value="">${t("any")}</option>`+years.map(y=>`<option>${y}</option>`).join(""))}
    ${sel("fkm",t("max_km"),`<option value="">${t("any")}</option>`+[50000,80000,100000].map(v=>`<option value="${v}">${v.toLocaleString("en-US")} km</option>`).join(""))}
    ${sel("fmax",t("max_price"),`<option value="">${t("any")}</option>`+[30000,60000,100000,200000].map(v=>`<option value="${v}" ${f.max==v?"selected":""}>${fmt(v)}</option>`).join(""))}
-   ${sel("fmods",t("cond"),`<option value="">${t("all")}</option><option value="stock">${t("stock")}</option><option value="tuned">${t("tuned")}</option>`)}
+   ${sel("fcat",t("category"),`<option value="">${t("all")}</option>`+[["stock",["original","base"]],["custom",["general","certified"]],["restored",["original","restomod"]]].map(([ca,subs])=>`<option value="${ca}">${t("cat_"+ca)} · ${t("all")}</option>`+subs.map(sb=>`<option value="${ca}/${sb}">　${t("cat_"+ca)} · ${t("sub_"+sb)}</option>`).join("")).join(""))}
    ${sel("ftrans",t("trans"),`<option value="">${t("all")}</option><option value="mt">${t("mt")}</option><option value="at">${t("at")}</option>`)}
    ${sel("fdrive",t("drive"),`<option value="">${t("all")}</option>`+["AWD","RWD","4WD"].map(d=>`<option value="${d}">${tm("dr",d)}</option>`).join(""))}
    ${sel("frep",t("repair"),`<option value="">${t("all")}</option><option value="no">${t("none")}</option><option value="yes">${t("yes")}</option>`)}
@@ -571,7 +580,7 @@ function listing(){
  </div>`;
  const run=()=>{
   const g=id=>$("#"+id).value,dest=g("fdest");setDest(dest);
-  let r=CARS.filter(c=>(!g("forigin")||c.origin===g("forigin"))&&(!g("fmake")||c.make===g("fmake"))&&(!g("fbody")||c.body===g("fbody"))&&(!g("fyear")||c.year>=+g("fyear"))&&(!g("fkm")||c.km<=+g("fkm"))&&(!g("fmax")||c.fob<=+g("fmax"))&&(!g("fmods")||c.mods===g("fmods"))&&(!g("ftrans")||c.trans===g("ftrans"))&&(!g("fdrive")||c.drive===g("fdrive"))&&(!g("frep")||(g("frep")==="yes")===c.repair)&&(!$("#fimp").checked||importStatus(c,dest).s==="ok"));
+  let r=CARS.filter(c=>(!g("forigin")||c.origin===g("forigin"))&&(!g("fmake")||c.make===g("fmake"))&&(!g("fbody")||c.body===g("fbody"))&&(!g("fyear")||c.year>=+g("fyear"))&&(!g("fkm")||c.km<=+g("fkm"))&&(!g("fmax")||c.fob<=+g("fmax"))&&(!g("fcat")||(g("fcat").includes("/")?c.cat+"/"+c.sub===g("fcat"):c.cat===g("fcat")))&&(!g("ftrans")||c.trans===g("ftrans"))&&(!g("fdrive")||c.drive===g("fdrive"))&&(!g("frep")||(g("frep")==="yes")===c.repair)&&(!$("#fimp").checked||importStatus(c,dest).s==="ok"));
   const s=g("fsort");
   r.sort(s==="plow"?(a,b)=>a.fob-b.fob:s==="phigh"?(a,b)=>b.fob-a.fob:s==="km"?(a,b)=>a.km-b.km:(a,b)=>b.year-a.year);
   $("#cnt").textContent=t("n_veh",{n:r.length});
@@ -587,7 +596,7 @@ function row(c,dest){
   <img src="${photo(c,0)}" alt="">
   <div class="mid">
    <h3>${c.make} ${c.model} <small>${c.grade}</small></h3>
-   <div class="badges"><span class="badge origin">${t(c.origin==="parallel"?"par":"dom")}</span><span class="badge ok">${t("photos",{n:PHOTO_SET.length})}</span><span class="badge">${t(c.mods)}</span><span class="badge">${t("verified")}</span>${impBadge(c,dest)}</div>
+   <div class="badges"><span class="badge origin">${t(c.origin==="parallel"?"par":"dom")}</span><span class="badge ok">${t("photos",{n:PHOTO_SET.length})}</span><span class="badge cat-${c.cat}">${catLabel(c)}</span><span class="badge">${t("verified")}</span>${impBadge(c,dest)}</div>
    <div class="kv">${kv(t("year"),c.year)}${kv(t("mileage"),kmf(c.km))}${kv(t("repair"),c.repair?t("yes"):t("none"))}${kv(t("engine"),c.cc.toLocaleString("en-US")+" cc")}
     ${kv(t("trans"),t(c.trans))}${kv(t("drive"),tm("dr",c.drive))}${kv(t("steer"),c.steer)}${kv(t("color"),tm("col",c.color))}${kv(t("loc"),c.pref)}${kv(t("owners"),c.owners)}</div>
   </div>
@@ -613,11 +622,11 @@ function detail(id){
     <div class="photo-check"><b>${t("stand",{n:PHOTO_SET.length})}</b> — ${t("stand_d")}<ul>${PHOTO_SET.map(p=>`<li>✓ ${esc(p)}</li>`).join("")}</ul></div>
 
     <div class="block-sec"><h3>${t("sec_summary")}</h3><table class="spec">
-     ${tr(t("origin"),t(c.origin==="parallel"?"par":"dom"))}${c.origin==="parallel"?tr(t("mkt"),c.market):""}${tr(t("year"),c.year)}${tr(t("mileage"),kmf(c.km)+" · "+t("odo"))}${tr(t("repair"),c.repair?t("yes"):t("none"))}${tr(t("chassis"),c.code)}
+     ${tr(t("origin"),t(c.origin==="parallel"?"par":"dom"))}${c.origin==="parallel"?tr(t("mkt"),c.market):""}${tr(t("category"),`<b>${catLabel(c)}</b><br><span class="note">${t("d_"+c.cat+"_"+c.sub)}</span>`)}${tr(t("year"),c.year)}${tr(t("mileage"),kmf(c.km)+" · "+t("odo"))}${tr(t("repair"),c.repair?t("yes"):t("none"))}${tr(t("chassis"),c.code)}
      ${tr(t("engine"),esc(c.eng))}${tr(t("disp"),c.cc.toLocaleString("en-US")+" cc")}${tr(t("power"),c.ps+" PS")}${tr(t("fuel"),t("gasoline"))}
      ${tr(t("trans"),t(c.trans))}${tr(t("drive"),tm("dr",c.drive))}${tr(t("steer"),c.steer==="LHD"?t("lhd"):t("rhd"))}${tr(t("body"),tm("bd",c.body))}
      ${tr(t("doors"),c.doors)}${tr(t("seats"),c.seats)}${tr(t("color"),tm("col",c.color)+" ("+esc(c.colorName)+")")}${tr(t("owners"),c.owners)}
-     ${tr(t("mods"),c.mods==="stock"?t("none"):esc(c.modlist))}${tr(t("service"),t("yes"))}${tr(t("loc"),c.pref+", Japan")}${tr(t("port"),c.port)}</table></div>
+     ${tr(t("mods"),esc(c.modlist))}${tr(t("service"),t("yes"))}${tr(t("loc"),c.pref+", Japan")}${tr(t("port"),c.port)}</table></div>
 
     <div class="block-sec"><h3>${t("sec_overseas")}</h3><table class="spec" id="ovs"></table>${c.origin==="parallel"?`<p class="note">${t("par_note")}</p>`:""}<p class="note">${t("imp_note")}</p></div>
 
