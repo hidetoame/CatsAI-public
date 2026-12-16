@@ -73,7 +73,7 @@ h2.sec::after{content:"";flex:1;height:1px;background:var(--line)}
 .photo-check li{font-size:11px;background:#f1faf3;color:var(--ok);padding:2px 8px;border-radius:99px;font-weight:700}
 .panel{border:1px solid var(--line);border-radius:4px;padding:20px;position:sticky;top:84px}
 .panel h1{font-size:22px;margin:0 0 4px}
-.panel .sub{color:var(--mute);font-size:14px;margin-bottom:14px}
+.panel .psub{color:var(--mute);font-size:14px;margin-bottom:14px}
 .panel .fob{font-size:30px;font-weight:800}
 .panel .fobl{font-size:12px;color:var(--mute);margin-bottom:16px}
 .quote{background:var(--soft);border-radius:4px;padding:14px;margin:14px 0}
@@ -116,7 +116,7 @@ nav.main a{font-size:14px}nav.main a.minor{font-weight:500}
 .pagehead{padding:48px 0 8px}.pagehead h1{font-size:36px;margin:0 0 8px}.pagehead p{color:var(--mute);max-width:660px;margin:0}
 
 #langsel{width:auto;padding:6px 8px;font-size:13px;margin-inline-start:6px}
-.badge.bad{color:#b00020;border-color:#f0b8c0;background:#fdf1f3}.badge.warn{color:var(--warn);border-color:#f0d5b0;background:#fff8ee}
+.badge.origin{background:var(--ink);color:#fff;border-color:var(--ink)}.badge.bad{color:#b00020;border-color:#f0b8c0;background:#fdf1f3}.badge.warn{color:var(--warn);border-color:#f0d5b0;background:#fff8ee}
 .row{display:grid;grid-template-columns:240px 1fr 200px;gap:18px;border:1px solid var(--line);border-radius:4px;padding:14px;margin-bottom:16px;background:#fff;transition:box-shadow .15s}
 .row:hover{box-shadow:0 8px 24px #0001}
 .row>img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:2px}
@@ -197,6 +197,7 @@ en:{
  verified:"Verified seller",spoken:"Languages",stand:"Photo standard met: {n} / {n}",stand_d:"This listing is published only because every required shot is present.",
  orig:"Original (Japanese)",trl:"Translated",machine:"Machine-translated for this demo. The production site uses reviewed translations and a car-term dictionary.",
  back:"Back to cars",
+ origin:"Vehicle type",dom:"Japan domestic model (official dealer)",par:"Parallel import",par_note:"Imported to Japan outside the manufacturer's official channel. Original market shown below.",mkt:"Original market",
  c_k:"Concept · Cars",c_h:"Japanese cars you can trust — without seeing them in person.",
  c_p1:"Buying a car from another country is a leap of faith. AUTOVILLE exists to remove that leap. Every car comes from a verified Japanese dealer or tuning shop, and you deal with the seller directly — no brokers who buy at auction and resell to you at a markup.",
  c_p2:"We show you what a car really is: many real photos, the inspection report, and the full cost to your country. When we can't show something clearly, we don't list the car.",
@@ -239,6 +240,7 @@ ja:{
  verified:"審査済み販売店",spoken:"対応言語",stand:"写真基準を満たしています:{n} / {n}",stand_d:"必須の写真がすべてそろっているため、この車を掲載しています。",
  orig:"原文(日本語)",trl:"翻訳",machine:"このデモでは機械翻訳です。本番では、確認済みの翻訳と車用語辞書を使います。",
  back:"車の一覧へ",
+ origin:"車両区分",dom:"日本国内正規販売車",par:"並行輸入車",par_note:"メーカーの正規ルート以外で日本に輸入された車です。元の仕向け地を併記しています。",mkt:"元の仕向け地",
  c_k:"コンセプト · 車",c_h:"実物を見られなくても、信頼して買える日本車。",
  c_p1:"海外から車を買うのは、不安の大きな決断です。AUTOVILLE はその不安をなくすために作りました。すべての車は審査済みの日本の販売店・チューニングショップのもので、販売店から直接購入できます。オークションで仕入れて上乗せして売るブローカーは介しません。",
  c_p2:"車の本当の姿をお見せします。多くの実車写真、検査表、そしてお住まいの国までの総額。はっきり示せないものがある車は、掲載しません。",
@@ -281,6 +283,7 @@ zh:{
  verified:"已审核卖家",spoken:"服务语言",stand:"已满足照片标准:{n} / {n}",stand_d:"必需照片全部齐全,因此才予以上架。",
  orig:"原文(日语)",trl:"译文",machine:"本演示使用机器翻译。正式网站将使用经审校的翻译和汽车术语词典。",
  back:"返回车辆列表",
+ origin:"车辆类型",dom:"日本国内正规销售车",par:"平行进口车",par_note:"通过厂商官方渠道以外进口到日本的车辆,并标注原销售市场。",mkt:"原销售市场",
  c_k:"理念 · 汽车",c_h:"即使看不到实车,也能放心购买的日本车。",
  c_p1:"跨国买车需要很大的信任。AUTOVILLE 就是为了消除这种担忧而存在。所有车辆都来自经过审核的日本经销商或改装店,您直接与卖家交易——没有在拍卖会买进再加价转卖的中间商。",
  c_p2:"我们让您看到车辆的真实状况:大量实拍照片、检测报告,以及到您所在国家的总费用。如果无法清楚展示,我们就不上架这辆车。",
@@ -323,6 +326,7 @@ ko:{
  verified:"검증된 판매자",spoken:"지원 언어",stand:"사진 기준 충족: {n} / {n}",stand_d:"필수 사진이 모두 갖춰져 있어 이 차량을 게시했습니다.",
  orig:"원문(일본어)",trl:"번역",machine:"이 데모는 기계 번역을 사용합니다. 실제 사이트는 검수된 번역과 자동차 용어 사전을 사용합니다.",
  back:"차량 목록으로",
+ origin:"차량 구분",dom:"일본 내수 정규 판매차",par:"병행수입차",par_note:"제조사 공식 경로가 아닌 방법으로 일본에 수입된 차량입니다. 원래 판매 시장을 함께 표시합니다.",mkt:"원래 판매 시장",
  c_k:"컨셉 · 자동차",c_h:"직접 보지 않고도 믿고 살 수 있는 일본 자동차.",
  c_p1:"해외에서 차를 사는 것은 큰 믿음이 필요한 결정입니다. AUTOVILLE은 그 불안을 없애기 위해 만들어졌습니다. 모든 차량은 검증된 일본 딜러·튜닝숍의 차량이며, 판매자와 직접 거래합니다. 경매에서 사 와서 마진을 붙여 파는 브로커는 없습니다.",
  c_p2:"차의 진짜 모습을 보여드립니다. 많은 실물 사진, 검사 보고서, 그리고 고객님 국가까지의 총비용. 분명하게 보여줄 수 없는 차량은 게시하지 않습니다.",
@@ -365,6 +369,7 @@ es:{
  verified:"Vendedor verificado",spoken:"Idiomas",stand:"Estándar de fotos cumplido: {n} / {n}",stand_d:"Este anuncio solo se publica porque están todas las fotos obligatorias.",
  orig:"Original (japonés)",trl:"Traducción",machine:"Traducción automática solo para esta demo. El sitio real usa traducciones revisadas y un diccionario de términos de automoción.",
  back:"Volver a coches",
+ origin:"Tipo de vehículo",dom:"Modelo oficial del mercado japonés",par:"Importación paralela",par_note:"Importado a Japón fuera del canal oficial del fabricante. Se indica el mercado de origen.",mkt:"Mercado de origen",
  c_k:"Concepto · Coches",c_h:"Coches japoneses en los que puede confiar, sin verlos en persona.",
  c_p1:"Comprar un coche en otro país exige mucha confianza. AUTOVILLE existe para eliminar ese salto de fe. Cada coche proviene de un concesionario o taller de tuning japonés verificado, y usted trata directamente con el vendedor, sin intermediarios que compran en subasta y revenden con recargo.",
  c_p2:"Le mostramos lo que el coche es de verdad: muchas fotos reales, el informe de inspección y el coste total hasta su país. Si no podemos mostrar algo con claridad, no publicamos el coche.",
@@ -407,6 +412,7 @@ ar:{
  verified:"بائع موثّق",spoken:"اللغات",stand:"تم استيفاء معيار الصور: {n} / {n}",stand_d:"لا تُنشر هذه السيارة إلا لأن جميع الصور المطلوبة موجودة.",
  orig:"النص الأصلي (ياباني)",trl:"الترجمة",machine:"ترجمة آلية لهذا العرض فقط. يستخدم الموقع الحقيقي ترجمات مراجَعة وقاموس مصطلحات السيارات.",
  back:"العودة إلى السيارات",
+ origin:"نوع السيارة",dom:"سيارة رسمية مباعة في السوق الياباني",par:"استيراد موازٍ",par_note:"سيارة استُوردت إلى اليابان من خارج القناة الرسمية للمصنّع. يُذكر السوق الأصلي.",mkt:"السوق الأصلي",
  c_k:"الفكرة · السيارات",c_h:"سيارات يابانية يمكنك الوثوق بها دون رؤيتها شخصيًا.",
  c_p1:"شراء سيارة من بلد آخر يتطلب ثقة كبيرة. وُجد AUTOVILLE ليزيل هذا القلق. كل سيارة تأتي من وكيل أو ورشة تعديل ياباني موثّق، وتتعامل مع البائع مباشرة — دون وسطاء يشترون من المزاد ويبيعون لك بهامش ربح.",
  c_p2:"نُظهر لك حقيقة السيارة: صور فعلية كثيرة، وتقرير الفحص، والتكلفة الكاملة حتى بلدك. وإذا لم نستطع عرض شيء بوضوح، فلن ننشر السيارة.",
@@ -448,8 +454,13 @@ const CARS=[
  {id:"jdm-008",make:"Suzuki",model:"Jimny",grade:"XC",year:2016,km:42000,fob:14800,body:"SUV",mods:"stock",trans:"at",drive:"4WD",cc:658,ps:64,eng:"R06A 0.66L turbo I3",color:"khaki",colorName:"Khaki",score:"4",pref:"Nagano",port:"Nagoya",shop:"Verified Dealer H",code:"JB23W",owners:1,repair:false,doors:3,seats:4,shaken:"2027-04",modlist:"None (all original)",eq:["ac","abs","airbag","keyless","bt","cam","nav"],langs:["EN","JA","ZH"],c:["#4b5a2c","#a9bb78"],
   note:{ja:"ワンオーナー。禁煙車。きれいな状態です。",en:"One owner, non-smoker. Clean condition."}},
  {id:"jdm-009",make:"Nissan",model:"Silvia",grade:"S15 Spec-R",year:2001,km:76800,fob:33500,body:"Coupe",mods:"tuned",trans:"mt",drive:"RWD",cc:1998,ps:250,eng:"SR20DET 2.0L turbo I4",color:"yellow",colorName:"Lightning Yellow",score:"4",pref:"Chiba",port:"Yokohama",shop:"Verified Tuning Shop I",code:"S15",owners:3,repair:false,doors:2,seats:4,shaken:"2027-05",modlist:"Coilovers, exhaust, LSD",eq:["ac","abs","airbag","ltd"],langs:["EN","JA","KO"],c:["#8a6a00","#f0cf3a"],
-  note:{ja:"サーキット用ではなく街乗り中心で使われた個体。",en:"Mostly street driven, not a track car."}}
+  note:{ja:"サーキット用ではなく街乗り中心で使われた個体。",en:"Mostly street driven, not a track car."}},
+ {id:"imp-001",make:"Porsche",model:"911 Carrera",grade:"991.2",year:2016,km:38000,fob:68000,body:"Coupe",mods:"stock",trans:"at",drive:"RWD",cc:2981,ps:370,eng:"3.0L twin-turbo flat-6",color:"white",colorName:"Carrara White",score:"4.5",pref:"Tokyo",port:"Yokohama",shop:"Verified Dealer J",code:"991",owners:2,repair:false,doors:2,seats:4,shaken:"2027-02",modlist:"None (all original)",eq:["ac","abs","airbag","leather","nav","cam","keyless","bt"],langs:["EN","JA"],c:["#4a4a4a","#cfd8e3"],steer:"LHD",origin:"parallel",market:"Germany",
+  note:{ja:"ドイツ仕様の並行輸入車。整備記録あり。",en:"German-specification parallel import. Service records available."}},
+ {id:"imp-002",make:"BMW",model:"M3",grade:"Competition",year:2014,km:52000,fob:31000,body:"Sedan",mods:"stock",trans:"mt",drive:"RWD",cc:2979,ps:431,eng:"S55 3.0L twin-turbo I6",color:"gray",colorName:"Space Gray",score:"4",pref:"Kanagawa",port:"Yokohama",shop:"Verified Dealer K",code:"F80",owners:2,repair:false,doors:4,seats:5,shaken:"2026-10",modlist:"None (all original)",eq:["ac","abs","airbag","leather","nav","cam","keyless","bt"],langs:["EN","JA"],c:["#2b2f36","#8a94a3"],steer:"LHD",origin:"parallel",market:"United States",
+  note:{ja:"米国仕様の並行輸入車。ワンオーナー期間が長く、状態良好です。",en:"US-specification parallel import. Long single-owner period, good condition."}}
 ];
+CARS.forEach(c=>{c.steer=c.steer||"RHD";c.origin=c.origin||"domestic";});
 const DEST={
  "United States":{roro:2150,exp:690,agent:false,days:"35–50",rule:{type:"age",years:25}},
  "United Kingdom":{roro:2480,exp:690,agent:false,days:"45–60",rule:{type:"check"}},
@@ -541,6 +552,7 @@ function listing(){
  <div class="wrap">${concept()}</div>
  <div class="wrap listing-layout">
   <aside class="filters">
+   ${sel("forigin",t("origin"),`<option value="">${t("all")}</option><option value="domestic">${t("dom")}</option><option value="parallel">${t("par")}</option>`)}
    ${sel("fmake",t("make"),`<option value="">${t("all")}</option>`+makes.map(m=>`<option ${f.make===m?"selected":""}>${m}</option>`).join(""))}
    ${sel("fbody",t("body"),`<option value="">${t("all")}</option>`+bodies.map(m=>`<option value="${m}" ${f.body===m?"selected":""}>${tm("bd",m)}</option>`).join(""))}
    ${sel("fyear",t("year_from"),`<option value="">${t("any")}</option>`+years.map(y=>`<option>${y}</option>`).join(""))}
@@ -559,7 +571,7 @@ function listing(){
  </div>`;
  const run=()=>{
   const g=id=>$("#"+id).value,dest=g("fdest");setDest(dest);
-  let r=CARS.filter(c=>(!g("fmake")||c.make===g("fmake"))&&(!g("fbody")||c.body===g("fbody"))&&(!g("fyear")||c.year>=+g("fyear"))&&(!g("fkm")||c.km<=+g("fkm"))&&(!g("fmax")||c.fob<=+g("fmax"))&&(!g("fmods")||c.mods===g("fmods"))&&(!g("ftrans")||c.trans===g("ftrans"))&&(!g("fdrive")||c.drive===g("fdrive"))&&(!g("frep")||(g("frep")==="yes")===c.repair)&&(!$("#fimp").checked||importStatus(c,dest).s==="ok"));
+  let r=CARS.filter(c=>(!g("forigin")||c.origin===g("forigin"))&&(!g("fmake")||c.make===g("fmake"))&&(!g("fbody")||c.body===g("fbody"))&&(!g("fyear")||c.year>=+g("fyear"))&&(!g("fkm")||c.km<=+g("fkm"))&&(!g("fmax")||c.fob<=+g("fmax"))&&(!g("fmods")||c.mods===g("fmods"))&&(!g("ftrans")||c.trans===g("ftrans"))&&(!g("fdrive")||c.drive===g("fdrive"))&&(!g("frep")||(g("frep")==="yes")===c.repair)&&(!$("#fimp").checked||importStatus(c,dest).s==="ok"));
   const s=g("fsort");
   r.sort(s==="plow"?(a,b)=>a.fob-b.fob:s==="phigh"?(a,b)=>b.fob-a.fob:s==="km"?(a,b)=>a.km-b.km:(a,b)=>b.year-a.year);
   $("#cnt").textContent=t("n_veh",{n:r.length});
@@ -575,9 +587,9 @@ function row(c,dest){
   <img src="${photo(c,0)}" alt="">
   <div class="mid">
    <h3>${c.make} ${c.model} <small>${c.grade}</small></h3>
-   <div class="badges"><span class="badge ok">${t("photos",{n:PHOTO_SET.length})}</span><span class="badge">${t(c.mods)}</span><span class="badge">${t("verified")}</span>${impBadge(c,dest)}</div>
+   <div class="badges"><span class="badge origin">${t(c.origin==="parallel"?"par":"dom")}</span><span class="badge ok">${t("photos",{n:PHOTO_SET.length})}</span><span class="badge">${t(c.mods)}</span><span class="badge">${t("verified")}</span>${impBadge(c,dest)}</div>
    <div class="kv">${kv(t("year"),c.year)}${kv(t("mileage"),kmf(c.km))}${kv(t("repair"),c.repair?t("yes"):t("none"))}${kv(t("engine"),c.cc.toLocaleString("en-US")+" cc")}
-    ${kv(t("trans"),t(c.trans))}${kv(t("drive"),tm("dr",c.drive))}${kv(t("steer"),"RHD")}${kv(t("color"),tm("col",c.color))}${kv(t("loc"),c.pref)}${kv(t("owners"),c.owners)}</div>
+    ${kv(t("trans"),t(c.trans))}${kv(t("drive"),tm("dr",c.drive))}${kv(t("steer"),c.steer)}${kv(t("color"),tm("col",c.color))}${kv(t("loc"),c.pref)}${kv(t("owners"),c.owners)}</div>
   </div>
   <div class="pr"><span>${t("fob")}</span><b>${fmt(c.fob)}</b><span>${t("est_total",{d:dest})}</span><b class="tot">${fmt(total(c,dest))}</b><i class="btn sm">${t("view")}</i></div>
  </a>`;
@@ -601,13 +613,13 @@ function detail(id){
     <div class="photo-check"><b>${t("stand",{n:PHOTO_SET.length})}</b> — ${t("stand_d")}<ul>${PHOTO_SET.map(p=>`<li>✓ ${esc(p)}</li>`).join("")}</ul></div>
 
     <div class="block-sec"><h3>${t("sec_summary")}</h3><table class="spec">
-     ${tr(t("year"),c.year)}${tr(t("mileage"),kmf(c.km)+" · "+t("odo"))}${tr(t("repair"),c.repair?t("yes"):t("none"))}${tr(t("chassis"),c.code)}
+     ${tr(t("origin"),t(c.origin==="parallel"?"par":"dom"))}${c.origin==="parallel"?tr(t("mkt"),c.market):""}${tr(t("year"),c.year)}${tr(t("mileage"),kmf(c.km)+" · "+t("odo"))}${tr(t("repair"),c.repair?t("yes"):t("none"))}${tr(t("chassis"),c.code)}
      ${tr(t("engine"),esc(c.eng))}${tr(t("disp"),c.cc.toLocaleString("en-US")+" cc")}${tr(t("power"),c.ps+" PS")}${tr(t("fuel"),t("gasoline"))}
-     ${tr(t("trans"),t(c.trans))}${tr(t("drive"),tm("dr",c.drive))}${tr(t("steer"),t("rhd"))}${tr(t("body"),tm("bd",c.body))}
+     ${tr(t("trans"),t(c.trans))}${tr(t("drive"),tm("dr",c.drive))}${tr(t("steer"),c.steer==="LHD"?t("lhd"):t("rhd"))}${tr(t("body"),tm("bd",c.body))}
      ${tr(t("doors"),c.doors)}${tr(t("seats"),c.seats)}${tr(t("color"),tm("col",c.color)+" ("+esc(c.colorName)+")")}${tr(t("owners"),c.owners)}
      ${tr(t("mods"),c.mods==="stock"?t("none"):esc(c.modlist))}${tr(t("service"),t("yes"))}${tr(t("loc"),c.pref+", Japan")}${tr(t("port"),c.port)}</table></div>
 
-    <div class="block-sec"><h3>${t("sec_overseas")}</h3><table class="spec" id="ovs"></table><p class="note">${t("imp_note")}</p></div>
+    <div class="block-sec"><h3>${t("sec_overseas")}</h3><table class="spec" id="ovs"></table>${c.origin==="parallel"?`<p class="note">${t("par_note")}</p>`:""}<p class="note">${t("imp_note")}</p></div>
 
     <div class="block-sec"><h3>${t("sec_equip")}</h3><div class="eq">${c.eq.map(e=>`<span>✓ ${tm("eq",e)}</span>`).join("")}</div></div>
 
@@ -621,7 +633,7 @@ function detail(id){
    </div>
    <aside class="panel">
     <h1>${c.year} ${c.make} ${c.model}</h1>
-    <div class="sub">${c.grade} · ${kmf(c.km)} · ${esc(c.colorName)}</div>
+    <div class="psub">${c.grade} · ${kmf(c.km)} · ${esc(c.colorName)}</div>
     <div class="fob">${fmt(c.fob)}</div><div class="fobl">${t("fob")}</div>
     <label class="lbl">${t("ship_to")}</label>
     <select id="dest">${Object.keys(DEST).map(d=>`<option ${d===destSaved()?"selected":""}>${d}</option>`).join("")}</select>
@@ -643,7 +655,7 @@ function detail(id){
    <div class="row2 total"><span>${t("total")}</span><span>${fmt(total(c,dn))}</span></div>
    <div class="note">${t("transit",{d:d.days})}</div>${d.agent?`<div class="note warn">${t("agent_warn")}</div>`:""}
    <ul class="steps"><li>${t("st1")}</li><li>${t("st2")}</li><li>${t("st3")}</li></ul>`;
-  $("#ovs").innerHTML=tr(t("imp")+" — "+dn,impBadge(c,dn))+tr(t("steer"),t("rhd"))+tr(t("odo"),t("yes"))+tr(t("shaken"),c.shaken);};
+  $("#ovs").innerHTML=tr(t("imp")+" — "+dn,impBadge(c,dn))+tr(t("steer"),c.steer==="LHD"?t("lhd"):t("rhd"))+tr(t("odo"),t("yes"))+tr(t("shaken"),c.shaken);};
  $("#dest").onchange=q;q();paint();
  $("#inq").onclick=()=>{$("#inqmsg").textContent=t("req_msg");};
 }
