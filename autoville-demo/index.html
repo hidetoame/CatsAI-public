@@ -77,7 +77,7 @@ h2.sec::after{content:"";flex:1;height:1px;background:var(--line)}
 .panel .fob{font-size:30px;font-weight:800}
 .panel .fobl{font-size:12px;color:var(--mute);margin-bottom:16px}
 .quote{background:var(--soft);border-radius:4px;padding:14px;margin:14px 0}
-.quote .row{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
+.quote .row2{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
 .quote .total{border-top:1px solid #ccc;margin-top:6px;padding-top:10px;font-weight:800;font-size:18px}
 .note{font-size:12px;color:var(--mute);margin-top:8px}
 .note.warn{color:var(--warn)}
@@ -114,6 +114,25 @@ nav.main a{font-size:14px}nav.main a.minor{font-weight:500}
 .sub{border:1px solid var(--line);border-radius:4px;padding:20px}
 .sub b{display:block;margin-bottom:4px}.sub span{color:var(--mute);font-size:14px}
 .pagehead{padding:48px 0 8px}.pagehead h1{font-size:36px;margin:0 0 8px}.pagehead p{color:var(--mute);max-width:660px;margin:0}
+
+#langsel{width:auto;padding:6px 8px;font-size:13px;margin-inline-start:6px}
+.badge.bad{color:#b00020;border-color:#f0b8c0;background:#fdf1f3}.badge.warn{color:var(--warn);border-color:#f0d5b0;background:#fff8ee}
+.row{display:grid;grid-template-columns:240px 1fr 200px;gap:18px;border:1px solid var(--line);border-radius:4px;padding:14px;margin-bottom:16px;background:#fff;transition:box-shadow .15s}
+.row:hover{box-shadow:0 8px 24px #0001}
+.row>img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:2px}
+.row h3{margin:0 0 4px;font-size:19px}.row h3 small{color:var(--mute);font-weight:500;font-size:14px;margin-inline-start:6px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px;margin-top:12px;font-size:13px}
+.kv div{display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:6px}.kv span{color:var(--mute);font-size:11px}
+.pr{display:flex;flex-direction:column;gap:2px;border-inline-start:1px solid var(--line);padding-inline-start:16px}
+.pr span{font-size:11px;color:var(--mute);margin-top:8px}.pr b{font-size:24px}.pr b.tot{font-size:19px;color:var(--ok)}
+.btn.sm{padding:9px 12px;font-size:12px;text-align:center;margin-top:auto;font-style:normal}
+.chk{display:flex!important;gap:8px;align-items:center;text-transform:none!important;letter-spacing:0!important;font-size:13px!important}
+.eq{display:flex;flex-wrap:wrap;gap:8px}.eq span{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:13px}
+.comment{background:var(--soft);padding:14px 16px;border-radius:4px}.comment p{margin:0 0 6px}.cm-l{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+[dir=rtl] .concept{border-left:0;border-right:4px solid var(--ink);border-radius:4px 0 0 4px}
+[dir=rtl] .gallery .nav.prev{left:auto;right:10px}[dir=rtl] .gallery .nav.next{right:auto;left:10px}
+@media(max-width:860px){.row{grid-template-columns:1fr}.pr{border:0;padding:0}.kv{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:860px){.big3,.subgrid{grid-template-columns:1fr}
  .hero,.detail-grid,.listing-layout{grid-template-columns:1fr}
  .grid{grid-template-columns:1fr 1fr}.pillars,.trust .cols{grid-template-columns:1fr}
@@ -124,207 +143,527 @@ nav.main a{font-size:14px}nav.main a.minor{font-weight:500}
 </style>
 </head>
 <body>
-<div class="demo-bar">DEMO — all vehicles, photos and prices are dummy data for design review only</div>
+<div class="demo-bar" id="demobar"></div>
 <header class="site">
  <div class="wrap">
   <a href="#/" class="brand" aria-label="AUTOVILLE home">
    <svg viewBox="0 0 88 44" fill="none" stroke="#0b0b0b" stroke-width="7"><path d="M44 22C34 8 22 5 14 5 6 5 4 14 4 22s2 17 10 17c8 0 20-3 30-17s22-17 30-17c8 0 10 9 10 17s-2 17-10 17c-8 0-20-3-30-17Z"/></svg>
    AUTOVILLE
   </a>
-  <nav class="main" id="nav">
-   <a href="#/cars" data-k="cars">Cars</a>
-   <a href="#/parts" data-k="parts">Parts &amp; Goods</a>
-   <a href="#/guide" data-k="guide">Japan Guide</a>
-   <a href="#/trust" data-k="trust" class="minor">Trust</a>
-  </nav>
+  <nav class="main" id="nav"></nav>
  </div>
 </header>
 <main id="app"></main>
 <footer><div class="wrap">© AUTOVILLE — CAR &amp; LIFE GLOBAL MARKETPLACE · FROM JAPAN · Demo prototype</div></footer>
 
 <script>
-/* ---------- dummy data ---------- */
+/* =====================================================================
+   AUTOVILLE demo — all data is dummy. Real site: dealer data in Japanese
+   -> machine translation + term dictionary + human review.
+   ===================================================================== */
+const $=s=>document.querySelector(s);
+const NOW_YEAR=2026;
+
+/* ---------------- languages / i18n ---------------- */
+const LANGS=[["en","English","ltr"],["ja","日本語","ltr"],["zh","简体中文","ltr"],["ko","한국어","ltr"],["es","Español","ltr"],["ar","العربية","rtl"]];
+const T={
+en:{
+ demo:"DEMO — all vehicles, photos and prices are dummy data for design review only",
+ nav_cars:"Cars",nav_parts:"Parts & Goods",nav_guide:"Japan Guide",nav_trust:"Trust",
+ hero_h:"Japan's car culture, delivered worldwide.",
+ hero_p:"Buy verified Japanese cars with every photo shown, every cost visible, and every export step handled — directly from the seller, with no brokers in between.",
+ btn_browse:"Browse cars",btn_trust:"How we build trust",
+ t1:"Buy a Car",t1d:"Verified used and tuned Japanese cars, with every photo and the total cost to your country.",t1g:"Browse cars →",
+ t2:"Buy Parts & Goods",t2d:"Wheels, tires and custom parts made in Japan, shipped worldwide.",t2g:"Browse parts →",
+ t3:"Japan Guide",t3d:"Trusted guidance to tuning shops, circuits, events, and the best photo and drive spots in Japan.",t3g:"Explore Japan →",
+ find:"Find a car",featured:"Featured cars",all:"All",any:"Any",search:"Search",
+ make:"Make",model:"Model",body:"Body type",max_price:"Max price (FOB)",ship_to:"Ship to",cond:"Condition",trans:"Transmission",drive:"Drive",steer:"Steering",repair:"Repair history",
+ year_from:"Year from",max_km:"Max mileage",only_imp:"Only cars I can import",sort:"Sort",
+ s_new:"Newest year",s_plow:"Price: low to high",s_phigh:"Price: high to low",s_km:"Lowest mileage",
+ n_veh:"{n} vehicles · prices shown FOB Japan",no_match:"No vehicles match. Try removing a filter.",
+ year:"Year",mileage:"Mileage",engine:"Engine",color:"Color",loc:"Location",owners:"Owners",chassis:"Chassis code",photos:"{n} photos",
+ fob:"Vehicle price (FOB Japan)",est_total:"Est. total to {d}",view:"View details",
+ stock:"Stock",tuned:"Tuned",mt:"Manual",at:"Automatic",rhd:"Right-hand drive (RHD)",lhd:"Left-hand drive (LHD)",none:"None",yes:"Yes",no:"No",
+ sec_summary:"Vehicle summary",sec_overseas:"Important for overseas buyers",sec_equip:"Equipment",sec_comment:"Seller's comment",sec_insp:"Inspection report",sec_seller:"Seller",sec_photos:"Photos",
+ fuel:"Fuel",gasoline:"Gasoline",doors:"Doors",seats:"Seats",power:"Power",disp:"Displacement",port:"Export port",mods:"Modifications",service:"Service records",odo:"Odometer verified",shaken:"Japanese inspection (shaken) valid until",
+ imp:"Import eligibility",imp_ok:"Likely importable",imp_ng:"Not yet importable ({y})",imp_chk:"Check local rules with us",imp_note:"Sample rules for demo only. Final rules must be confirmed with the export partner for your country.",
+ agent_warn:"⚠ This country may require a local agent for import. We will guide you through it.",
+ vehicle:"Vehicle (FOB)",export_fee:"Export procedures & inland transport",ocean:"Ocean shipping (RoRo) to {d}",total:"Estimated total",transit:"Estimated transit: {d} days. Import duty/taxes at destination are not included.",
+ st1:"Export deregistration & documents",st2:"Licensed export partner handles shipping",st3:"Tracking from yard to port to arrival",
+ request:"Request this car",req_msg:"Demo only: in the real site this starts a request with the seller, with the quote above attached.",
+ grade:"Overall grade",ext:"Exterior",int:"Interior",acc:"Accident history",
+ ext_v:"Minor wear consistent with age (see close-up photos)",int_v:"Clean, no tears",acc_v:"None reported",
+ insp_note:"The original Japanese inspection sheet is attached and translated.",
+ verified:"Verified seller",spoken:"Languages",stand:"Photo standard met: {n} / {n}",stand_d:"This listing is published only because every required shot is present.",
+ orig:"Original (Japanese)",trl:"Translated",machine:"Machine-translated for this demo. The production site uses reviewed translations and a car-term dictionary.",
+ back:"Back to cars",
+ c_k:"Concept · Cars",c_h:"Japanese cars you can trust — without seeing them in person.",
+ c_p1:"Buying a car from another country is a leap of faith. AUTOVILLE exists to remove that leap. Every car comes from a verified Japanese dealer or tuning shop, and you deal with the seller directly — no brokers who buy at auction and resell to you at a markup.",
+ c_p2:"We show you what a car really is: many real photos, the inspection report, and the full cost to your country. When we can't show something clearly, we don't list the car.",
+ c1:"Real photos, in detail",c1d:"Every car is shown with all 16 required shots, including close-ups of every flaw. No stock images.",
+ c2:"Direct from the seller",c2d:"Buyer and seller connect directly. Fewer middlemen means fewer places for trust to leak.",
+ c3:"One clear price",c3d:"Vehicle, export procedures and shipping together, before you commit. No surprise fees.",
+ c4:"Paperwork done for you",c4d:"Licensed export partners handle deregistration, customs and shipping. If your country needs a local agent, we tell you up front.",
+ eq:{ac:"Air conditioning",nav:"Navigation",leather:"Leather seats",sunroof:"Sunroof",abs:"ABS",airbag:"Airbags",keyless:"Keyless entry",bt:"Bluetooth audio",cam:"Backup camera",ltd:"Limited-slip diff"},
+ col:{blue:"Blue",red:"Red",white:"White",yellow:"Yellow",khaki:"Khaki",panda:"White / Black",gray:"Gray"},
+ bd:{Coupe:"Coupe",Sedan:"Sedan",SUV:"SUV / 4x4"},
+ dr:{AWD:"AWD",RWD:"RWD",FWD:"FWD","4WD":"4WD"}
+},
+ja:{
+ demo:"デモ — 掲載の車両・写真・価格はすべてデザイン確認用のダミーです",
+ nav_cars:"車を買う",nav_parts:"パーツ・グッズ",nav_guide:"日本案内",nav_trust:"安心の仕組み",
+ hero_h:"日本の車文化を、世界へ。",
+ hero_p:"すべての写真を公開し、すべての費用を明示し、輸出手続きまで対応。ブローカーを介さず、販売店から直接購入できます。",
+ btn_browse:"車を探す",btn_trust:"信頼の仕組み",
+ t1:"車を買う",t1d:"信頼できる日本の中古車・チューニングカー。すべての写真と、お住まいの国までの総額を確認できます。",t1g:"車を探す →",
+ t2:"パーツ・グッズを買う",t2d:"日本製のホイール、タイヤ、カスタムパーツを世界中へお届けします。",t2g:"パーツを探す →",
+ t3:"日本案内",t3d:"チューニングショップ、サーキット、イベント、フォトスポット、ドライブスポットを信頼できる形でご案内します。",t3g:"日本を楽しむ →",
+ find:"車を探す",featured:"注目の車",all:"すべて",any:"指定なし",search:"検索",
+ make:"メーカー",model:"車種",body:"ボディタイプ",max_price:"上限価格(FOB)",ship_to:"届け先",cond:"状態",trans:"ミッション",drive:"駆動方式",steer:"ハンドル",repair:"修復歴",
+ year_from:"年式(下限)",max_km:"走行距離(上限)",only_imp:"輸入できる車のみ",sort:"並び替え",
+ s_new:"年式が新しい順",s_plow:"価格が安い順",s_phigh:"価格が高い順",s_km:"走行距離が少ない順",
+ n_veh:"{n}台 · 価格は日本FOB",no_match:"条件に合う車がありません。条件を減らしてください。",
+ year:"年式",mileage:"走行距離",engine:"エンジン",color:"色",loc:"所在地",owners:"オーナー数",chassis:"型式",photos:"写真{n}枚",
+ fob:"車両価格(日本FOB)",est_total:"{d}までの総額目安",view:"詳細を見る",
+ stock:"ノーマル",tuned:"チューニング",mt:"MT",at:"AT",rhd:"右ハンドル",lhd:"左ハンドル",none:"なし",yes:"あり",no:"なし",
+ sec_summary:"車両概要",sec_overseas:"海外のお客様へ重要な情報",sec_equip:"装備",sec_comment:"販売店コメント",sec_insp:"検査・評価",sec_seller:"販売店",sec_photos:"写真",
+ fuel:"燃料",gasoline:"ガソリン",doors:"ドア数",seats:"乗車定員",power:"出力",disp:"排気量",port:"輸出港",mods:"改造内容",service:"整備記録",odo:"走行距離の確認",shaken:"車検の有効期限",
+ imp:"輸入の可否",imp_ok:"輸入できる見込み",imp_ng:"まだ輸入できません({y}年〜)",imp_chk:"各国の規制を要確認",imp_note:"デモ用の簡易ルールです。最終的な可否は輸出パートナーが国ごとに確認します。",
+ agent_warn:"⚠ この国では現地の代理人が必要な場合があります。手続きをご案内します。",
+ vehicle:"車両価格(FOB)",export_fee:"輸出手続き・国内輸送費",ocean:"{d}までの海上輸送(RoRo)",total:"総額目安",transit:"輸送日数の目安:{d}日。到着国の関税・税金は含みません。",
+ st1:"輸出抹消登録・書類",st2:"輸出の専門業者が船積みまで対応",st3:"ヤードから港、到着まで追跡",
+ request:"この車を問い合わせる",req_msg:"デモです。実際には、上の見積もりを添えて販売店への問い合わせが始まります。",
+ grade:"総合評価",ext:"外装",int:"内装",acc:"事故歴",
+ ext_v:"年式相応の軽い使用感(アップ写真をご確認ください)",int_v:"きれいで破れなし",acc_v:"報告なし",
+ insp_note:"日本語の検査表の原本を添付し、翻訳して掲載しています。",
+ verified:"審査済み販売店",spoken:"対応言語",stand:"写真基準を満たしています:{n} / {n}",stand_d:"必須の写真がすべてそろっているため、この車を掲載しています。",
+ orig:"原文(日本語)",trl:"翻訳",machine:"このデモでは機械翻訳です。本番では、確認済みの翻訳と車用語辞書を使います。",
+ back:"車の一覧へ",
+ c_k:"コンセプト · 車",c_h:"実物を見られなくても、信頼して買える日本車。",
+ c_p1:"海外から車を買うのは、不安の大きな決断です。AUTOVILLE はその不安をなくすために作りました。すべての車は審査済みの日本の販売店・チューニングショップのもので、販売店から直接購入できます。オークションで仕入れて上乗せして売るブローカーは介しません。",
+ c_p2:"車の本当の姿をお見せします。多くの実車写真、検査表、そしてお住まいの国までの総額。はっきり示せないものがある車は、掲載しません。",
+ c1:"細部までの実車写真",c1d:"すべての車を、傷のアップを含む必須16カットで掲載。イメージ写真は使いません。",
+ c2:"販売店から直接",c2d:"買い手と売り手が直接つながります。間に入る人が少ないほど、信頼は損なわれません。",
+ c3:"明確な価格",c3d:"車両、輸出手続き、輸送費を購入前にまとめて表示。後から費用が増えることはありません。",
+ c4:"手続きはお任せください",c4d:"輸出の専門業者が抹消登録、通関、船積みを担当。現地の代理人が必要な国は、事前にお知らせします。",
+ eq:{ac:"エアコン",nav:"ナビ",leather:"革シート",sunroof:"サンルーフ",abs:"ABS",airbag:"エアバッグ",keyless:"キーレス",bt:"Bluetoothオーディオ",cam:"バックカメラ",ltd:"LSD"},
+ col:{blue:"ブルー",red:"レッド",white:"ホワイト",yellow:"イエロー",khaki:"カーキ",panda:"白/黒",gray:"グレー"},
+ bd:{Coupe:"クーペ",Sedan:"セダン",SUV:"SUV・4WD"},
+ dr:{AWD:"AWD",RWD:"FR",FWD:"FF","4WD":"4WD"}
+},
+zh:{
+ demo:"演示 — 所有车辆、照片和价格均为设计评审用的虚拟数据",
+ nav_cars:"买车",nav_parts:"零件与用品",nav_guide:"日本向导",nav_trust:"信任机制",
+ hero_h:"把日本汽车文化,带给全世界。",
+ hero_p:"每一张照片都公开,每一笔费用都透明,出口手续全程代办——直接向卖家购买,没有中间商。",
+ btn_browse:"浏览车辆",btn_trust:"我们如何建立信任",
+ t1:"买车",t1d:"经过审核的日本二手车与改装车,展示全部照片以及送到您所在国家的总费用。",t1g:"浏览车辆 →",
+ t2:"购买零件与用品",t2d:"日本制造的轮毂、轮胎和改装零件,发往全球。",t2g:"浏览零件 →",
+ t3:"日本向导",t3d:"可信赖的向导服务:改装店、赛道、活动,以及日本最佳的拍照与兜风地点。",t3g:"探索日本 →",
+ find:"找车",featured:"精选车辆",all:"全部",any:"不限",search:"搜索",
+ make:"品牌",model:"车型",body:"车身类型",max_price:"最高价格(FOB)",ship_to:"目的地",cond:"状态",trans:"变速箱",drive:"驱动方式",steer:"方向盘",repair:"维修记录",
+ year_from:"起始年份",max_km:"最大里程",only_imp:"仅显示我能进口的车",sort:"排序",
+ s_new:"年份最新",s_plow:"价格从低到高",s_phigh:"价格从高到低",s_km:"里程最少",
+ n_veh:"{n} 辆车 · 价格为日本FOB价",no_match:"没有符合条件的车辆,请减少筛选条件。",
+ year:"年份",mileage:"里程",engine:"发动机",color:"颜色",loc:"所在地",owners:"车主数",chassis:"车型代码",photos:"{n} 张照片",
+ fob:"车价(日本FOB)",est_total:"到{d}的预计总价",view:"查看详情",
+ stock:"原厂",tuned:"已改装",mt:"手动",at:"自动",rhd:"右舵",lhd:"左舵",none:"无",yes:"有",no:"无",
+ sec_summary:"车辆概要",sec_overseas:"海外买家须知",sec_equip:"配置",sec_comment:"卖家说明",sec_insp:"检测报告",sec_seller:"卖家",sec_photos:"照片",
+ fuel:"燃料",gasoline:"汽油",doors:"车门数",seats:"座位数",power:"功率",disp:"排量",port:"出口港",mods:"改装内容",service:"保养记录",odo:"里程已核实",shaken:"日本车检(shaken)有效期至",
+ imp:"进口资格",imp_ok:"预计可以进口",imp_ng:"暂不可进口({y}年起)",imp_chk:"需确认当地法规",imp_note:"仅为演示用的简化规则。最终是否可进口,须由出口合作方按您所在国家确认。",
+ agent_warn:"⚠ 该国家进口可能需要当地代理人。我们会为您提供指引。",
+ vehicle:"车价(FOB)",export_fee:"出口手续及国内运输",ocean:"到{d}的海运(RoRo)",total:"预计总价",transit:"预计运输时间:{d}天。不含目的地的关税和税费。",
+ st1:"出口注销登记及文件",st2:"由持牌出口合作方负责装运",st3:"从堆场到港口到抵达全程追踪",
+ request:"咨询这辆车",req_msg:"仅为演示:实际网站将附上上方报价,向卖家发起咨询。",
+ grade:"综合评分",ext:"外观",int:"内饰",acc:"事故记录",
+ ext_v:"有与车龄相符的轻微使用痕迹(请查看特写照片)",int_v:"干净,无破损",acc_v:"无记录",
+ insp_note:"附有日文检测表原件,并已翻译。",
+ verified:"已审核卖家",spoken:"服务语言",stand:"已满足照片标准:{n} / {n}",stand_d:"必需照片全部齐全,因此才予以上架。",
+ orig:"原文(日语)",trl:"译文",machine:"本演示使用机器翻译。正式网站将使用经审校的翻译和汽车术语词典。",
+ back:"返回车辆列表",
+ c_k:"理念 · 汽车",c_h:"即使看不到实车,也能放心购买的日本车。",
+ c_p1:"跨国买车需要很大的信任。AUTOVILLE 就是为了消除这种担忧而存在。所有车辆都来自经过审核的日本经销商或改装店,您直接与卖家交易——没有在拍卖会买进再加价转卖的中间商。",
+ c_p2:"我们让您看到车辆的真实状况:大量实拍照片、检测报告,以及到您所在国家的总费用。如果无法清楚展示,我们就不上架这辆车。",
+ c1:"细致的实拍照片",c1d:"每辆车必须有16张规定照片,包括每处瑕疵的特写。绝不使用示意图。",
+ c2:"直接来自卖家",c2d:"买卖双方直接沟通。中间环节越少,信任越牢固。",
+ c3:"价格一目了然",c3d:"购买前即可看到车价、出口手续和运费的合计,没有隐藏费用。",
+ c4:"手续由我们代办",c4d:"持牌出口合作方负责注销、清关和装运。若您所在国家需要当地代理人,我们会提前告知。",
+ eq:{ac:"空调",nav:"导航",leather:"真皮座椅",sunroof:"天窗",abs:"ABS",airbag:"安全气囊",keyless:"无钥匙进入",bt:"蓝牙音响",cam:"倒车影像",ltd:"限滑差速器"},
+ col:{blue:"蓝色",red:"红色",white:"白色",yellow:"黄色",khaki:"卡其色",panda:"白/黑",gray:"灰色"},
+ bd:{Coupe:"双门轿跑",Sedan:"轿车",SUV:"SUV / 四驱"},
+ dr:{AWD:"全时四驱",RWD:"后驱",FWD:"前驱","4WD":"四驱"}
+},
+ko:{
+ demo:"데모 — 모든 차량·사진·가격은 디자인 검토용 더미 데이터입니다",
+ nav_cars:"자동차",nav_parts:"파츠·용품",nav_guide:"일본 가이드",nav_trust:"신뢰",
+ hero_h:"일본의 자동차 문화를 전 세계로.",
+ hero_p:"모든 사진을 공개하고, 모든 비용을 투명하게 보여주며, 수출 절차까지 대행합니다. 중간 브로커 없이 판매자에게 직접 구매하세요.",
+ btn_browse:"차량 보기",btn_trust:"신뢰를 만드는 방법",
+ t1:"자동차 구매",t1d:"검증된 일본 중고차와 튜닝카. 모든 사진과 고객님 국가까지의 총비용을 확인하세요.",t1g:"차량 보기 →",
+ t2:"파츠·용품 구매",t2d:"일본산 휠, 타이어, 커스텀 파츠를 전 세계로 배송합니다.",t2g:"파츠 보기 →",
+ t3:"일본 가이드",t3d:"튜닝숍, 서킷, 이벤트, 포토 스폿과 드라이브 스폿을 믿을 수 있게 안내합니다.",t3g:"일본 둘러보기 →",
+ find:"차량 찾기",featured:"추천 차량",all:"전체",any:"제한 없음",search:"검색",
+ make:"제조사",model:"모델",body:"차체 형태",max_price:"최고 가격(FOB)",ship_to:"배송지",cond:"상태",trans:"변속기",drive:"구동방식",steer:"핸들",repair:"수리 이력",
+ year_from:"연식(이상)",max_km:"최대 주행거리",only_imp:"수입 가능한 차량만",sort:"정렬",
+ s_new:"최신 연식순",s_plow:"가격 낮은순",s_phigh:"가격 높은순",s_km:"주행거리 짧은순",
+ n_veh:"{n}대 · 가격은 일본 FOB 기준",no_match:"조건에 맞는 차량이 없습니다. 필터를 줄여보세요.",
+ year:"연식",mileage:"주행거리",engine:"엔진",color:"색상",loc:"소재지",owners:"소유자 수",chassis:"형식 코드",photos:"사진 {n}장",
+ fob:"차량 가격(일본 FOB)",est_total:"{d}까지 예상 총액",view:"자세히 보기",
+ stock:"순정",tuned:"튜닝",mt:"수동",at:"자동",rhd:"우핸들",lhd:"좌핸들",none:"없음",yes:"있음",no:"없음",
+ sec_summary:"차량 개요",sec_overseas:"해외 구매자 필수 정보",sec_equip:"장비",sec_comment:"판매자 코멘트",sec_insp:"검사 보고서",sec_seller:"판매자",sec_photos:"사진",
+ fuel:"연료",gasoline:"가솔린",doors:"도어 수",seats:"승차 정원",power:"출력",disp:"배기량",port:"수출항",mods:"개조 내용",service:"정비 기록",odo:"주행거리 확인",shaken:"일본 차검(샤켄) 유효기간",
+ imp:"수입 가능 여부",imp_ok:"수입 가능 예상",imp_ng:"아직 수입 불가({y}년부터)",imp_chk:"현지 규정 확인 필요",imp_note:"데모용 간이 규칙입니다. 최종 가능 여부는 수출 파트너가 국가별로 확인합니다.",
+ agent_warn:"⚠ 이 국가는 수입 시 현지 대리인이 필요할 수 있습니다. 절차를 안내해 드립니다.",
+ vehicle:"차량 가격(FOB)",export_fee:"수출 절차 및 국내 운송",ocean:"{d}까지 해상 운송(RoRo)",total:"예상 총액",transit:"예상 운송 기간: {d}일. 도착지의 관세·세금은 포함되지 않습니다.",
+ st1:"수출 말소 등록 및 서류",st2:"면허를 가진 수출 파트너가 선적 담당",st3:"야적장에서 항구, 도착까지 추적",
+ request:"이 차량 문의하기",req_msg:"데모입니다. 실제 사이트에서는 위 견적을 첨부해 판매자에게 문의가 시작됩니다.",
+ grade:"종합 평가",ext:"외관",int:"실내",acc:"사고 이력",
+ ext_v:"연식에 맞는 약간의 사용감(확대 사진 참고)",int_v:"깨끗함, 찢어짐 없음",acc_v:"보고 없음",
+ insp_note:"일본어 검사표 원본을 첨부하고 번역하여 게시합니다.",
+ verified:"검증된 판매자",spoken:"지원 언어",stand:"사진 기준 충족: {n} / {n}",stand_d:"필수 사진이 모두 갖춰져 있어 이 차량을 게시했습니다.",
+ orig:"원문(일본어)",trl:"번역",machine:"이 데모는 기계 번역을 사용합니다. 실제 사이트는 검수된 번역과 자동차 용어 사전을 사용합니다.",
+ back:"차량 목록으로",
+ c_k:"컨셉 · 자동차",c_h:"직접 보지 않고도 믿고 살 수 있는 일본 자동차.",
+ c_p1:"해외에서 차를 사는 것은 큰 믿음이 필요한 결정입니다. AUTOVILLE은 그 불안을 없애기 위해 만들어졌습니다. 모든 차량은 검증된 일본 딜러·튜닝숍의 차량이며, 판매자와 직접 거래합니다. 경매에서 사 와서 마진을 붙여 파는 브로커는 없습니다.",
+ c_p2:"차의 진짜 모습을 보여드립니다. 많은 실물 사진, 검사 보고서, 그리고 고객님 국가까지의 총비용. 분명하게 보여줄 수 없는 차량은 게시하지 않습니다.",
+ c1:"세밀한 실물 사진",c1d:"모든 차량은 흠집 확대 사진을 포함한 필수 16컷을 게시합니다. 이미지 사진은 쓰지 않습니다.",
+ c2:"판매자에게 직접",c2d:"구매자와 판매자가 직접 연결됩니다. 중간 단계가 적을수록 신뢰가 지켜집니다.",
+ c3:"명확한 가격",c3d:"차량, 수출 절차, 운송비를 구매 전에 한 번에 보여드립니다. 숨은 비용은 없습니다.",
+ c4:"서류는 저희가 처리",c4d:"면허를 가진 수출 파트너가 말소, 통관, 선적을 담당합니다. 현지 대리인이 필요한 국가는 미리 알려드립니다.",
+ eq:{ac:"에어컨",nav:"내비게이션",leather:"가죽 시트",sunroof:"선루프",abs:"ABS",airbag:"에어백",keyless:"키리스",bt:"블루투스 오디오",cam:"후방 카메라",ltd:"LSD"},
+ col:{blue:"블루",red:"레드",white:"화이트",yellow:"옐로",khaki:"카키",panda:"화이트/블랙",gray:"그레이"},
+ bd:{Coupe:"쿠페",Sedan:"세단",SUV:"SUV / 4WD"},
+ dr:{AWD:"AWD",RWD:"후륜구동",FWD:"전륜구동","4WD":"4WD"}
+},
+es:{
+ demo:"DEMO — todos los vehículos, fotos y precios son datos ficticios solo para revisión de diseño",
+ nav_cars:"Coches",nav_parts:"Piezas y artículos",nav_guide:"Guía de Japón",nav_trust:"Confianza",
+ hero_h:"La cultura del automóvil japonés, entregada al mundo.",
+ hero_p:"Compre coches japoneses verificados con todas las fotos a la vista, todos los costes visibles y todos los trámites de exportación resueltos, directamente al vendedor y sin intermediarios.",
+ btn_browse:"Ver coches",btn_trust:"Cómo generamos confianza",
+ t1:"Comprar un coche",t1d:"Coches japoneses de segunda mano y tuneados, verificados, con todas las fotos y el coste total hasta su país.",t1g:"Ver coches →",
+ t2:"Comprar piezas y artículos",t2d:"Llantas, neumáticos y piezas de personalización hechas en Japón, enviadas a todo el mundo.",t2g:"Ver piezas →",
+ t3:"Guía de Japón",t3d:"Orientación de confianza a talleres de tuning, circuitos, eventos y los mejores lugares para fotos y conducción en Japón.",t3g:"Explorar Japón →",
+ find:"Buscar un coche",featured:"Coches destacados",all:"Todos",any:"Cualquiera",search:"Buscar",
+ make:"Marca",model:"Modelo",body:"Carrocería",max_price:"Precio máx. (FOB)",ship_to:"Enviar a",cond:"Estado",trans:"Transmisión",drive:"Tracción",steer:"Volante",repair:"Historial de reparaciones",
+ year_from:"Año desde",max_km:"Kilometraje máx.",only_imp:"Solo coches que puedo importar",sort:"Ordenar",
+ s_new:"Año más reciente",s_plow:"Precio: de menor a mayor",s_phigh:"Precio: de mayor a menor",s_km:"Menor kilometraje",
+ n_veh:"{n} vehículos · precios FOB Japón",no_match:"Ningún vehículo coincide. Pruebe a quitar algún filtro.",
+ year:"Año",mileage:"Kilometraje",engine:"Motor",color:"Color",loc:"Ubicación",owners:"Propietarios",chassis:"Código de chasis",photos:"{n} fotos",
+ fob:"Precio del vehículo (FOB Japón)",est_total:"Total est. a {d}",view:"Ver detalles",
+ stock:"De serie",tuned:"Modificado",mt:"Manual",at:"Automático",rhd:"Volante a la derecha (RHD)",lhd:"Volante a la izquierda (LHD)",none:"Ninguno",yes:"Sí",no:"No",
+ sec_summary:"Resumen del vehículo",sec_overseas:"Importante para compradores internacionales",sec_equip:"Equipamiento",sec_comment:"Comentario del vendedor",sec_insp:"Informe de inspección",sec_seller:"Vendedor",sec_photos:"Fotos",
+ fuel:"Combustible",gasoline:"Gasolina",doors:"Puertas",seats:"Plazas",power:"Potencia",disp:"Cilindrada",port:"Puerto de exportación",mods:"Modificaciones",service:"Historial de mantenimiento",odo:"Kilometraje verificado",shaken:"Inspección japonesa (shaken) válida hasta",
+ imp:"Elegibilidad de importación",imp_ok:"Probablemente importable",imp_ng:"Aún no importable ({y})",imp_chk:"Consulte la normativa local con nosotros",imp_note:"Reglas simplificadas solo para la demo. La normativa definitiva debe confirmarla el socio de exportación para su país.",
+ agent_warn:"⚠ Este país puede exigir un agente local para la importación. Le guiaremos en el proceso.",
+ vehicle:"Vehículo (FOB)",export_fee:"Trámites de exportación y transporte interno",ocean:"Transporte marítimo (RoRo) a {d}",total:"Total estimado",transit:"Tránsito estimado: {d} días. No incluye aranceles ni impuestos en destino.",
+ st1:"Baja para exportación y documentos",st2:"Un socio de exportación autorizado gestiona el envío",st3:"Seguimiento del depósito al puerto y a la llegada",
+ request:"Solicitar este coche",req_msg:"Solo demo: en el sitio real esto inicia una solicitud al vendedor con el presupuesto adjunto.",
+ grade:"Calificación general",ext:"Exterior",int:"Interior",acc:"Historial de accidentes",
+ ext_v:"Desgaste leve acorde con la edad (vea las fotos de detalle)",int_v:"Limpio, sin desgarros",acc_v:"Ninguno registrado",
+ insp_note:"La hoja de inspección japonesa original se adjunta y está traducida.",
+ verified:"Vendedor verificado",spoken:"Idiomas",stand:"Estándar de fotos cumplido: {n} / {n}",stand_d:"Este anuncio solo se publica porque están todas las fotos obligatorias.",
+ orig:"Original (japonés)",trl:"Traducción",machine:"Traducción automática solo para esta demo. El sitio real usa traducciones revisadas y un diccionario de términos de automoción.",
+ back:"Volver a coches",
+ c_k:"Concepto · Coches",c_h:"Coches japoneses en los que puede confiar, sin verlos en persona.",
+ c_p1:"Comprar un coche en otro país exige mucha confianza. AUTOVILLE existe para eliminar ese salto de fe. Cada coche proviene de un concesionario o taller de tuning japonés verificado, y usted trata directamente con el vendedor, sin intermediarios que compran en subasta y revenden con recargo.",
+ c_p2:"Le mostramos lo que el coche es de verdad: muchas fotos reales, el informe de inspección y el coste total hasta su país. Si no podemos mostrar algo con claridad, no publicamos el coche.",
+ c1:"Fotos reales, al detalle",c1d:"Cada coche se muestra con las 16 fotos obligatorias, incluidos primeros planos de cada defecto. Sin imágenes de archivo.",
+ c2:"Directo del vendedor",c2d:"Comprador y vendedor se conectan directamente. Menos intermediarios, menos pérdida de confianza.",
+ c3:"Un precio claro",c3d:"Vehículo, trámites de exportación y envío juntos, antes de comprometerse. Sin costes sorpresa.",
+ c4:"Nos ocupamos del papeleo",c4d:"Socios de exportación autorizados gestionan la baja, la aduana y el envío. Si su país exige un agente local, se lo decimos desde el principio.",
+ eq:{ac:"Aire acondicionado",nav:"Navegador",leather:"Asientos de cuero",sunroof:"Techo solar",abs:"ABS",airbag:"Airbags",keyless:"Acceso sin llave",bt:"Audio Bluetooth",cam:"Cámara trasera",ltd:"Diferencial autoblocante"},
+ col:{blue:"Azul",red:"Rojo",white:"Blanco",yellow:"Amarillo",khaki:"Caqui",panda:"Blanco / Negro",gray:"Gris"},
+ bd:{Coupe:"Coupé",Sedan:"Sedán",SUV:"SUV / 4x4"},
+ dr:{AWD:"AWD",RWD:"Tracción trasera",FWD:"Tracción delantera","4WD":"4x4"}
+},
+ar:{
+ demo:"عرض تجريبي — جميع السيارات والصور والأسعار بيانات وهمية لمراجعة التصميم فقط",
+ nav_cars:"السيارات",nav_parts:"قطع الغيار والمنتجات",nav_guide:"دليل اليابان",nav_trust:"الثقة",
+ hero_h:"ثقافة السيارات اليابانية تصل إلى العالم.",
+ hero_p:"اشترِ سيارات يابانية موثّقة مع عرض كل الصور وكل التكاليف وإنجاز كل خطوات التصدير — مباشرة من البائع ودون وسطاء.",
+ btn_browse:"تصفّح السيارات",btn_trust:"كيف نبني الثقة",
+ t1:"شراء سيارة",t1d:"سيارات يابانية مستعملة ومعدّلة موثّقة، مع كل الصور والتكلفة الإجمالية حتى بلدك.",t1g:"تصفّح السيارات ←",
+ t2:"شراء القطع والمنتجات",t2d:"جنوط وإطارات وقطع تعديل صُنعت في اليابان، تُشحن إلى جميع أنحاء العالم.",t2g:"تصفّح القطع ←",
+ t3:"دليل اليابان",t3d:"إرشاد موثوق إلى ورش التعديل والحلبات والفعاليات وأفضل أماكن التصوير والقيادة في اليابان.",t3g:"اكتشف اليابان ←",
+ find:"ابحث عن سيارة",featured:"سيارات مميزة",all:"الكل",any:"أي",search:"بحث",
+ make:"الماركة",model:"الطراز",body:"نوع الهيكل",max_price:"أقصى سعر (FOB)",ship_to:"الشحن إلى",cond:"الحالة",trans:"ناقل الحركة",drive:"الدفع",steer:"المقود",repair:"سجل الإصلاح",
+ year_from:"من سنة",max_km:"أقصى مسافة مقطوعة",only_imp:"السيارات التي يمكنني استيرادها فقط",sort:"ترتيب",
+ s_new:"الأحدث موديلًا",s_plow:"السعر: من الأقل إلى الأعلى",s_phigh:"السعر: من الأعلى إلى الأقل",s_km:"الأقل مسافة",
+ n_veh:"{n} سيارة · الأسعار FOB اليابان",no_match:"لا توجد سيارات مطابقة. جرّب إزالة بعض عوامل التصفية.",
+ year:"السنة",mileage:"المسافة المقطوعة",engine:"المحرك",color:"اللون",loc:"الموقع",owners:"عدد الملّاك",chassis:"رمز الهيكل",photos:"{n} صورة",
+ fob:"سعر السيارة (FOB اليابان)",est_total:"الإجمالي التقديري إلى {d}",view:"عرض التفاصيل",
+ stock:"أصلية",tuned:"معدّلة",mt:"يدوي",at:"أوتوماتيك",rhd:"مقود يمين (RHD)",lhd:"مقود يسار (LHD)",none:"لا يوجد",yes:"نعم",no:"لا",
+ sec_summary:"ملخص السيارة",sec_overseas:"معلومات مهمة للمشترين من الخارج",sec_equip:"التجهيزات",sec_comment:"تعليق البائع",sec_insp:"تقرير الفحص",sec_seller:"البائع",sec_photos:"الصور",
+ fuel:"الوقود",gasoline:"بنزين",doors:"الأبواب",seats:"المقاعد",power:"القدرة",disp:"سعة المحرك",port:"ميناء التصدير",mods:"التعديلات",service:"سجل الصيانة",odo:"تم التحقق من العداد",shaken:"الفحص الياباني (شاكن) ساري حتى",
+ imp:"أهلية الاستيراد",imp_ok:"يُحتمل استيرادها",imp_ng:"غير قابلة للاستيراد بعد ({y})",imp_chk:"يلزم التحقق من اللوائح المحلية",imp_note:"قواعد مبسّطة للعرض التجريبي فقط. يجب أن يؤكد شريك التصدير القواعد النهائية لبلدك.",
+ agent_warn:"⚠ قد تتطلب هذه الدولة وكيلًا محليًا للاستيراد. سنرشدك خلال الإجراءات.",
+ vehicle:"السيارة (FOB)",export_fee:"إجراءات التصدير والنقل الداخلي",ocean:"الشحن البحري (RoRo) إلى {d}",total:"الإجمالي التقديري",transit:"مدة النقل المتوقعة: {d} يومًا. لا تشمل الرسوم الجمركية والضرائب في بلد الوصول.",
+ st1:"إلغاء التسجيل للتصدير والمستندات",st2:"شريك تصدير مرخّص يتولى الشحن",st3:"تتبّع من الساحة إلى الميناء حتى الوصول",
+ request:"اطلب هذه السيارة",req_msg:"عرض تجريبي فقط: في الموقع الحقيقي يبدأ هذا طلبًا إلى البائع مرفقًا به العرض أعلاه.",
+ grade:"التقييم العام",ext:"الخارج",int:"الداخل",acc:"سجل الحوادث",
+ ext_v:"اهتراء طفيف يناسب عمر السيارة (انظر الصور المقرّبة)",int_v:"نظيف دون تمزق",acc_v:"لا يوجد",
+ insp_note:"ورقة الفحص اليابانية الأصلية مرفقة ومترجمة.",
+ verified:"بائع موثّق",spoken:"اللغات",stand:"تم استيفاء معيار الصور: {n} / {n}",stand_d:"لا تُنشر هذه السيارة إلا لأن جميع الصور المطلوبة موجودة.",
+ orig:"النص الأصلي (ياباني)",trl:"الترجمة",machine:"ترجمة آلية لهذا العرض فقط. يستخدم الموقع الحقيقي ترجمات مراجَعة وقاموس مصطلحات السيارات.",
+ back:"العودة إلى السيارات",
+ c_k:"الفكرة · السيارات",c_h:"سيارات يابانية يمكنك الوثوق بها دون رؤيتها شخصيًا.",
+ c_p1:"شراء سيارة من بلد آخر يتطلب ثقة كبيرة. وُجد AUTOVILLE ليزيل هذا القلق. كل سيارة تأتي من وكيل أو ورشة تعديل ياباني موثّق، وتتعامل مع البائع مباشرة — دون وسطاء يشترون من المزاد ويبيعون لك بهامش ربح.",
+ c_p2:"نُظهر لك حقيقة السيارة: صور فعلية كثيرة، وتقرير الفحص، والتكلفة الكاملة حتى بلدك. وإذا لم نستطع عرض شيء بوضوح، فلن ننشر السيارة.",
+ c1:"صور حقيقية بالتفصيل",c1d:"تُعرض كل سيارة بجميع اللقطات الـ16 المطلوبة، ومنها لقطات مقرّبة لكل عيب. لا صور توضيحية.",
+ c2:"مباشرة من البائع",c2d:"يتواصل المشتري والبائع مباشرة. كلما قلّ الوسطاء، حُفظت الثقة.",
+ c3:"سعر واضح",c3d:"السيارة وإجراءات التصدير والشحن معًا قبل أن تلتزم. لا رسوم مفاجئة.",
+ c4:"نتولى الأوراق عنك",c4d:"يتولى شركاء تصدير مرخّصون إلغاء التسجيل والتخليص الجمركي والشحن. وإذا كان بلدك يتطلب وكيلًا محليًا فسنخبرك مسبقًا.",
+ eq:{ac:"تكييف",nav:"نظام ملاحة",leather:"مقاعد جلد",sunroof:"فتحة سقف",abs:"ABS",airbag:"وسائد هوائية",keyless:"دخول بدون مفتاح",bt:"صوت بلوتوث",cam:"كاميرا خلفية",ltd:"ديفرنشال محدود الانزلاق"},
+ col:{blue:"أزرق",red:"أحمر",white:"أبيض",yellow:"أصفر",khaki:"كاكي",panda:"أبيض / أسود",gray:"رمادي"},
+ bd:{Coupe:"كوبيه",Sedan:"سيدان",SUV:"دفع رباعي / SUV"},
+ dr:{AWD:"دفع رباعي دائم",RWD:"دفع خلفي",FWD:"دفع أمامي","4WD":"دفع رباعي"}
+}
+};
+let LANG=localStorage.getItem("av_lang")||"en";
+const t=(k,v)=>{let s=(T[LANG]&&T[LANG][k])??T.en[k]??k;if(v)for(const x in v)s=s.replace(new RegExp("\\{"+x+"\\}","g"),v[x]);return s;};
+const tm=(grp,k)=>((T[LANG]&&T[LANG][grp]&&T[LANG][grp][k])??T.en[grp][k]??k);
+const locale=()=>({en:"en-US",ja:"ja-JP",zh:"zh-CN",ko:"ko-KR",es:"es-ES",ar:"en-US"}[LANG]);
+const fmt=n=>"$"+n.toLocaleString("en-US");
+const kmf=n=>n.toLocaleString(locale())+" km";
+function applyLang(){const l=LANGS.find(x=>x[0]===LANG)||LANGS[0];document.documentElement.lang=l[0];document.documentElement.dir=l[2];}
+
+/* ---------------- dummy data ---------------- */
 const PHOTO_SET=["Front 3/4","Rear 3/4","Left side","Right side","Front","Rear","Dashboard","Front seats","Rear seats","Odometer","Engine bay","Underbody","Wheels & tires","Trunk","Scratch / dent close-up","Inspection sheet"];
 const CARS=[
- {id:"jdm-001",make:"Nissan",model:"Skyline GT-R",grade:"V-Spec",year:1998,km:71200,fob:62000,body:"Coupe",mods:"Stock",trans:"MT",drive:"AWD",engine:"2.6L twin-turbo I6",color:"Bayside Blue",score:"4.5",pref:"Kanagawa",shop:"Verified Dealer A",c:["#1c3a5e","#6fa3d8"]},
- {id:"jdm-002",make:"Toyota",model:"Supra",grade:"RZ",year:1997,km:88400,fob:78000,body:"Coupe",mods:"Tuned",trans:"MT",drive:"RWD",engine:"3.0L twin-turbo I6",color:"Renaissance Red",score:"4",pref:"Aichi",shop:"Verified Tuning Shop B",c:["#7a1c1c","#d86f6f"]},
- {id:"jdm-003",make:"Mazda",model:"RX-7",grade:"Type RS",year:1999,km:64300,fob:41000,body:"Coupe",mods:"Stock",trans:"MT",drive:"RWD",engine:"1.3L twin-turbo rotary",color:"Vintage Red",score:"4",pref:"Hiroshima",shop:"Verified Dealer C",c:["#5e1c1c","#e08a5a"]},
- {id:"jdm-004",make:"Honda",model:"NSX",grade:"Type R",year:2002,km:39800,fob:185000,body:"Coupe",mods:"Stock",trans:"MT",drive:"RWD",engine:"3.2L V6 VTEC",color:"Championship White",score:"4.5",pref:"Saitama",shop:"Verified Dealer D",c:["#8d8d8d","#e9e9e9"]},
- {id:"jdm-005",make:"Subaru",model:"Impreza WRX STI",grade:"Version VI",year:1999,km:97500,fob:29800,body:"Sedan",mods:"Tuned",trans:"MT",drive:"AWD",engine:"2.0L turbo flat-4",color:"Sonic Blue",score:"3.5",pref:"Gunma",shop:"Verified Tuning Shop E",c:["#12306b","#4f86e0"]},
- {id:"jdm-006",make:"Mitsubishi",model:"Lancer Evolution",grade:"VI GSR",year:1999,km:83100,fob:36500,body:"Sedan",mods:"Stock",trans:"MT",drive:"AWD",engine:"2.0L turbo I4",color:"Scotia White",score:"4",pref:"Osaka",shop:"Verified Dealer F",c:["#6b6b6b","#d9d9d9"]},
- {id:"jdm-007",make:"Toyota",model:"AE86 Sprinter Trueno",grade:"GT-APEX",year:1985,km:132000,fob:52000,body:"Coupe",mods:"Tuned",trans:"MT",drive:"RWD",engine:"1.6L 4A-GE",color:"Panda White/Black",score:"3.5",pref:"Tochigi",shop:"Verified Tuning Shop G",c:["#222","#bdbdbd"]},
- {id:"jdm-008",make:"Suzuki",model:"Jimny",grade:"XC",year:2016,km:42000,fob:14800,body:"SUV / 4x4",mods:"Stock",trans:"AT",drive:"4WD",engine:"0.66L turbo I3",color:"Khaki",score:"4",pref:"Nagano",shop:"Verified Dealer H",c:["#4b5a2c","#a9bb78"]},
- {id:"jdm-009",make:"Nissan",model:"Silvia",grade:"S15 Spec-R",year:2001,km:76800,fob:33500,body:"Coupe",mods:"Tuned",trans:"MT",drive:"RWD",engine:"2.0L turbo SR20DET",color:"Lightning Yellow",score:"4",pref:"Chiba",shop:"Verified Tuning Shop I",c:["#8a6a00","#f0cf3a"]}
+ {id:"jdm-001",make:"Nissan",model:"Skyline GT-R",grade:"V-Spec",year:1998,km:71200,fob:62000,body:"Coupe",mods:"stock",trans:"mt",drive:"AWD",cc:2568,ps:280,eng:"RB26DETT 2.6L twin-turbo I6",color:"blue",colorName:"Bayside Blue",score:"4.5",pref:"Kanagawa",port:"Yokohama",shop:"Verified Dealer A",code:"BNR34",owners:2,repair:false,doors:2,seats:4,shaken:"2027-03",modlist:"None (all original)",eq:["ac","abs","airbag","leather","ltd","cam"],langs:["EN","JA"],c:["#1c3a5e","#6fa3d8"],
+  note:{ja:"ワンオーナー期間が長く、記録簿あり。下回りの錆なし。ノーマル状態を維持した個体です。",en:"Long-term single owner with service records. No underbody rust. A well-kept original example."}},
+ {id:"jdm-002",make:"Toyota",model:"Supra",grade:"RZ",year:1997,km:88400,fob:78000,body:"Coupe",mods:"tuned",trans:"mt",drive:"RWD",cc:2997,ps:330,eng:"2JZ-GTE 3.0L twin-turbo I6",color:"red",colorName:"Renaissance Red",score:"4",pref:"Aichi",port:"Nagoya",shop:"Verified Tuning Shop B",code:"JZA80",owners:3,repair:false,doors:2,seats:4,shaken:"2026-11",modlist:"Upgraded turbos, exhaust, coilovers (invoices available)",eq:["ac","abs","airbag","leather","sunroof","ltd"],langs:["EN","JA","ZH"],c:["#7a1c1c","#d86f6f"],
+  note:{ja:"信頼できるチューニングショップで仕様変更済み。施工内容の請求書あり。",en:"Modified at a trusted tuning shop. Invoices for all work are available."}},
+ {id:"jdm-003",make:"Mazda",model:"RX-7",grade:"Type RS",year:1999,km:64300,fob:41000,body:"Coupe",mods:"stock",trans:"mt",drive:"RWD",cc:1308,ps:280,eng:"13B-REW 1.3L twin-turbo rotary",color:"red",colorName:"Vintage Red",score:"4",pref:"Hiroshima",port:"Hiroshima",shop:"Verified Dealer C",code:"FD3S",owners:2,repair:false,doors:2,seats:2,shaken:"2027-01",modlist:"None (all original)",eq:["ac","abs","airbag","ltd"],langs:["EN","JA"],c:["#5e1c1c","#e08a5a"],
+  note:{ja:"ロータリーの圧縮測定済み。調子の良い個体です。",en:"Rotary compression test completed. Runs well."}},
+ {id:"jdm-004",make:"Honda",model:"NSX",grade:"Type R",year:2002,km:39800,fob:185000,body:"Coupe",mods:"stock",trans:"mt",drive:"RWD",cc:3179,ps:280,eng:"C32B 3.2L V6 VTEC",color:"white",colorName:"Championship White",score:"4.5",pref:"Saitama",port:"Yokohama",shop:"Verified Dealer D",code:"NA2",owners:1,repair:false,doors:2,seats:2,shaken:"2027-06",modlist:"None (all original)",eq:["ac","abs","airbag","ltd","keyless"],langs:["EN","JA"],c:["#8d8d8d","#e9e9e9"],
+  note:{ja:"走行少なめのコレクション級。純正書類一式あり。",en:"Collector-grade, low mileage. Complete original documents."}},
+ {id:"jdm-005",make:"Subaru",model:"Impreza WRX STI",grade:"Version VI",year:1999,km:97500,fob:29800,body:"Sedan",mods:"tuned",trans:"mt",drive:"AWD",cc:1994,ps:280,eng:"EJ207 2.0L turbo flat-4",color:"blue",colorName:"Sonic Blue",score:"3.5",pref:"Gunma",port:"Yokohama",shop:"Verified Tuning Shop E",code:"GC8",owners:4,repair:true,doors:4,seats:5,shaken:"2026-09",modlist:"Intake, exhaust, ECU tune",eq:["ac","abs","airbag"],langs:["EN","JA","KO"],c:["#12306b","#4f86e0"],
+  note:{ja:"過去に右フロントを修復(詳細写真あり)。走りは良好です。",en:"Right front repaired in the past (detailed photos attached). Drives well."}},
+ {id:"jdm-006",make:"Mitsubishi",model:"Lancer Evolution",grade:"VI GSR",year:1999,km:83100,fob:36500,body:"Sedan",mods:"stock",trans:"mt",drive:"AWD",cc:1997,ps:280,eng:"4G63 2.0L turbo I4",color:"white",colorName:"Scotia White",score:"4",pref:"Osaka",port:"Osaka",shop:"Verified Dealer F",code:"CP9A",owners:3,repair:false,doors:4,seats:5,shaken:"2027-02",modlist:"None (all original)",eq:["ac","abs","airbag","ltd"],langs:["EN","JA"],c:["#6b6b6b","#d9d9d9"],
+  note:{ja:"ノーマル状態。整備記録簿あり。",en:"Original condition with service records."}},
+ {id:"jdm-007",make:"Toyota",model:"AE86 Sprinter Trueno",grade:"GT-APEX",year:1985,km:132000,fob:52000,body:"Coupe",mods:"tuned",trans:"mt",drive:"RWD",cc:1587,ps:130,eng:"4A-GE 1.6L",color:"panda",colorName:"Panda White/Black",score:"3.5",pref:"Tochigi",port:"Yokohama",shop:"Verified Tuning Shop G",code:"AE86",owners:5,repair:false,doors:2,seats:4,shaken:"2026-12",modlist:"Engine rebuilt, coilovers, LSD",eq:["ac","ltd"],langs:["EN","JA"],c:["#222","#bdbdbd"],
+  note:{ja:"エンジンOH済み。人気の定番モデルです。",en:"Engine rebuilt. A beloved classic."}},
+ {id:"jdm-008",make:"Suzuki",model:"Jimny",grade:"XC",year:2016,km:42000,fob:14800,body:"SUV",mods:"stock",trans:"at",drive:"4WD",cc:658,ps:64,eng:"R06A 0.66L turbo I3",color:"khaki",colorName:"Khaki",score:"4",pref:"Nagano",port:"Nagoya",shop:"Verified Dealer H",code:"JB23W",owners:1,repair:false,doors:3,seats:4,shaken:"2027-04",modlist:"None (all original)",eq:["ac","abs","airbag","keyless","bt","cam","nav"],langs:["EN","JA","ZH"],c:["#4b5a2c","#a9bb78"],
+  note:{ja:"ワンオーナー。禁煙車。きれいな状態です。",en:"One owner, non-smoker. Clean condition."}},
+ {id:"jdm-009",make:"Nissan",model:"Silvia",grade:"S15 Spec-R",year:2001,km:76800,fob:33500,body:"Coupe",mods:"tuned",trans:"mt",drive:"RWD",cc:1998,ps:250,eng:"SR20DET 2.0L turbo I4",color:"yellow",colorName:"Lightning Yellow",score:"4",pref:"Chiba",port:"Yokohama",shop:"Verified Tuning Shop I",code:"S15",owners:3,repair:false,doors:2,seats:4,shaken:"2027-05",modlist:"Coilovers, exhaust, LSD",eq:["ac","abs","airbag","ltd"],langs:["EN","JA","KO"],c:["#8a6a00","#f0cf3a"],
+  note:{ja:"サーキット用ではなく街乗り中心で使われた個体。",en:"Mostly street driven, not a track car."}}
 ];
 const DEST={
- "United States":{roro:2150,exp:690,agent:false,days:"35–50"},
- "United Kingdom":{roro:2480,exp:690,agent:false,days:"45–60"},
- "Australia":{roro:1820,exp:690,agent:true,days:"30–45"},
- "New Zealand":{roro:1650,exp:690,agent:false,days:"30–40"},
- "Germany":{roro:2390,exp:690,agent:false,days:"45–60"},
- "United Arab Emirates":{roro:1480,exp:690,agent:true,days:"25–35"},
- "Thailand":{roro:1190,exp:690,agent:true,days:"15–25"},
- "Canada":{roro:2250,exp:690,agent:false,days:"40–55"}
+ "United States":{roro:2150,exp:690,agent:false,days:"35–50",rule:{type:"age",years:25}},
+ "United Kingdom":{roro:2480,exp:690,agent:false,days:"45–60",rule:{type:"check"}},
+ "Australia":{roro:1820,exp:690,agent:true,days:"30–45",rule:{type:"age",years:25}},
+ "New Zealand":{roro:1650,exp:690,agent:false,days:"30–40",rule:{type:"ok"}},
+ "Germany":{roro:2390,exp:690,agent:false,days:"45–60",rule:{type:"check"}},
+ "United Arab Emirates":{roro:1480,exp:690,agent:true,days:"25–35",rule:{type:"check"}},
+ "Thailand":{roro:1190,exp:690,agent:true,days:"15–25",rule:{type:"check"}},
+ "Canada":{roro:2250,exp:690,agent:false,days:"40–55",rule:{type:"age",years:15}}
 };
-const $=s=>document.querySelector(s);
-const fmt=n=>"$"+n.toLocaleString("en-US");
-const km=n=>n.toLocaleString("en-US")+" km";
+/* simplified demo import rules: ok / ng / check */
+function importStatus(car,dest){
+ const r=DEST[dest].rule;
+ if(r.type==="ok")return{s:"ok"};
+ if(r.type==="age"){const y=car.year+r.years;return y<=NOW_YEAR?{s:"ok"}:{s:"ng",y};}
+ return{s:"check"};
+}
+const destSaved=()=>localStorage.getItem("av_dest")||"United States";
+const setDest=d=>localStorage.setItem("av_dest",d);
+const total=(c,d)=>c.fob+DEST[d].exp+DEST[d].roro;
 
-/* ---------- placeholder photos (SVG data URI) ---------- */
-function photo(car,i,big){
- const [a,b]=car.c, label=PHOTO_SET[i%PHOTO_SET.length].replace(/&/g,'&amp;');
+/* ---------------- placeholder photo ---------------- */
+function photo(car,i){
+ const [a,b]=car.c, label=PHOTO_SET[i%PHOTO_SET.length].replace(/&/g,"&amp;");
  const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${a}'/><stop offset='1' stop-color='${b}'/></linearGradient></defs><rect width='600' height='400' fill='url(#g)'/><g fill='none' stroke='#fff' stroke-opacity='.85' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'><path d='M110 250h380l-30-60-60-34H230l-70 34z'/><circle cx='190' cy='258' r='28' fill='#0006'/><circle cx='410' cy='258' r='28' fill='#0006'/></g><text x='300' y='330' fill='#fff' font-family='Arial' font-size='22' text-anchor='middle' opacity='.9'>${label}</text><text x='300' y='360' fill='#fff' font-family='Arial' font-size='13' text-anchor='middle' opacity='.6'>SAMPLE PHOTO — real photos required at launch</text></svg>`;
  return "data:image/svg+xml;utf8,"+encodeURIComponent(svg);
 }
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 
-/* ---------- views ---------- */
-const CONCEPT={
-cars:{k:"Concept · Cars",h:"Japanese cars you can trust — without seeing them in person.",
- p:["Buying a car from another country is a leap of faith. AUTOVILLE exists to remove that leap. Every car here comes from a verified Japanese dealer or tuning shop, and you deal with the seller directly — no brokers who buy at auction and resell to you at a markup.","We show you what a car really is: many real photos, the inspection report, and the full cost to your country. When we can't show something clearly, we don't list the car."],
- pts:[["Real photos, in detail","Every car is shown with all 16 required shots: inside, outside, engine bay, underbody, and close-ups of every flaw. No stock images."],["Direct from the seller","Buyer and seller are connected directly. Fewer middlemen means fewer places for trust to leak."],["One clear price","Vehicle, export procedures and shipping together, before you commit. No surprise fees."],["Paperwork done for you","Licensed export partners handle deregistration, customs and shipping. If your country needs a local agent, we tell you up front."]]},
-parts:{k:"Concept · Parts & Goods",h:"Japan's custom parts culture, shipped safely to your door.",
- p:["Japan makes some of the world's best wheels, suspension, exhausts and tuning parts, but they are hard to buy from abroad: unclear fitment, Japanese-only descriptions, and uncertain shipping cost.","AUTOVILLE brings these products to a global audience with clear English information, honest photos of the actual item, and shipping calculated for your country, so you know the full price and what fits your car before you pay."],
- pts:[["Genuine products only","Parts come from Japanese makers and verified shops. Authenticity and condition (new or used) are always stated."],["Fitment you can check","Choose your car and see what fits. Where we are not sure, we say so instead of guessing."],["Shipping calculated for you","Size, weight and destination are used to show the delivery cost automatically before checkout."],["Real photos of the item","What you see is the item you receive — especially for used and rare parts."]]},
-guide:{k:"Concept · Japan Guide",h:"Enjoy Japan's car culture — the right way, with people you can trust.",
- p:["More and more car lovers visit Japan, but there are few proper services run by Japanese people that are made for visitors. Without guidance, it is easy to get lost, break local rules without knowing, or be taken advantage of.","AUTOVILLE is building the infrastructure for enjoying cars in Japan: introductions to trusted shops, guided visits to circuits and events, and spots for photos and drives, all with clear rules and respect for local communities."],
- pts:[["Trusted introductions","Shops and partners are checked before we recommend them. You are welcomed, not overcharged."],["Rules explained","We explain etiquette, safety and traffic laws in your language, so everyone, including Japanese neighbors, can enjoy cars."],["Local people on your side","Run by people in Japan who love cars. We attend, translate and help when something goes wrong."],["Bring your own car","Ship your own car to Japan and drive it here with proper paperwork and support."]]}
-};
-function concept(key){const c=CONCEPT[key];return `<div class="concept"><div class="k">${c.k}</div><h2>${c.h}</h2>${c.p.map(x=>`<p>${x}</p>`).join("")}<ul>${c.pts.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul></div>`;}
+/* ---------------- header ---------------- */
+function renderChrome(){
+ $("#demobar").textContent=t("demo");
+ const nav=[["cars","nav_cars"],["parts","nav_parts"],["guide","nav_guide"],["trust","nav_trust"]];
+ $("#nav").innerHTML=nav.map(n=>`<a href="#/${n[0]}" data-k="${n[0]}" ${n[0]==="trust"?'class="minor"':""}>${t(n[1])}</a>`).join("")
+  +`<select id="langsel" aria-label="Language">${LANGS.map(l=>`<option value="${l[0]}" ${l[0]===LANG?"selected":""}>${l[1]}</option>`).join("")}</select>`;
+ $("#langsel").onchange=e=>{LANG=e.target.value;localStorage.setItem("av_lang",LANG);route();};
+}
 
-function carCard(c){
+/* ---------------- views ---------------- */
+function concept(){
+ return `<div class="concept"><div class="k">${t("c_k")}</div><h2>${t("c_h")}</h2><p>${t("c_p1")}</p><p>${t("c_p2")}</p>
+ <ul>${[1,2,3,4].map(i=>`<li><b>${t("c"+i)}</b><span>${t("c"+i+"d")}</span></li>`).join("")}</ul></div>`;
+}
+const CONCEPT_EN={
+parts:{k:"Concept · Parts & Goods",h:"Japan's custom parts culture, shipped safely to your door.",p:["Japan makes some of the world's best wheels, suspension, exhausts and tuning parts, but they are hard to buy from abroad: unclear fitment, Japanese-only descriptions, and uncertain shipping cost.","AUTOVILLE brings these products to a global audience with clear English information, honest photos of the actual item, and shipping calculated for your country, so you know the full price and what fits your car before you pay."],pts:[["Genuine products only","Parts come from Japanese makers and verified shops. Authenticity and condition (new or used) are always stated."],["Fitment you can check","Choose your car and see what fits. Where we are not sure, we say so instead of guessing."],["Shipping calculated for you","Size, weight and destination are used to show the delivery cost automatically before checkout."],["Real photos of the item","What you see is the item you receive — especially for used and rare parts."]]},
+guide:{k:"Concept · Japan Guide",h:"Enjoy Japan's car culture — the right way, with people you can trust.",p:["More and more car lovers visit Japan, but there are few proper services run by Japanese people that are made for visitors. Without guidance, it is easy to get lost, break local rules without knowing, or be taken advantage of.","AUTOVILLE is building the infrastructure for enjoying cars in Japan: introductions to trusted shops, guided visits to circuits and events, and spots for photos and drives, all with clear rules and respect for local communities."],pts:[["Trusted introductions","Shops and partners are checked before we recommend them. You are welcomed, not overcharged."],["Rules explained","We explain etiquette, safety and traffic laws in your language, so everyone, including Japanese neighbors, can enjoy cars."],["Local people on your side","Run by people in Japan who love cars. We attend, translate and help when something goes wrong."],["Bring your own car","Ship your own car to Japan and drive it here with proper paperwork and support."]]}};
+const conceptEn=k=>{const c=CONCEPT_EN[k];return `<div class="concept"><div class="k">${c.k}</div><h2>${c.h}</h2>${c.p.map(x=>`<p>${x}</p>`).join("")}<ul>${c.pts.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul></div>`;};
+
+function featCard(c){
  return `<a class="card" href="#/cars/${c.id}">
-  <img class="ph" src="${photo(c,0)}" alt="${c.make} ${c.model}">
+  <img class="ph" src="${photo(c,0)}" alt="${esc(c.make+" "+c.model)}">
   <div class="body"><h3>${c.year} ${c.make} ${c.model}</h3>
-  <div class="meta">${c.grade} · ${km(c.km)} · ${c.trans} · ${c.drive}</div>
-  <div class="badges"><span class="badge ok">${PHOTO_SET.length} photos</span><span class="badge">${c.mods}</span><span class="badge">Grade ${c.score}</span></div>
-  <div class="price"><span class="meta">FOB Japan</span><b>${fmt(c.fob)}</b></div></div></a>`;
+  <div class="meta">${c.grade} · ${kmf(c.km)} · ${t(c.trans)} · ${tm("dr",c.drive)}</div>
+  <div class="badges"><span class="badge ok">${t("photos",{n:PHOTO_SET.length})}</span><span class="badge">${t(c.mods==="stock"?"stock":"tuned")}</span></div>
+  <div class="price"><span class="meta">FOB</span><b>${fmt(c.fob)}</b></div></div></a>`;
 }
 
 function home(){
+ const makes=[...new Set(CARS.map(c=>c.make))],bodies=[...new Set(CARS.map(c=>c.body))];
  $("#app").innerHTML=`
  <div class="wrap">
-  <section class="hero">
-   <div>
-    <h1>Japan's car culture,<br>delivered worldwide.</h1>
-    <p>Buy verified Japanese cars and custom parts with every photo shown, every cost visible, and every export step handled — directly from the seller, with no brokers in between.</p>
-    <a class="btn" href="#/cars">Browse cars</a> &nbsp; <a class="btn ghost" href="#/trust">How we build trust</a>
-   </div>
-   <img src="logo.png" alt="AUTOVILLE — Car & Life Global Marketplace, from Japan">
-  </section>
+  <section class="hero"><div><h1>${t("hero_h")}</h1><p>${t("hero_p")}</p>
+   <a class="btn" href="#/cars">${t("btn_browse")}</a> &nbsp; <a class="btn ghost" href="#/trust">${t("btn_trust")}</a></div>
+   <img src="logo.png" alt="AUTOVILLE — Car & Life Global Marketplace, from Japan"></section>
   <div class="big3">
-   <a class="tile" href="#/cars"><span class="n">01</span><b>Buy a Car</b><span class="d">Verified used and tuned Japanese cars, with every photo and the total cost to your country.</span><span class="go">Browse cars →</span></a>
-   <a class="tile" href="#/parts"><span class="n">02</span><b>Buy Parts &amp; Goods</b><span class="d">Wheels, tires and custom parts made in Japan, shipped worldwide.</span><span class="go">Browse parts →</span></a>
-   <a class="tile" href="#/guide"><span class="n">03</span><b>Japan Guide</b><span class="d">Trusted guidance to tuning shops, circuits, events, and the best photo and drive spots in Japan.</span><span class="go">Explore Japan →</span></a>
+   ${[["cars",1],["parts",2],["guide",3]].map(([h,i])=>`<a class="tile" href="#/${h}"><span class="n">0${i}</span><b>${t("t"+i)}</b><span class="d">${t("t"+i+"d")}</span><span class="go">${t("t"+i+"g")}</span></a>`).join("")}
   </div>
-  <h2 class="sec">Find a car</h2>
+  <h2 class="sec">${t("find")}</h2>
   <form class="searchbar" id="hs">
-   <div><label>Make</label><select id="hmake"><option value="">All makes</option>${[...new Set(CARS.map(c=>c.make))].map(m=>`<option>${m}</option>`).join("")}</select></div>
-   <div><label>Body</label><select id="hbody"><option value="">Any</option>${[...new Set(CARS.map(c=>c.body))].map(m=>`<option>${m}</option>`).join("")}</select></div>
-   <div><label>Max price (FOB)</label><select id="hprice"><option value="">Any</option><option value="30000">$30,000</option><option value="60000">$60,000</option><option value="100000">$100,000</option></select></div>
-   <div><label>Ship to</label><select id="hdest">${Object.keys(DEST).map(d=>`<option>${d}</option>`).join("")}</select></div>
-   <div style="align-self:end"><button class="btn" type="submit">Search</button></div>
+   <div><label>${t("make")}</label><select id="hmake"><option value="">${t("all")}</option>${makes.map(m=>`<option>${m}</option>`).join("")}</select></div>
+   <div><label>${t("body")}</label><select id="hbody"><option value="">${t("any")}</option>${bodies.map(m=>`<option value="${m}">${tm("bd",m)}</option>`).join("")}</select></div>
+   <div><label>${t("max_price")}</label><select id="hprice"><option value="">${t("any")}</option><option value="30000">$30,000</option><option value="60000">$60,000</option><option value="100000">$100,000</option></select></div>
+   <div><label>${t("ship_to")}</label><select id="hdest">${Object.keys(DEST).map(d=>`<option ${d===destSaved()?"selected":""}>${d}</option>`).join("")}</select></div>
+   <div style="align-self:end"><button class="btn" type="submit">${t("search")}</button></div>
   </form>
-  <div class="pillars">
-   <div class="pillar"><b>Every photo, every angle</b><span>${PHOTO_SET.length}+ real photos per car — exterior, interior, engine bay, underbody, flaws up close, and the inspection sheet.</span></div>
-   <div class="pillar"><b>Total cost before you commit</b><span>Pick your country and see vehicle + export + shipping on one screen. No hidden fees.</span></div>
-   <div class="pillar"><b>Direct from the source</b><span>Verified Japanese dealers sell to you directly. No brokers. We handle paperwork through licensed export partners.</span></div>
-  </div>
-  <h2 class="sec">Featured cars</h2>
-  <div class="grid" style="margin-bottom:56px">${CARS.slice(0,6).map(carCard).join("")}</div>
+  <h2 class="sec">${t("featured")}</h2>
+  <div class="grid" style="margin-bottom:56px">${CARS.slice(0,6).map(featCard).join("")}</div>
  </div>`;
- $("#hs").onsubmit=e=>{e.preventDefault();
-  const q=new URLSearchParams({make:$("#hmake").value,body:$("#hbody").value,max:$("#hprice").value,dest:$("#hdest").value});
-  localStorage.setItem("av_dest",$("#hdest").value);location.hash="#/cars?"+q.toString();};
+ $("#hs").onsubmit=e=>{e.preventDefault();setDest($("#hdest").value);
+  sessionStorage.setItem("av_f",JSON.stringify({make:$("#hmake").value,body:$("#hbody").value,max:$("#hprice").value}));location.hash="#/cars";};
 }
 
-function listing(params){
- const dest=localStorage.getItem("av_dest")||"United States";
+/* --- Carsensor-style listing --- */
+function listing(){
+ const f=JSON.parse(sessionStorage.getItem("av_f")||"{}");sessionStorage.removeItem("av_f");
+ const makes=[...new Set(CARS.map(c=>c.make))],bodies=[...new Set(CARS.map(c=>c.body))],years=[1985,1995,2000,2010];
+ const sel=(id,label,opts)=>`<div><label>${label}</label><select id="${id}">${opts}</select></div>`;
  $("#app").innerHTML=`
- <div class="wrap">${concept("cars")}</div>
+ <div class="wrap">${concept()}</div>
  <div class="wrap listing-layout">
   <aside class="filters">
-   <div><label>Make</label><select id="fmake"><option value="">All</option>${[...new Set(CARS.map(c=>c.make))].map(m=>`<option ${params.get("make")===m?"selected":""}>${m}</option>`).join("")}</select></div>
-   <div><label>Body type</label><select id="fbody"><option value="">All</option>${[...new Set(CARS.map(c=>c.body))].map(m=>`<option ${params.get("body")===m?"selected":""}>${m}</option>`).join("")}</select></div>
-   <div><label>Condition</label><select id="fmods"><option value="">All</option><option>Stock</option><option>Tuned</option></select></div>
-   <div><label>Transmission</label><select id="ftrans"><option value="">All</option><option>MT</option><option>AT</option></select></div>
-   <div><label>Max price (FOB)</label><select id="fmax"><option value="">Any</option>${[30000,60000,100000,200000].map(v=>`<option value="${v}" ${params.get("max")==v?"selected":""}>${fmt(v)}</option>`).join("")}</select></div>
-   <div><label>Sort</label><select id="fsort"><option value="new">Newest year</option><option value="plow">Price: low to high</option><option value="phigh">Price: high to low</option><option value="km">Lowest mileage</option></select></div>
+   ${sel("fmake",t("make"),`<option value="">${t("all")}</option>`+makes.map(m=>`<option ${f.make===m?"selected":""}>${m}</option>`).join(""))}
+   ${sel("fbody",t("body"),`<option value="">${t("all")}</option>`+bodies.map(m=>`<option value="${m}" ${f.body===m?"selected":""}>${tm("bd",m)}</option>`).join(""))}
+   ${sel("fyear",t("year_from"),`<option value="">${t("any")}</option>`+years.map(y=>`<option>${y}</option>`).join(""))}
+   ${sel("fkm",t("max_km"),`<option value="">${t("any")}</option>`+[50000,80000,100000].map(v=>`<option value="${v}">${v.toLocaleString("en-US")} km</option>`).join(""))}
+   ${sel("fmax",t("max_price"),`<option value="">${t("any")}</option>`+[30000,60000,100000,200000].map(v=>`<option value="${v}" ${f.max==v?"selected":""}>${fmt(v)}</option>`).join(""))}
+   ${sel("fmods",t("cond"),`<option value="">${t("all")}</option><option value="stock">${t("stock")}</option><option value="tuned">${t("tuned")}</option>`)}
+   ${sel("ftrans",t("trans"),`<option value="">${t("all")}</option><option value="mt">${t("mt")}</option><option value="at">${t("at")}</option>`)}
+   ${sel("fdrive",t("drive"),`<option value="">${t("all")}</option>`+["AWD","RWD","4WD"].map(d=>`<option value="${d}">${tm("dr",d)}</option>`).join(""))}
+   ${sel("frep",t("repair"),`<option value="">${t("all")}</option><option value="no">${t("none")}</option><option value="yes">${t("yes")}</option>`)}
+   <hr style="border:0;border-top:1px solid var(--line);width:100%">
+   ${sel("fdest",t("ship_to"),Object.keys(DEST).map(d=>`<option ${d===destSaved()?"selected":""}>${d}</option>`).join(""))}
+   <label class="chk"><input type="checkbox" id="fimp"> ${t("only_imp")}</label>
+   ${sel("fsort",t("sort"),`<option value="new">${t("s_new")}</option><option value="plow">${t("s_plow")}</option><option value="phigh">${t("s_phigh")}</option><option value="km">${t("s_km")}</option>`)}
   </aside>
-  <section><p class="count" id="cnt"></p><div class="grid" id="lst"></div></section>
+  <section><p class="count" id="cnt"></p><div id="lst"></div></section>
  </div>`;
  const run=()=>{
-  let r=CARS.filter(c=>(!$("#fmake").value||c.make===$("#fmake").value)&&(!$("#fbody").value||c.body===$("#fbody").value)&&(!$("#fmods").value||c.mods===$("#fmods").value)&&(!$("#ftrans").value||c.trans===$("#ftrans").value)&&(!$("#fmax").value||c.fob<=+$("#fmax").value));
-  const s=$("#fsort").value;
+  const g=id=>$("#"+id).value,dest=g("fdest");setDest(dest);
+  let r=CARS.filter(c=>(!g("fmake")||c.make===g("fmake"))&&(!g("fbody")||c.body===g("fbody"))&&(!g("fyear")||c.year>=+g("fyear"))&&(!g("fkm")||c.km<=+g("fkm"))&&(!g("fmax")||c.fob<=+g("fmax"))&&(!g("fmods")||c.mods===g("fmods"))&&(!g("ftrans")||c.trans===g("ftrans"))&&(!g("fdrive")||c.drive===g("fdrive"))&&(!g("frep")||(g("frep")==="yes")===c.repair)&&(!$("#fimp").checked||importStatus(c,dest).s==="ok"));
+  const s=g("fsort");
   r.sort(s==="plow"?(a,b)=>a.fob-b.fob:s==="phigh"?(a,b)=>b.fob-a.fob:s==="km"?(a,b)=>a.km-b.km:(a,b)=>b.year-a.year);
-  $("#cnt").textContent=`${r.length} vehicle${r.length===1?"":"s"} · prices shown FOB Japan`;
-  $("#lst").innerHTML=r.length?r.map(carCard).join(""):"<p>No vehicles match. Try removing a filter.</p>";
+  $("#cnt").textContent=t("n_veh",{n:r.length});
+  $("#lst").innerHTML=r.length?r.map(c=>row(c,dest)).join(""):`<p>${t("no_match")}</p>`;
  };
- document.querySelectorAll(".filters select").forEach(s=>s.onchange=run);run();
+ document.querySelectorAll(".filters select,.filters input").forEach(s=>s.onchange=run);run();
+}
+function impBadge(c,dest){const s=importStatus(c,dest);
+ return s.s==="ok"?`<span class="badge ok">${t("imp_ok")}</span>`:s.s==="ng"?`<span class="badge bad">${t("imp_ng",{y:c.year+DEST[dest].rule.years})}</span>`:`<span class="badge warn">${t("imp_chk")}</span>`;}
+function row(c,dest){
+ const kv=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`;
+ return `<a class="row" href="#/cars/${c.id}">
+  <img src="${photo(c,0)}" alt="">
+  <div class="mid">
+   <h3>${c.make} ${c.model} <small>${c.grade}</small></h3>
+   <div class="badges"><span class="badge ok">${t("photos",{n:PHOTO_SET.length})}</span><span class="badge">${t(c.mods)}</span><span class="badge">${t("verified")}</span>${impBadge(c,dest)}</div>
+   <div class="kv">${kv(t("year"),c.year)}${kv(t("mileage"),kmf(c.km))}${kv(t("repair"),c.repair?t("yes"):t("none"))}${kv(t("engine"),c.cc.toLocaleString("en-US")+" cc")}
+    ${kv(t("trans"),t(c.trans))}${kv(t("drive"),tm("dr",c.drive))}${kv(t("steer"),"RHD")}${kv(t("color"),tm("col",c.color))}${kv(t("loc"),c.pref)}${kv(t("owners"),c.owners)}</div>
+  </div>
+  <div class="pr"><span>${t("fob")}</span><b>${fmt(c.fob)}</b><span>${t("est_total",{d:dest})}</span><b class="tot">${fmt(total(c,dest))}</b><i class="btn sm">${t("view")}</i></div>
+ </a>`;
 }
 
+/* --- detail --- */
 function detail(id){
  const c=CARS.find(x=>x.id===id);
- if(!c){$("#app").innerHTML='<div class="wrap" style="padding:60px 0">Vehicle not found. <a href="#/cars"><u>Back to cars</u></a></div>';return;}
+ if(!c){$("#app").innerHTML=`<div class="wrap" style="padding:60px 0"><a href="#/cars"><u>${t("back")}</u></a></div>`;return;}
  let idx=0;
- const destSaved=localStorage.getItem("av_dest")||"United States";
+ const tr=(k,v)=>`<tr><td>${k}</td><td>${v}</td></tr>`;
+ const comment=LANG==="ja"?`<p>${c.note.ja}</p>`:`<p class="cm-l">${t("orig")}</p><p lang="ja">${c.note.ja}</p><p class="cm-l">${t("trl")}</p><p>${c.note.en}</p><p class="note">${t("machine")}</p>`;
  $("#app").innerHTML=`
  <div class="wrap detail">
-  <div class="crumbs"><a href="#/cars"><u>Cars</u></a> / ${c.make} / ${c.model}</div>
+  <div class="crumbs"><a href="#/cars"><u>${t("nav_cars")}</u></a> / ${c.make} / ${c.model}</div>
   <div class="detail-grid">
    <div>
-    <div class="gallery">
-     <div class="main"><img id="gimg" alt=""><span class="cap" id="gcap"></span><span class="num" id="gnum"></span>
-      <button class="nav prev" aria-label="Previous photo">‹</button><button class="nav next" aria-label="Next photo">›</button></div>
-     <div class="thumbs" id="gth"></div>
-    </div>
-    <div class="photo-check"><b>Photo standard met: ${PHOTO_SET.length} / ${PHOTO_SET.length}</b> — this listing is published only because every required shot is present.
-     <ul>${PHOTO_SET.map(p=>`<li>✓ ${p}</li>`).join("")}</ul></div>
-    <div class="block-sec"><h3>Specifications</h3>
-     <table class="spec">
-      <tr><td>Year</td><td>${c.year}</td></tr><tr><td>Mileage</td><td>${km(c.km)}</td></tr>
-      <tr><td>Engine</td><td>${c.engine}</td></tr><tr><td>Transmission</td><td>${c.trans==="MT"?"Manual":"Automatic"}</td></tr>
-      <tr><td>Drive</td><td>${c.drive}</td></tr><tr><td>Color</td><td>${c.color}</td></tr>
-      <tr><td>Condition</td><td>${c.mods}</td></tr><tr><td>Location</td><td>${c.pref}, Japan</td></tr>
-      <tr><td>Seller</td><td>${c.shop} (verified)</td></tr></table></div>
-    <div class="block-sec"><h3>Inspection report</h3>
-     <table class="spec"><tr><td>Overall grade</td><td>${c.score} / 5</td></tr><tr><td>Exterior</td><td>Minor wear consistent with age (see close-up photos)</td></tr><tr><td>Interior</td><td>Clean, no tears</td></tr><tr><td>Accident history</td><td>None reported</td></tr></table>
-     <p class="note">Original Japanese auction/inspection sheet is attached and translated (sample text in this demo).</p></div>
+    <div class="gallery"><div class="main"><img id="gimg" alt=""><span class="cap" id="gcap"></span><span class="num" id="gnum"></span>
+      <button class="nav prev" aria-label="Previous">‹</button><button class="nav next" aria-label="Next">›</button></div>
+     <div class="thumbs" id="gth"></div></div>
+    <div class="photo-check"><b>${t("stand",{n:PHOTO_SET.length})}</b> — ${t("stand_d")}<ul>${PHOTO_SET.map(p=>`<li>✓ ${esc(p)}</li>`).join("")}</ul></div>
+
+    <div class="block-sec"><h3>${t("sec_summary")}</h3><table class="spec">
+     ${tr(t("year"),c.year)}${tr(t("mileage"),kmf(c.km)+" · "+t("odo"))}${tr(t("repair"),c.repair?t("yes"):t("none"))}${tr(t("chassis"),c.code)}
+     ${tr(t("engine"),esc(c.eng))}${tr(t("disp"),c.cc.toLocaleString("en-US")+" cc")}${tr(t("power"),c.ps+" PS")}${tr(t("fuel"),t("gasoline"))}
+     ${tr(t("trans"),t(c.trans))}${tr(t("drive"),tm("dr",c.drive))}${tr(t("steer"),t("rhd"))}${tr(t("body"),tm("bd",c.body))}
+     ${tr(t("doors"),c.doors)}${tr(t("seats"),c.seats)}${tr(t("color"),tm("col",c.color)+" ("+esc(c.colorName)+")")}${tr(t("owners"),c.owners)}
+     ${tr(t("mods"),c.mods==="stock"?t("none"):esc(c.modlist))}${tr(t("service"),t("yes"))}${tr(t("loc"),c.pref+", Japan")}${tr(t("port"),c.port)}</table></div>
+
+    <div class="block-sec"><h3>${t("sec_overseas")}</h3><table class="spec" id="ovs"></table><p class="note">${t("imp_note")}</p></div>
+
+    <div class="block-sec"><h3>${t("sec_equip")}</h3><div class="eq">${c.eq.map(e=>`<span>✓ ${tm("eq",e)}</span>`).join("")}</div></div>
+
+    <div class="block-sec"><h3>${t("sec_comment")}</h3><div class="comment">${comment}</div></div>
+
+    <div class="block-sec"><h3>${t("sec_insp")}</h3><table class="spec">
+     ${tr(t("grade"),c.score+" / 5")}${tr(t("ext"),t("ext_v"))}${tr(t("int"),t("int_v"))}${tr(t("acc"),c.repair?t("yes"):t("acc_v"))}${tr(t("shaken"),c.shaken)}</table>
+     <p class="note">${t("insp_note")}</p></div>
+
+    <div class="block-sec"><h3>${t("sec_seller")}</h3><table class="spec">${tr(t("sec_seller"),esc(c.shop)+" — "+t("verified"))}${tr(t("loc"),c.pref+", Japan")}${tr(t("spoken"),c.langs.join(" / "))}</table></div>
    </div>
    <aside class="panel">
     <h1>${c.year} ${c.make} ${c.model}</h1>
-    <div class="sub">${c.grade} · ${km(c.km)} · ${c.color}</div>
-    <div class="fob">${fmt(c.fob)}</div><div class="fobl">Vehicle price, FOB Japan</div>
-    <label style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)">Ship to</label>
-    <select id="dest">${Object.keys(DEST).map(d=>`<option ${d===destSaved?"selected":""}>${d}</option>`).join("")}</select>
+    <div class="sub">${c.grade} · ${kmf(c.km)} · ${esc(c.colorName)}</div>
+    <div class="fob">${fmt(c.fob)}</div><div class="fobl">${t("fob")}</div>
+    <label class="lbl">${t("ship_to")}</label>
+    <select id="dest">${Object.keys(DEST).map(d=>`<option ${d===destSaved()?"selected":""}>${d}</option>`).join("")}</select>
     <div class="quote" id="quote"></div>
-    <button class="btn block" id="inq">Request this car</button>
-    <p class="note" id="inqmsg"></p>
+    <button class="btn block" id="inq">${t("request")}</button><p class="note" id="inqmsg"></p>
    </aside>
   </div>
  </div>`;
- const g=$("#gimg"),paint=()=>{g.src=photo(c,idx);$("#gcap").textContent=PHOTO_SET[idx];$("#gnum").textContent=`${idx+1} / ${PHOTO_SET.length}`;
-  document.querySelectorAll("#gth img").forEach((t,i)=>t.classList.toggle("on",i===idx));};
+ const g=$("#gimg"),paint=()=>{g.src=photo(c,idx);$("#gcap").textContent=PHOTO_SET[idx];$("#gnum").textContent=`${idx+1} / ${PHOTO_SET.length}`;document.querySelectorAll("#gth img").forEach((x,i)=>x.classList.toggle("on",i===idx));};
  $("#gth").innerHTML=PHOTO_SET.map((_,i)=>`<img src="${photo(c,i)}" alt="" data-i="${i}">`).join("");
  $("#gth").onclick=e=>{if(e.target.dataset.i){idx=+e.target.dataset.i;paint();}};
  const step=d=>{idx=(idx+d+PHOTO_SET.length)%PHOTO_SET.length;paint();};
  document.querySelector(".nav.prev").onclick=()=>step(-1);document.querySelector(".nav.next").onclick=()=>step(1);
  window.onkeydown=e=>{if(!location.hash.startsWith("#/cars/"))return;if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);};
- const q=()=>{const d=DEST[$("#dest").value];localStorage.setItem("av_dest",$("#dest").value);
-  const total=c.fob+d.exp+d.roro;
-  $("#quote").innerHTML=`<div class="row"><span>Vehicle (FOB)</span><span>${fmt(c.fob)}</span></div>
-   <div class="row"><span>Export procedures &amp; inland transport</span><span>${fmt(d.exp)}</span></div>
-   <div class="row"><span>Ocean shipping (RoRo) to ${$("#dest").value}</span><span>${fmt(d.roro)}</span></div>
-   <div class="row total"><span>Estimated total</span><span>${fmt(total)}</span></div>
-   <div class="note">Estimated transit: ${d.days} days. Import duty/taxes at destination are not included.</div>
-   ${d.agent?'<div class="note warn">⚠ This country may require a local agent for import. We will guide you through it.</div>':""}
-   <ul class="steps"><li>Export deregistration &amp; documents</li><li>Licensed export partner handles shipping</li><li>Tracking from yard to port to arrival</li></ul>`;};
+ const q=()=>{const dn=$("#dest").value,d=DEST[dn];setDest(dn);
+  $("#quote").innerHTML=`<div class="row2"><span>${t("vehicle")}</span><span>${fmt(c.fob)}</span></div>
+   <div class="row2"><span>${t("export_fee")}</span><span>${fmt(d.exp)}</span></div>
+   <div class="row2"><span>${t("ocean",{d:dn})}</span><span>${fmt(d.roro)}</span></div>
+   <div class="row2 total"><span>${t("total")}</span><span>${fmt(total(c,dn))}</span></div>
+   <div class="note">${t("transit",{d:d.days})}</div>${d.agent?`<div class="note warn">${t("agent_warn")}</div>`:""}
+   <ul class="steps"><li>${t("st1")}</li><li>${t("st2")}</li><li>${t("st3")}</li></ul>`;
+  $("#ovs").innerHTML=tr(t("imp")+" — "+dn,impBadge(c,dn))+tr(t("steer"),t("rhd"))+tr(t("odo"),t("yes"))+tr(t("shaken"),c.shaken);};
  $("#dest").onchange=q;q();paint();
- $("#inq").onclick=()=>{$("#inqmsg").textContent="Demo only: in the real site this starts a request with the seller, with the quote above attached.";};
+ $("#inq").onclick=()=>{$("#inqmsg").textContent=t("req_msg");};
 }
 
+function parts(){
+ const cats=[["Wheels","Forged and cast wheels from Japanese makers"],["Tires","Performance and street tires"],["Suspension","Coilovers, springs, dampers"],["Exhaust","Mufflers and full systems"],["Aero & Body","Lips, wings, body kits"],["Engine & Turbo","Intake, ECU, turbo upgrades"],["Interior","Seats, steering wheels, shift knobs"],["Lighting","Headlights, taillights, LEDs"],["Goods","Apparel, models, accessories"]];
+ $("#app").innerHTML=`<div class="wrap"><div class="pagehead"><h1>${t("nav_parts")}</h1></div>${conceptEn("parts")}
+ <div class="searchbar" style="margin:24px 0"><div style="grid-column:span 2"><label>Your car</label><select><option>Select make / model / year (fitment check)</option></select></div><div style="grid-column:span 2"><label>${t("ship_to")}</label><select>${Object.keys(DEST).map(d=>`<option>${d}</option>`).join("")}</select></div><div style="align-self:end"><button class="btn" type="button">${t("search")}</button></div></div>
+ <div class="subgrid">${cats.map(c=>`<div class="sub"><b>${esc(c[0])}</b><span>${c[1]}</span></div>`).join("")}</div>
+ <p class="note" style="margin-bottom:64px">Demo (English only): the parts catalog is not built yet.</p></div>`;
+}
+function guide(){
+ const items=[["Tuning & custom shops","Introductions and accompanied visits to trusted Japanese tuning shops and car shops, with language support."],["Circuits","Guided days at Japanese circuits and driving experiences, following local rules."],["Car events & meets","Attend car meets and events in Japan the proper way, with an English-speaking guide."],["Photo spots","Curated locations in Japan for car photography."],["Drive spots","Scenic roads and touge routes, with etiquette and safety notes."],["Bring your own car","Ship your own car to Japan and enjoy it here, with paperwork and local support."]];
+ $("#app").innerHTML=`<div class="wrap"><div class="pagehead"><h1>${t("nav_guide")}</h1></div>${conceptEn("guide")}
+ <div class="subgrid">${items.map(c=>`<div class="sub"><b>${esc(c[0])}</b><span>${c[1]}</span></div>`).join("")}</div>
+ <p class="note" style="margin-bottom:64px">Demo (English only): booking and listings are not built yet. Rental cars are intentionally out of scope for now.</p></div>`;
+}
 function trust(){
  $("#app").innerHTML=`<div class="wrap" style="padding:48px 0 0"><h1 style="font-size:36px;margin:0 0 8px">A market built on trust.</h1>
- <p style="color:var(--mute);max-width:640px">Buying a car you can't touch takes trust. Here is how AUTOVILLE earns it.</p></div>
+ <p style="color:var(--mute);max-width:640px">Buying a car you can't touch takes trust. Here is how AUTOVILLE earns it. (English only in this demo.)</p></div>
  <section class="trust"><div class="wrap cols">
   <div><h4>1. Photos that hide nothing</h4><p>A listing is only published when all ${PHOTO_SET.length} required photos are present, including close-ups of flaws and the underbody.</p></div>
   <div><h4>2. Verified sellers only</h4><p>Dealers and tuning shops are screened before they can list. You deal directly with the seller, not a middleman.</p></div>
@@ -334,28 +673,16 @@ function trust(){
   <div><h4>6. Safe payment (planned)</h4><p>Payment held securely until your car is on its way — details to be decided.</p></div>
  </div></section>`;
 }
-function parts(){
- const cats=[["Wheels","Forged and cast wheels from Japanese makers"],["Tires","Performance and street tires"],["Suspension","Coilovers, springs, dampers"],["Exhaust","Mufflers and full systems"],["Aero & Body","Lips, wings, body kits"],["Engine & Turbo","Intake, ECU, turbo upgrades"],["Interior","Seats, steering wheels, shift knobs"],["Lighting","Headlights, taillights, LEDs"],["Goods","Apparel, models, accessories"]];
- $("#app").innerHTML=`<div class="wrap"><div class="pagehead"><h1>Parts &amp; Goods</h1></div>${concept("parts")}
- <div class="searchbar" style="margin:24px 0 24px"><div style="grid-column:span 2"><label>Your car</label><select><option>Select make / model / year (fitment check)</option></select></div><div style="grid-column:span 2"><label>Ship to</label><select>${Object.keys(DEST).map(d=>`<option>${d}</option>`).join("")}</select></div><div style="align-self:end"><button class="btn" type="button">Search</button></div></div>
- <div class="subgrid">${cats.map(c=>`<div class="sub"><b>${c[0]}</b><span>${c[1]}</span></div>`).join("")}</div>
- <p class="note" style="margin-bottom:64px">Demo: the parts catalog is not built yet. Planned: real product photos, fitment by model, and automatic international shipping quotes by size and weight.</p></div>`;
-}
-function guide(){
- const items=[["Tuning &amp; custom shops","Introductions and accompanied visits to trusted Japanese tuning shops and car shops, with language support."],["Circuits","Guided days at Japanese circuits and driving experiences, following local rules."],["Car events &amp; meets","Attend car meets and events in Japan the proper way, with an English-speaking guide."],["Photo spots","Curated locations in Japan for car photography."],["Drive spots","Scenic roads and touge routes, with etiquette and safety notes."],["Bring your own car","Ship your own car to Japan and enjoy it here, with paperwork and local support."]];
- $("#app").innerHTML=`<div class="wrap"><div class="pagehead"><h1>Japan Guide</h1></div>${concept("guide")}
- <div class="subgrid">${items.map(c=>`<div class="sub"><b>${c[0]}</b><span>${c[1]}</span></div>`).join("")}</div>
- <p class="note" style="margin-bottom:64px">Demo: booking and listings are not built yet. Rental cars are intentionally out of scope for now.</p></div>`;
-}
 
-/* ---------- router ---------- */
+/* ---------------- router ---------------- */
 function route(){
- const [path,qs]=(location.hash||"#/").slice(1).split("?");const p=path.split("/").filter(Boolean);const k=p[0]||"";
+ applyLang();renderChrome();
+ const [path]=(location.hash||"#/").slice(1).split("?");const p=path.split("/").filter(Boolean);const k=p[0]||"";
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.k===k));
  window.scrollTo(0,0);
  if(!k)home();
  else if(k==="cars"&&p[1])detail(p[1]);
- else if(k==="cars")listing(new URLSearchParams(qs||""));
+ else if(k==="cars")listing();
  else if(k==="trust")trust();
  else if(k==="parts")parts();
  else if(k==="guide"||k==="experience")guide();
