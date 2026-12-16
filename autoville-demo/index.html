@@ -115,7 +115,7 @@ nav.main a{font-size:14px}nav.main a.minor{font-weight:500}
 .sub b{display:block;margin-bottom:4px}.sub span{color:var(--mute);font-size:14px}
 .pagehead{padding:48px 0 8px}.pagehead h1{font-size:36px;margin:0 0 8px}.pagehead p{color:var(--mute);max-width:660px;margin:0}
 
-#langsel{width:auto;padding:6px 8px;font-size:13px;margin-inline-start:6px}
+#langsel,#cursel{width:auto;padding:6px 8px;font-size:13px;margin-inline-start:6px}
 .badge.cat-stock{border-color:#bbb;color:#222}.badge.cat-custom{border-color:#c9b6f0;color:#5b2fb3;background:#f6f1ff}.badge.cat-restored{border-color:#f0d5b0;color:#8a4b00;background:#fff8ee}.badge.origin{background:var(--ink);color:#fff;border-color:var(--ink)}.badge.bad{color:#b00020;border-color:#f0b8c0;background:#fdf1f3}.badge.warn{color:var(--warn);border-color:#f0d5b0;background:#fff8ee}
 .row{display:grid;grid-template-columns:240px 1fr 200px;gap:18px;border:1px solid var(--line);border-radius:4px;padding:14px;margin-bottom:16px;background:#fff;transition:box-shadow .15s}
 .row:hover{box-shadow:0 8px 24px #0001}
@@ -133,6 +133,16 @@ nav.main a{font-size:14px}nav.main a.minor{font-weight:500}
 [dir=rtl] .concept{border-left:0;border-right:4px solid var(--ink);border-radius:4px 0 0 4px}
 [dir=rtl] .gallery .nav.prev{left:auto;right:10px}[dir=rtl] .gallery .nav.next{right:auto;left:10px}
 @media(max-width:860px){.row{grid-template-columns:1fr}.pr{border:0;padding:0}.kv{grid-template-columns:repeat(2,1fr)}}
+
+.fab{position:fixed;inset-inline-end:18px;bottom:18px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px;font-weight:700;font-size:13px;box-shadow:0 6px 20px #0004;z-index:30}
+.inqf fieldset{border:1px solid var(--line);border-radius:4px;margin:12px 0;padding:10px 14px}.inqf legend{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:0 6px}
+.inqf label.opt{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:5px 0;text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink)}
+.inqf label{font-size:12px;font-weight:700;color:var(--mute);display:block;margin-bottom:4px}
+.inqf .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.inqf textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:2px;font:inherit}
+.inqf input[type=email]{width:100%;padding:10px;border:1px solid var(--line);border-radius:2px}
+.done{margin-top:20px;border:2px solid var(--ok);border-radius:4px;padding:16px;background:#f1faf3}.done ul{margin:6px 0 0;padding-inline-start:20px}
+@media(max-width:860px){.inqf .two{grid-template-columns:1fr}}
 @media(max-width:860px){.big3,.subgrid{grid-template-columns:1fr}
  .hero,.detail-grid,.listing-layout{grid-template-columns:1fr}
  .grid{grid-template-columns:1fr 1fr}.pillars,.trust .cols{grid-template-columns:1fr}
@@ -154,6 +164,7 @@ nav.main a{font-size:14px}nav.main a.minor{font-weight:500}
  </div>
 </header>
 <main id="app"></main>
+<a class="fab" id="fab" href="#/inquiry"></a>
 <footer><div class="wrap">© AUTOVILLE — CAR &amp; LIFE GLOBAL MARKETPLACE · FROM JAPAN · Demo prototype</div></footer>
 
 <script>
@@ -198,6 +209,7 @@ en:{
  orig:"Original (Japanese)",trl:"Translated",machine:"Machine-translated for this demo. The production site uses reviewed translations and a car-term dictionary.",
  back:"Back to cars",
  q_a:"Vehicle",q_b:"Costs in Japan",q_c:"International shipping",q_d:"Costs in {d}",l_docs:"Export documents & deregistration",l_inland:"Inland transport to port",l_expcust:"Export customs clearance",l_thc:"Port handling in Japan",l_pre:"Pre-shipment inspection (required in this country)",l_freight:"Ocean freight (RoRo)",l_ins:"Marine insurance",l_duty:"Import duty",l_vat:"VAT / sales tax",l_clear:"Port fees & customs broker",l_comp:"Compliance & registration (estimate)",l_deliv:"Delivery from port to you",l_agent:"Local agent fee",sub_port:"Total delivered to {d} port",sub_door:"Estimated total to your door",tag_fix:"Fixed",tag_est:"Estimate",excl:"Not included: optional extras (e.g. extended warranty), road tax and insurance after registration, personal import permits where required.",costnote:"All amounts are sample values for the demo. Real amounts will come from export partners and local customs brokers.",row_port:"Delivered to {d} port",row_door:"Est. to your door",
+ g1:"Condition & photos",g2:"Modifications & category",g3:"Price & payment",g4:"Shipping & delivery",g5:"Import & documents",g6:"After purchase & seller",q1:"Please send more photos or a video of a specific area (e.g. engine bay, underbody).",q2:"Has the car had an accident or repair? Please explain in detail.",q3:"Is the mileage accurate? Is there proof?",q4:"Are there any warning lights, leaks or mechanical problems?",q5:"Can we have a video call so you can show me the car?",q6:"Are service records available?",q7:"Which parts have been changed or modified? Are the original parts included?",q8:"Who did the modification or restoration? Are there invoices or a certificate?",q9:"Is the price negotiable?",q10:"Is there any cost not shown in the total price?",q11:"What payment methods do you accept? Is my payment held safely until shipping?",q12:"Which exchange rate is used for the converted price?",q13:"How long until the car ships, and how long until it arrives?",q14:"Can you ship to a port or address near me? Can I track the shipment?",q15:"Can I put personal items or spare parts in the car?",q16:"Can this car be imported and registered in my country? Which documents are needed?",q17:"Do I need a local agent? Can you recommend one?",q18:"Will the car need changes to pass inspection in my country (e.g. speedometer, lights)?",q19:"Is the ownership clear, with no loan or lien? Which documents will I receive?",q20:"Is there a warranty, transit insurance or return policy?",q21:"Is the seller verified? Does anyone speak my language?",inq_title_car:"Inquiry about this car",inq_title:"Contact us",inq_lead:"Choose the questions you want answered. We send them to the seller in Japanese and show you the reply in your language.",f_type:"What do you need?",ty_quote:"Quote request",ty_question:"Question about the car",ty_general:"General question",f_name:"Your name",f_email:"Email",f_country:"Your country",f_lang:"Reply language",f_pick:"Questions often asked by overseas buyers (select any)",f_other:"Other questions or comments",f_ph:"Write anything else you want to know.",f_submit:"Send inquiry",f_done:"Inquiry ready (demo)",f_done_d:"Demo only: nothing was sent. On the real site, your questions go to the seller in Japanese and replies come back in your language.",f_seller_sees:"What the seller will receive (auto-translated into Japanese)",f_none:"No question selected.",ask:"Ask a question",fab:"Ask a question",about:"About this car",cur:"Currency",fx_note:"Converted from USD at 1 USD = {r} {c} (sample rate, {d}). The real site uses the current rate, updated daily.",
  origin:"Vehicle type",dom:"Japan domestic model (official dealer)",par:"Parallel import",par_note:"Imported to Japan outside the manufacturer's official channel. Original market shown below.",mkt:"Original market",
  category:"Category",cat_stock:"Stock Model",cat_custom:"Customized Model",cat_restored:"Restored Model",sub_original:"Original",sub_base:"Base Model",sub_general:"General",sub_certified:"Certified",sub_restomod:"Restomod",d_stock_original:"Almost exactly as sold by the official dealer, with no modifications.",d_stock_base:"As sold by the official dealer, with only minor changes such as an audio replacement.",d_custom_general:"The original car with parts added or changed. The modifications are not officially certified.",d_custom_certified:"The original car with parts added or changed. The modifications are certified by the shop that carried them out.",d_restored_original:"Problem areas fully repaired and restored to the original condition. Non-genuine parts may be included.",d_restored_restomod:"Not original: problem areas fully repaired and rebuilt with higher-performance parts, for a more refined, higher-quality vehicle (restomod).",
  c_k:"Concept · Cars",c_h:"Japanese cars you can trust — without seeing them in person.",
@@ -243,6 +255,7 @@ ja:{
  orig:"原文(日本語)",trl:"翻訳",machine:"このデモでは機械翻訳です。本番では、確認済みの翻訳と車用語辞書を使います。",
  back:"車の一覧へ",
  q_a:"車両",q_b:"日本国内の費用",q_c:"国際輸送",q_d:"{d}での費用",l_docs:"輸出書類・抹消登録",l_inland:"港までの国内輸送",l_expcust:"輸出通関",l_thc:"日本の港湾荷役",l_pre:"出荷前検査(この国では必須)",l_freight:"海上輸送(RoRo)",l_ins:"海上保険",l_duty:"輸入関税",l_vat:"付加価値税・消費税",l_clear:"港湾費用・通関業者",l_comp:"適合検査・登録(目安)",l_deliv:"港からお届け先までの輸送",l_agent:"現地代理人の費用",sub_port:"{d}の港までの合計",sub_door:"お届け先までの総額目安",tag_fix:"確定",tag_est:"目安",excl:"含まれないもの:任意のオプション(延長保証など)、登録後の自動車税・保険、必要な場合の個人輸入許可。",costnote:"金額はすべてデモ用のサンプルです。実際の金額は、輸出パートナーと現地の通関業者から取得します。",row_port:"{d}の港まで",row_door:"お届け先まで(目安)",
+ g1:"状態・写真",g2:"改造・区分",g3:"価格・支払い",g4:"輸送・お届け",g5:"輸入・書類",g6:"購入後・販売店",q1:"特定の箇所(エンジンルーム、下回りなど)の写真や動画を追加で送ってください。",q2:"事故歴や修復歴はありますか。詳しく教えてください。",q3:"走行距離は正確ですか。証明できるものはありますか。",q4:"警告灯の点灯、液漏れ、機関の不具合はありますか。",q5:"ビデオ通話で車を見せてもらえますか。",q6:"整備記録はありますか。",q7:"どの部品を交換・変更していますか。純正部品は付属しますか。",q8:"改造やレストアはどこが行いましたか。請求書や認定書はありますか。",q9:"価格は交渉できますか。",q10:"総額に表示されていない費用はありますか。",q11:"支払い方法は何がありますか。出荷まで代金は安全に保管されますか。",q12:"換算価格には、どの為替レートを使っていますか。",q13:"出荷までと、到着までに、どれくらいかかりますか。",q14:"近くの港やお届け先の住所まで送れますか。輸送の状況を追跡できますか。",q15:"車内に私物やスペアパーツを入れて送れますか。",q16:"この車は私の国で輸入・登録できますか。必要な書類は何ですか。",q17:"現地の代理人は必要ですか。紹介してもらえますか。",q18:"私の国の検査に通すために、改造(速度計、ライトなど)は必要ですか。",q19:"所有権は明確で、ローンや担保はありませんか。受け取れる書類は何ですか。",q20:"保証、輸送中の保険、返品の取り決めはありますか。",q21:"販売店は審査済みですか。私の言語を話せる人はいますか。",inq_title_car:"この車への問い合わせ",inq_title:"お問い合わせ",inq_lead:"知りたい質問を選んでください。販売店には日本語で送り、返信はあなたの言語で表示します。",f_type:"ご用件",ty_quote:"見積もり依頼",ty_question:"車についての質問",ty_general:"一般的な質問",f_name:"お名前",f_email:"メールアドレス",f_country:"お住まいの国",f_lang:"返信の言語",f_pick:"海外のお客様からよくある質問(複数選択可)",f_other:"その他の質問・ご要望",f_ph:"ほかに知りたいことを書いてください。",f_submit:"問い合わせを送る",f_done:"問い合わせの準備ができました(デモ)",f_done_d:"デモのため、実際には送信されていません。本番では、質問が日本語で販売店に届き、返信はあなたの言語で表示されます。",f_seller_sees:"販売店に届く内容(日本語に自動翻訳)",f_none:"選択された質問はありません。",ask:"質問する",fab:"質問する",about:"対象の車",cur:"通貨",fx_note:"USD から換算:1 USD = {r} {c}(サンプルレート、{d})。本番では、現在のレートを毎日更新して使います。",
  origin:"車両区分",dom:"日本国内正規販売車",par:"並行輸入車",par_note:"メーカーの正規ルート以外で日本に輸入された車です。元の仕向け地を併記しています。",mkt:"元の仕向け地",
  category:"状態カテゴリー",cat_stock:"ストックモデル",cat_custom:"カスタマイズモデル",cat_restored:"レストアモデル",sub_original:"オリジナル",sub_base:"ベースモデル",sub_general:"一般",sub_certified:"認定",sub_restomod:"レストモッド",d_stock_original:"正規販売車として売られていた状態から、ほぼそのままの車体です。",d_stock_base:"正規販売車の状態から、オーディオ交換などの軽微な変更のみの車体です。",d_custom_general:"オリジナルの車両にパーツが加わり、手が加えられた車体です。認定は受けていません。",d_custom_certified:"オリジナルの車両にパーツが加わり、手が加えられた車体です。カスタマイズを行ったショップが、その内容を認定しています。",d_restored_original:"問題のあった箇所を完全に直し、オリジナルな状態に復元した車体です。純正以外の部品が含まれる場合があります。",d_restored_restomod:"オリジナルではありません。問題のあった箇所を完全に直し、より性能の高い部品で仕上げて、完成度を高めた車両です(レストモッド)。",
  c_k:"コンセプト · 車",c_h:"実物を見られなくても、信頼して買える日本車。",
@@ -288,6 +301,7 @@ zh:{
  orig:"原文(日语)",trl:"译文",machine:"本演示使用机器翻译。正式网站将使用经审校的翻译和汽车术语词典。",
  back:"返回车辆列表",
  q_a:"车辆",q_b:"日本国内费用",q_c:"国际运输",q_d:"{d}的费用",l_docs:"出口文件及注销登记",l_inland:"运至港口的国内运输",l_expcust:"出口报关",l_thc:"日本港口装卸",l_pre:"装运前检验(该国必需)",l_freight:"海运(RoRo)",l_ins:"海运保险",l_duty:"进口关税",l_vat:"增值税/销售税",l_clear:"港口费用及报关代理",l_comp:"合规检测及注册(估算)",l_deliv:"港口至您手中的运输",l_agent:"当地代理人费用",sub_port:"到{d}港口的合计",sub_door:"送到您手中的预计总价",tag_fix:"固定",tag_est:"估算",excl:"不包含:可选项目(如延长保修)、注册后的车辆税和保险、需要时的个人进口许可。",costnote:"所有金额均为演示用的示例值。实际金额将来自出口合作方和当地报关代理。",row_port:"到{d}港口",row_door:"送到您手中(估算)",
+ g1:"车况与照片",g2:"改装与类别",g3:"价格与付款",g4:"运输与送达",g5:"进口与文件",g6:"购买后与卖家",q1:"请补充发送特定部位(如发动机舱、底盘)的照片或视频。",q2:"这辆车有没有出过事故或维修过?请详细说明。",q3:"里程准确吗?有证明吗?",q4:"有没有故障灯亮起、漏油或机械问题?",q5:"可以视频通话让我看看这辆车吗?",q6:"有保养记录吗?",q7:"更换或改装了哪些部件?是否附带原厂部件?",q8:"改装或复原由谁完成?有发票或认证书吗?",q9:"价格可以商量吗?",q10:"总价中没有显示的费用还有哪些?",q11:"接受哪些付款方式?出货前我的款项会被安全保管吗?",q12:"换算价格使用的是哪个汇率?",q13:"多久能出货?多久能到达?",q14:"能否运到我附近的港口或我的地址?可以追踪运输吗?",q15:"可以在车内放个人物品或备用零件一起运输吗?",q16:"这辆车能在我的国家进口并注册吗?需要哪些文件?",q17:"是否需要当地代理人?能否推荐?",q18:"为通过我所在国家的检验,是否需要改动(如速度表、灯光)?",q19:"所有权是否清晰,没有贷款或抵押?我会收到哪些文件?",q20:"有保修、运输保险或退货政策吗?",q21:"卖家是否经过审核?有人会说我的语言吗?",inq_title_car:"咨询这辆车",inq_title:"联系我们",inq_lead:"请选择您想了解的问题。我们会用日语发送给卖家,并以您的语言显示回复。",f_type:"您的需求",ty_quote:"索取报价",ty_question:"关于车辆的问题",ty_general:"一般问题",f_name:"姓名",f_email:"电子邮箱",f_country:"所在国家",f_lang:"回复语言",f_pick:"海外买家常问的问题(可多选)",f_other:"其他问题或意见",f_ph:"请写下您想了解的其他内容。",f_submit:"发送咨询",f_done:"咨询已准备好(演示)",f_done_d:"仅为演示:实际并未发送。正式网站会用日语把问题发给卖家,并以您的语言显示回复。",f_seller_sees:"卖家将收到的内容(自动翻译成日语)",f_none:"未选择任何问题。",ask:"提问",fab:"提问",about:"咨询的车辆",cur:"货币",fx_note:"由 USD 换算:1 USD = {r} {c}(示例汇率,{d})。正式网站使用当前汇率并每日更新。",
  origin:"车辆类型",dom:"日本国内正规销售车",par:"平行进口车",par_note:"通过厂商官方渠道以外进口到日本的车辆,并标注原销售市场。",mkt:"原销售市场",
  category:"状态类别",cat_stock:"原厂车型",cat_custom:"改装车型",cat_restored:"复原车型",sub_original:"原版",sub_base:"基础车型",sub_general:"一般",sub_certified:"认证",sub_restomod:"复原改装(Restomod)",d_stock_original:"与官方销售时的状态几乎完全相同,未经改装。",d_stock_base:"与官方销售时的状态相同,仅有更换音响等轻微改动。",d_custom_general:"在原版车辆上加装或改动了部件,改装内容未经认证。",d_custom_certified:"在原版车辆上加装或改动了部件。改装内容由实施改装的店铺认证。",d_restored_original:"有问题的部位已被彻底修复,并复原到原版状态。可能包含非原厂部件。",d_restored_restomod:"非原版:有问题的部位已被彻底修复,并采用性能更高的部件重新打造,是完成度更高的车辆(复原改装)。",
  c_k:"理念 · 汽车",c_h:"即使看不到实车,也能放心购买的日本车。",
@@ -333,6 +347,7 @@ ko:{
  orig:"원문(일본어)",trl:"번역",machine:"이 데모는 기계 번역을 사용합니다. 실제 사이트는 검수된 번역과 자동차 용어 사전을 사용합니다.",
  back:"차량 목록으로",
  q_a:"차량",q_b:"일본 내 비용",q_c:"국제 운송",q_d:"{d} 내 비용",l_docs:"수출 서류 및 말소 등록",l_inland:"항구까지 국내 운송",l_expcust:"수출 통관",l_thc:"일본 항만 하역",l_pre:"선적 전 검사(이 국가에서 필수)",l_freight:"해상 운송(RoRo)",l_ins:"해상 보험",l_duty:"수입 관세",l_vat:"부가세/판매세",l_clear:"항만 비용 및 통관 업체",l_comp:"적합 검사 및 등록(예상)",l_deliv:"항구에서 고객님까지 배송",l_agent:"현지 대리인 비용",sub_port:"{d} 항구까지 합계",sub_door:"고객님께 도착하기까지 예상 총액",tag_fix:"확정",tag_est:"예상",excl:"포함되지 않음: 선택 옵션(연장 보증 등), 등록 후 자동차세·보험, 필요 시 개인 수입 허가.",costnote:"모든 금액은 데모용 샘플입니다. 실제 금액은 수출 파트너와 현지 통관 업체에서 받습니다.",row_port:"{d} 항구까지",row_door:"고객님께 도착(예상)",
+ g1:"상태·사진",g2:"개조·분류",g3:"가격·결제",g4:"운송·배송",g5:"수입·서류",g6:"구매 후·판매자",q1:"특정 부위(엔진룸, 하부 등)의 사진이나 동영상을 추가로 보내주세요.",q2:"사고 이력이나 수리 이력이 있나요? 자세히 알려주세요.",q3:"주행거리는 정확한가요? 증빙 자료가 있나요?",q4:"경고등 점등, 누유, 기계적 문제가 있나요?",q5:"영상 통화로 차량을 보여줄 수 있나요?",q6:"정비 기록이 있나요?",q7:"어떤 부품을 교체하거나 변경했나요? 순정 부품도 함께 제공되나요?",q8:"개조나 레스토어는 누가 했나요? 청구서나 인증서가 있나요?",q9:"가격 협상이 가능한가요?",q10:"총액에 표시되지 않은 비용이 있나요?",q11:"어떤 결제 방법을 받나요? 선적 전까지 제 결제 금액은 안전하게 보관되나요?",q12:"환산 가격에는 어떤 환율을 쓰나요?",q13:"선적까지, 그리고 도착까지 얼마나 걸리나요?",q14:"가까운 항구나 제 주소까지 보낼 수 있나요? 운송 상황을 추적할 수 있나요?",q15:"차 안에 개인 물품이나 예비 부품을 넣어 보낼 수 있나요?",q16:"이 차량을 제 나라에서 수입·등록할 수 있나요? 필요한 서류는 무엇인가요?",q17:"현지 대리인이 필요한가요? 추천해 줄 수 있나요?",q18:"제 나라의 검사를 통과하려면 변경(속도계, 라이트 등)이 필요한가요?",q19:"소유권이 명확하고 대출이나 담보는 없나요? 받게 되는 서류는 무엇인가요?",q20:"보증, 운송 보험, 반품 규정이 있나요?",q21:"판매자는 검증되었나요? 제 언어를 하는 사람이 있나요?",inq_title_car:"이 차량 문의",inq_title:"문의하기",inq_lead:"궁금한 질문을 선택하세요. 판매자에게는 일본어로 전달하고, 답변은 고객님의 언어로 보여드립니다.",f_type:"문의 유형",ty_quote:"견적 요청",ty_question:"차량 관련 질문",ty_general:"일반 질문",f_name:"성함",f_email:"이메일",f_country:"거주 국가",f_lang:"답변 언어",f_pick:"해외 구매자가 자주 묻는 질문(복수 선택 가능)",f_other:"기타 질문 또는 요청",f_ph:"더 알고 싶은 내용을 적어주세요.",f_submit:"문의 보내기",f_done:"문의가 준비되었습니다(데모)",f_done_d:"데모이므로 실제로 전송되지 않았습니다. 실제 사이트에서는 질문이 일본어로 판매자에게 전달되고, 답변은 고객님의 언어로 표시됩니다.",f_seller_sees:"판매자가 받게 될 내용(일본어로 자동 번역)",f_none:"선택한 질문이 없습니다.",ask:"질문하기",fab:"질문하기",about:"문의 대상 차량",cur:"통화",fx_note:"USD에서 환산: 1 USD = {r} {c}(샘플 환율, {d}). 실제 사이트는 현재 환율을 매일 갱신해 사용합니다.",
  origin:"차량 구분",dom:"일본 내수 정규 판매차",par:"병행수입차",par_note:"제조사 공식 경로가 아닌 방법으로 일본에 수입된 차량입니다. 원래 판매 시장을 함께 표시합니다.",mkt:"원래 판매 시장",
  category:"상태 분류",cat_stock:"스톡 모델",cat_custom:"커스터마이즈 모델",cat_restored:"레스토어 모델",sub_original:"오리지널",sub_base:"베이스 모델",sub_general:"일반",sub_certified:"인증",sub_restomod:"레스토모드",d_stock_original:"정규 판매 당시의 상태 그대로인 차량입니다. 개조는 없습니다.",d_stock_base:"정규 판매 당시의 상태에서 오디오 교체 정도의 경미한 변경만 있는 차량입니다.",d_custom_general:"오리지널 차량에 부품을 추가하거나 변경한 차량입니다. 개조 내용은 인증을 받지 않았습니다.",d_custom_certified:"오리지널 차량에 부품을 추가하거나 변경한 차량입니다. 커스터마이즈를 진행한 숍이 그 내용을 인증합니다.",d_restored_original:"문제가 있던 부분을 완전히 수리해 오리지널 상태로 복원한 차량입니다. 비순정 부품이 포함될 수 있습니다.",d_restored_restomod:"오리지널이 아닙니다. 문제가 있던 부분을 완전히 수리하고, 성능이 더 높은 부품으로 완성도를 끌어올린 차량입니다(레스토모드).",
  c_k:"컨셉 · 자동차",c_h:"직접 보지 않고도 믿고 살 수 있는 일본 자동차.",
@@ -378,6 +393,7 @@ es:{
  orig:"Original (japonés)",trl:"Traducción",machine:"Traducción automática solo para esta demo. El sitio real usa traducciones revisadas y un diccionario de términos de automoción.",
  back:"Volver a coches",
  q_a:"Vehículo",q_b:"Costes en Japón",q_c:"Transporte internacional",q_d:"Costes en {d}",l_docs:"Documentos de exportación y baja",l_inland:"Transporte interno al puerto",l_expcust:"Despacho de aduana de exportación",l_thc:"Manipulación portuaria en Japón",l_pre:"Inspección previa al embarque (obligatoria en este país)",l_freight:"Flete marítimo (RoRo)",l_ins:"Seguro marítimo",l_duty:"Arancel de importación",l_vat:"IVA / impuesto sobre ventas",l_clear:"Tasas portuarias y agente de aduanas",l_comp:"Homologación y matriculación (estimado)",l_deliv:"Entrega del puerto a su domicilio",l_agent:"Honorarios del agente local",sub_port:"Total entregado en el puerto de {d}",sub_door:"Total estimado hasta su puerta",tag_fix:"Fijo",tag_est:"Estimado",excl:"No incluido: extras opcionales (p. ej., garantía ampliada), impuesto de circulación y seguro tras la matriculación, permisos de importación personal cuando se exijan.",costnote:"Todos los importes son valores de ejemplo para la demo. Los importes reales los facilitarán los socios de exportación y los agentes de aduanas locales.",row_port:"Hasta el puerto de {d}",row_door:"Hasta su puerta (est.)",
+ g1:"Estado y fotos",g2:"Modificaciones y categoría",g3:"Precio y pago",g4:"Envío y entrega",g5:"Importación y documentos",g6:"Postventa y vendedor",q1:"Envíeme más fotos o un vídeo de una zona concreta (p. ej., compartimento del motor, bajos).",q2:"¿Ha tenido el coche algún accidente o reparación? Explíquelo con detalle.",q3:"¿Es correcto el kilometraje? ¿Hay alguna prueba?",q4:"¿Hay testigos encendidos, fugas o problemas mecánicos?",q5:"¿Podemos hacer una videollamada para que me enseñe el coche?",q6:"¿Hay historial de mantenimiento?",q7:"¿Qué piezas se han cambiado o modificado? ¿Se incluyen las piezas originales?",q8:"¿Quién hizo la modificación o restauración? ¿Hay facturas o un certificado?",q9:"¿Es negociable el precio?",q10:"¿Hay algún coste que no aparezca en el precio total?",q11:"¿Qué formas de pago aceptan? ¿Se mantiene mi pago a salvo hasta el envío?",q12:"¿Qué tipo de cambio se usa para el precio convertido?",q13:"¿Cuánto tarda en enviarse y cuánto en llegar?",q14:"¿Pueden enviarlo a un puerto o dirección cercana? ¿Puedo seguir el envío?",q15:"¿Puedo incluir objetos personales o repuestos dentro del coche?",q16:"¿Se puede importar y matricular este coche en mi país? ¿Qué documentos hacen falta?",q17:"¿Necesito un agente local? ¿Pueden recomendarme uno?",q18:"¿Necesitará cambios para pasar la inspección en mi país (p. ej., velocímetro, luces)?",q19:"¿La titularidad está clara, sin préstamo ni gravamen? ¿Qué documentos recibiré?",q20:"¿Hay garantía, seguro de transporte o política de devolución?",q21:"¿Está verificado el vendedor? ¿Hay alguien que hable mi idioma?",inq_title_car:"Consulta sobre este coche",inq_title:"Contacto",inq_lead:"Elija las preguntas que quiere que respondamos. Las enviamos al vendedor en japonés y le mostramos la respuesta en su idioma.",f_type:"¿Qué necesita?",ty_quote:"Solicitar presupuesto",ty_question:"Pregunta sobre el coche",ty_general:"Pregunta general",f_name:"Su nombre",f_email:"Correo electrónico",f_country:"Su país",f_lang:"Idioma de respuesta",f_pick:"Preguntas frecuentes de compradores internacionales (elija las que quiera)",f_other:"Otras preguntas o comentarios",f_ph:"Escriba cualquier otra cosa que quiera saber.",f_submit:"Enviar consulta",f_done:"Consulta preparada (demo)",f_done_d:"Solo demo: no se ha enviado nada. En el sitio real, sus preguntas llegan al vendedor en japonés y las respuestas vuelven en su idioma.",f_seller_sees:"Lo que recibirá el vendedor (traducido automáticamente al japonés)",f_none:"No ha seleccionado ninguna pregunta.",ask:"Hacer una pregunta",fab:"Hacer una pregunta",about:"Sobre este coche",cur:"Moneda",fx_note:"Convertido desde USD a 1 USD = {r} {c} (tipo de ejemplo, {d}). El sitio real usa el tipo actual, actualizado a diario.",
  origin:"Tipo de vehículo",dom:"Modelo oficial del mercado japonés",par:"Importación paralela",par_note:"Importado a Japón fuera del canal oficial del fabricante. Se indica el mercado de origen.",mkt:"Mercado de origen",
  category:"Categoría",cat_stock:"Modelo de serie (Stock)",cat_custom:"Modelo personalizado",cat_restored:"Modelo restaurado",sub_original:"Original",sub_base:"Modelo base",sub_general:"General",sub_certified:"Certificado",sub_restomod:"Restomod",d_stock_original:"Casi exactamente como lo vendió el concesionario oficial, sin modificaciones.",d_stock_base:"Como lo vendió el concesionario oficial, con solo cambios menores, como sustituir el equipo de audio.",d_custom_general:"El coche original con piezas añadidas o cambiadas. Las modificaciones no están certificadas.",d_custom_certified:"El coche original con piezas añadidas o cambiadas. Las modificaciones las certifica el taller que las realizó.",d_restored_original:"Zonas con problemas reparadas por completo y restauradas a su estado original. Puede incluir piezas no originales.",d_restored_restomod:"No es original: zonas con problemas reparadas por completo y reconstruidas con piezas de mayor rendimiento, para un vehículo más refinado y de mayor calidad (restomod).",
  c_k:"Concepto · Coches",c_h:"Coches japoneses en los que puede confiar, sin verlos en persona.",
@@ -423,6 +439,7 @@ ar:{
  orig:"النص الأصلي (ياباني)",trl:"الترجمة",machine:"ترجمة آلية لهذا العرض فقط. يستخدم الموقع الحقيقي ترجمات مراجَعة وقاموس مصطلحات السيارات.",
  back:"العودة إلى السيارات",
  q_a:"السيارة",q_b:"التكاليف داخل اليابان",q_c:"الشحن الدولي",q_d:"التكاليف في {d}",l_docs:"مستندات التصدير وإلغاء التسجيل",l_inland:"النقل الداخلي إلى الميناء",l_expcust:"التخليص الجمركي للتصدير",l_thc:"مناولة الميناء في اليابان",l_pre:"الفحص قبل الشحن (إلزامي في هذا البلد)",l_freight:"الشحن البحري (RoRo)",l_ins:"التأمين البحري",l_duty:"رسوم الاستيراد الجمركية",l_vat:"ضريبة القيمة المضافة / المبيعات",l_clear:"رسوم الميناء ومخلّص الجمارك",l_comp:"الفحص والتسجيل (تقديري)",l_deliv:"التوصيل من الميناء إليك",l_agent:"أتعاب الوكيل المحلي",sub_port:"الإجمالي حتى ميناء {d}",sub_door:"الإجمالي التقديري حتى باب منزلك",tag_fix:"ثابت",tag_est:"تقديري",excl:"غير مشمول: الإضافات الاختيارية (مثل الضمان الممتد)، ورسوم السيارة والتأمين بعد التسجيل، وتصاريح الاستيراد الشخصية عند الاقتضاء.",costnote:"جميع المبالغ قيم تجريبية للعرض فقط. ستأتي المبالغ الفعلية من شركاء التصدير ومخلّصي الجمارك المحليين.",row_port:"حتى ميناء {d}",row_door:"حتى بابك (تقديري)",
+ g1:"الحالة والصور",g2:"التعديلات والفئة",g3:"السعر والدفع",g4:"الشحن والتسليم",g5:"الاستيراد والمستندات",g6:"ما بعد الشراء والبائع",q1:"أرسلوا لي صورًا أو فيديو إضافيًا لمنطقة معيّنة (مثل حجرة المحرك أو أسفل السيارة).",q2:"هل تعرضت السيارة لحادث أو إصلاح؟ يرجى التوضيح بالتفصيل.",q3:"هل المسافة المقطوعة دقيقة؟ وهل يوجد ما يثبت ذلك؟",q4:"هل توجد أضواء تحذير أو تسريبات أو مشاكل ميكانيكية؟",q5:"هل يمكن إجراء مكالمة فيديو لتُريني السيارة؟",q6:"هل توجد سجلات صيانة؟",q7:"ما القطع التي تم استبدالها أو تعديلها؟ وهل تُرفق القطع الأصلية؟",q8:"من أجرى التعديل أو الترميم؟ وهل توجد فواتير أو شهادة؟",q9:"هل السعر قابل للتفاوض؟",q10:"هل توجد تكاليف غير ظاهرة في السعر الإجمالي؟",q11:"ما طرق الدفع المقبولة؟ وهل يُحفظ مبلغي بأمان حتى الشحن؟",q12:"ما سعر الصرف المستخدم في السعر المحوّل؟",q13:"كم يستغرق الشحن، وكم يستغرق الوصول؟",q14:"هل يمكن الشحن إلى ميناء أو عنوان قريب مني؟ وهل يمكنني تتبّع الشحنة؟",q15:"هل يمكنني وضع أغراض شخصية أو قطع غيار داخل السيارة؟",q16:"هل يمكن استيراد هذه السيارة وتسجيلها في بلدي؟ وما المستندات المطلوبة؟",q17:"هل أحتاج إلى وكيل محلي؟ وهل يمكنكم ترشيح أحد؟",q18:"هل تحتاج السيارة إلى تعديلات لاجتياز الفحص في بلدي (مثل العداد والإضاءة)؟",q19:"هل الملكية واضحة دون قرض أو رهن؟ وما المستندات التي سأستلمها؟",q20:"هل يوجد ضمان أو تأمين شحن أو سياسة إرجاع؟",q21:"هل البائع موثّق؟ وهل يوجد من يتحدث لغتي؟",inq_title_car:"استفسار عن هذه السيارة",inq_title:"اتصل بنا",inq_lead:"اختر الأسئلة التي تريد الإجابة عنها. نرسلها إلى البائع باليابانية ونعرض لك الرد بلغتك.",f_type:"ماذا تحتاج؟",ty_quote:"طلب عرض سعر",ty_question:"سؤال عن السيارة",ty_general:"سؤال عام",f_name:"اسمك",f_email:"البريد الإلكتروني",f_country:"بلدك",f_lang:"لغة الرد",f_pick:"أسئلة يطرحها المشترون من الخارج كثيرًا (اختر ما تريد)",f_other:"أسئلة أو ملاحظات أخرى",f_ph:"اكتب أي شيء آخر تريد معرفته.",f_submit:"إرسال الاستفسار",f_done:"الاستفسار جاهز (عرض تجريبي)",f_done_d:"عرض تجريبي فقط: لم يُرسل شيء فعليًا. في الموقع الحقيقي تصل أسئلتك إلى البائع باليابانية وتعود الردود بلغتك.",f_seller_sees:"ما سيستلمه البائع (مترجم آليًا إلى اليابانية)",f_none:"لم يتم اختيار أي سؤال.",ask:"اطرح سؤالًا",fab:"اطرح سؤالًا",about:"عن هذه السيارة",cur:"العملة",fx_note:"محوّل من USD بسعر 1 USD = {r} {c} (سعر تجريبي، {d}). يستخدم الموقع الحقيقي السعر الحالي ويحدّثه يوميًا.",
  origin:"نوع السيارة",dom:"سيارة رسمية مباعة في السوق الياباني",par:"استيراد موازٍ",par_note:"سيارة استُوردت إلى اليابان من خارج القناة الرسمية للمصنّع. يُذكر السوق الأصلي.",mkt:"السوق الأصلي",
  category:"الفئة",cat_stock:"طراز أصلي (Stock)",cat_custom:"طراز معدّل",cat_restored:"طراز مُرمَّم",sub_original:"أصلي",sub_base:"الطراز الأساسي",sub_general:"عام",sub_certified:"معتمد",sub_restomod:"ريستومود",d_stock_original:"تقريبًا كما بيعت لدى الوكيل الرسمي، دون أي تعديل.",d_stock_base:"كما بيعت لدى الوكيل الرسمي، مع تغييرات طفيفة فقط مثل استبدال نظام الصوت.",d_custom_general:"السيارة الأصلية مع قطع مضافة أو مبدّلة. التعديلات غير معتمدة.",d_custom_certified:"السيارة الأصلية مع قطع مضافة أو مبدّلة. تعتمد الورشة التي نفّذت التعديلات هذه التعديلات.",d_restored_original:"تم إصلاح المواضع المتضررة بالكامل وترميمها إلى الحالة الأصلية. وقد تشمل قطعًا غير أصلية.",d_restored_restomod:"ليست أصلية: تم إصلاح المواضع المتضررة بالكامل وإعادة بنائها بقطع أعلى أداءً، للحصول على مركبة أكثر إتقانًا وجودة (ريستومود).",
  c_k:"الفكرة · السيارات",c_h:"سيارات يابانية يمكنك الوثوق بها دون رؤيتها شخصيًا.",
@@ -442,7 +459,11 @@ let LANG=localStorage.getItem("av_lang")||"en";
 const t=(k,v)=>{let s=(T[LANG]&&T[LANG][k])??T.en[k]??k;if(v)for(const x in v)s=s.replace(new RegExp("\\{"+x+"\\}","g"),v[x]);return s;};
 const tm=(grp,k)=>((T[LANG]&&T[LANG][grp]&&T[LANG][grp][k])??T.en[grp][k]??k);
 const locale=()=>({en:"en-US",ja:"ja-JP",zh:"zh-CN",ko:"ko-KR",es:"es-ES",ar:"en-US"}[LANG]);
-const fmt=n=>"$"+n.toLocaleString("en-US");
+/* currency: prices are stored in USD and converted at display time. RATES ARE SAMPLE VALUES. */
+const RATES={USD:1,JPY:155,EUR:0.92,GBP:0.79,AUD:1.52,CAD:1.37,NZD:1.66,AED:3.67,THB:35,KRW:1400,CNY:7.2};
+const RATE_DATE="2026-12-16";
+let CURR=localStorage.getItem("av_cur")||"USD";if(!RATES[CURR])CURR="USD";
+const fmt=n=>new Intl.NumberFormat(locale(),{style:"currency",currency:CURR,maximumFractionDigits:0}).format(Math.round(n*RATES[CURR]));
 const kmf=n=>n.toLocaleString(locale())+" km";
 function applyLang(){const l=LANGS.find(x=>x[0]===LANG)||LANGS[0];document.documentElement.lang=l[0];document.documentElement.dir=l[2];}
 
@@ -526,7 +547,9 @@ function renderChrome(){
  $("#demobar").textContent=t("demo");
  const nav=[["cars","nav_cars"],["parts","nav_parts"],["guide","nav_guide"],["trust","nav_trust"]];
  $("#nav").innerHTML=nav.map(n=>`<a href="#/${n[0]}" data-k="${n[0]}" ${n[0]==="trust"?'class="minor"':""}>${t(n[1])}</a>`).join("")
+  +`<select id="cursel" aria-label="Currency">${Object.keys(RATES).map(c=>`<option ${c===CURR?"selected":""}>${c}</option>`).join("")}</select>`
   +`<select id="langsel" aria-label="Language">${LANGS.map(l=>`<option value="${l[0]}" ${l[0]===LANG?"selected":""}>${l[1]}</option>`).join("")}</select>`;
+ $("#cursel").onchange=e=>{CURR=e.target.value;localStorage.setItem("av_cur",CURR);route();};
  $("#langsel").onchange=e=>{LANG=e.target.value;localStorage.setItem("av_lang",LANG);route();};
 }
 
@@ -563,7 +586,7 @@ function home(){
   <form class="searchbar" id="hs">
    <div><label>${t("make")}</label><select id="hmake"><option value="">${t("all")}</option>${makes.map(m=>`<option>${m}</option>`).join("")}</select></div>
    <div><label>${t("body")}</label><select id="hbody"><option value="">${t("any")}</option>${bodies.map(m=>`<option value="${m}">${tm("bd",m)}</option>`).join("")}</select></div>
-   <div><label>${t("max_price")}</label><select id="hprice"><option value="">${t("any")}</option><option value="30000">$30,000</option><option value="60000">$60,000</option><option value="100000">$100,000</option></select></div>
+   <div><label>${t("max_price")}</label><select id="hprice"><option value="">${t("any")}</option>${[30000,60000,100000].map(v=>`<option value="${v}">${fmt(v)}</option>`).join("")}</select></div>
    <div><label>${t("ship_to")}</label><select id="hdest">${Object.keys(DEST).map(d=>`<option ${d===destSaved()?"selected":""}>${d}</option>`).join("")}</select></div>
    <div style="align-self:end"><button class="btn" type="submit">${t("search")}</button></div>
   </form>
@@ -669,7 +692,7 @@ function detail(id){
     <label class="lbl">${t("ship_to")}</label>
     <select id="dest">${Object.keys(DEST).map(d=>`<option ${d===destSaved()?"selected":""}>${d}</option>`).join("")}</select>
     <div class="quote" id="quote"></div>
-    <button class="btn block" id="inq">${t("request")}</button><p class="note" id="inqmsg"></p>
+    <a class="btn block" href="#/inquiry/${c.id}">${t("request")}</a><a class="btn ghost block" style="margin-top:8px" href="#/inquiry/${c.id}?q=1">${t("ask")}</a>
    </aside>
   </div>
  </div>`;
@@ -688,11 +711,44 @@ function detail(id){
    <div class="qg">${t("q_d",{d:dn})}</div>${k.D.map(x=>L(x[0],x[1],"e")).join("")}
    <div class="row2 total"><span>${t("sub_door")}</span><span>${fmt(k.door)}</span></div>
    <div class="note">${t("transit",{d:d.days})}</div>${d.agent?`<div class="note warn">${t("agent_warn")}</div>`:""}
-   <div class="note">${t("excl")}</div><div class="note">${t("costnote")}</div>
+   <div class="note">${t("excl")}</div><div class="note">${t("costnote")}</div>${CURR!=="USD"?`<div class="note">${t("fx_note",{r:RATES[CURR],c:CURR,d:RATE_DATE})}</div>`:""}
    <ul class="steps"><li>${t("st1")}</li><li>${t("st2")}</li><li>${t("st3")}</li></ul>`;
   $("#ovs").innerHTML=tr(t("imp")+" — "+dn,impBadge(c,dn))+tr(t("steer"),c.steer==="LHD"?t("lhd"):t("rhd"))+tr(t("odo"),t("yes"))+tr(t("shaken"),c.shaken);};
  $("#dest").onchange=q;q();paint();
- $("#inq").onclick=()=>{$("#inqmsg").textContent=t("req_msg");};
+}
+
+function inquiry(id){
+ const c=CARS.find(x=>x.id===id),qs=new URLSearchParams((location.hash.split("?")[1])||"");
+ const dest=destSaved();
+ const GROUPS=[[1,[1,2,3,4,5,6]],[2,[7,8]],[3,[9,10,11,12]],[4,[13,14,15]],[5,[16,17,18,19]],[6,[20,21]]];
+ const type=qs.get("q")?"question":(c?"quote":"general");
+ $("#app").innerHTML=`<div class="wrap detail"><div class="crumbs"><a href="#/cars"><u>${t("nav_cars")}</u></a> / ${t(c?"inq_title_car":"inq_title")}</div>
+ <div class="detail-grid"><div>
+  <h1 style="margin:0 0 6px">${t(c?"inq_title_car":"inq_title")}</h1><p style="color:var(--mute);margin:0 0 20px">${t("inq_lead")}</p>
+  <form id="inqf" class="inqf">
+   <fieldset><legend>${t("f_type")}</legend>
+    ${["quote","question","general"].map(k=>`<label class="opt"><input type="radio" name="ty" value="${k}" ${k===type?"checked":""}> ${t("ty_"+k)}</label>`).join("")}</fieldset>
+   <div class="two"><div><label>${t("f_name")}</label><input type="text" required id="fn"></div><div><label>${t("f_email")}</label><input type="email" required id="fe"></div>
+    <div><label>${t("f_country")}</label><select id="fc">${Object.keys(DEST).map(d=>`<option ${d===dest?"selected":""}>${d}</option>`).join("")}</select></div>
+    <div><label>${t("f_lang")}</label><select id="fl">${LANGS.map(l=>`<option value="${l[0]}" ${l[0]===LANG?"selected":""}>${l[1]}</option>`).join("")}</select></div></div>
+   <h3 style="margin:22px 0 4px">${t("f_pick")}</h3>
+   ${GROUPS.map(([g,qs2])=>`<fieldset><legend>${t("g"+g)}</legend>${qs2.map(n=>`<label class="opt"><input type="checkbox" value="${n}"> ${t("q"+n)}</label>`).join("")}</fieldset>`).join("")}
+   <div style="margin-top:14px"><label>${t("f_other")}</label><textarea id="fm" rows="4" placeholder="${t("f_ph")}"></textarea></div>
+   <button class="btn" type="submit" style="margin-top:14px">${t("f_submit")}</button>
+  </form><div id="inqres"></div>
+ </div>
+ <aside class="panel">${c?`<b>${t("about")}</b><h1 style="font-size:18px;margin:6px 0">${c.year} ${c.make} ${c.model}</h1><div class="psub">${c.grade} · ${kmf(c.km)}</div>
+   <img src="${photo(c,0)}" alt="" style="width:100%;border-radius:2px;margin:10px 0"><div class="row2" style="display:flex;justify-content:space-between"><span>${t("fob")}</span><b>${fmt(c.fob)}</b></div>
+   <div class="row2" style="display:flex;justify-content:space-between"><span>${t("row_port",{d:dest})}</span><b>${fmt(costs(c,dest).port)}</b></div>
+   <div class="row2" style="display:flex;justify-content:space-between"><span>${t("row_door")}</span><b>${fmt(costs(c,dest).door)}</b></div>
+   ${CURR!=="USD"?`<p class="note">${t("fx_note",{r:RATES[CURR],c:CURR,d:RATE_DATE})}</p>`:""}`:`<p>${t("inq_lead")}</p>`}</aside></div></div>`;
+ $("#inqf").onsubmit=e=>{e.preventDefault();
+  const picked=[...document.querySelectorAll('#inqf input[type=checkbox]:checked')].map(x=>+x.value);
+  const ja=picked.map(n=>`<li>${T.ja["q"+n]}</li>`).join("");
+  const msg=$("#fm").value.trim();
+  $("#inqres").innerHTML=`<div class="done"><b>${t("f_done")}</b><p>${t("f_done_d")}</p><h4>${t("f_seller_sees")}</h4>
+   ${(picked.length||msg)?`<ul lang="ja">${ja}${msg?`<li>${esc(msg)}</li>`:""}</ul>`:`<p class="note">${t("f_none")}</p>`}</div>`;
+  $("#inqres").scrollIntoView({behavior:"smooth"});};
 }
 
 function parts(){
@@ -723,13 +779,14 @@ function trust(){
 
 /* ---------------- router ---------------- */
 function route(){
- applyLang();renderChrome();
+ applyLang();renderChrome();$("#fab").textContent="✉ "+t("fab");
  const [path]=(location.hash||"#/").slice(1).split("?");const p=path.split("/").filter(Boolean);const k=p[0]||"";
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.k===k));
  window.scrollTo(0,0);
  if(!k)home();
  else if(k==="cars"&&p[1])detail(p[1]);
  else if(k==="cars")listing();
+ else if(k==="inquiry")inquiry(p[1]);
  else if(k==="trust")trust();
  else if(k==="parts")parts();
  else if(k==="guide"||k==="experience")guide();

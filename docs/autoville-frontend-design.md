@@ -2,6 +2,7 @@
 
 対象: 海外のお客様が見る画面のみ。販売店向け・運営向けの管理画面は対象外。
 車の販売ページ(探す〜詳細〜写真)の進み方は `docs/autoville-carsensor-flow.md` に詳しく書いた。
+為替換算と問い合わせ窓口(質問項目)は `docs/autoville-inquiry-design.md` に、車以外の費用は `docs/autoville-cost-design.md` に書いた。
 元の資料: 音声メモ(2026-12-16)、`docs/autoville-design.md`、`autoville-demo/`(動くデモ)。
 印: `【確定】`=発言どおり、`【提案】`=私の案、`【要確認】`=未決。
 
