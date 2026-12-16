@@ -575,7 +575,8 @@ function shopPhoto(sh,i){
 }
 /* SAMPLE: who took the photos. Real data comes from the seller / AUTOVILLE. */
 const WHO=["seller","av","third"];
-const photoWho=(seed)=>t("ph_w_"+WHO[seed%3]);
+const NAMES=["Taro Yamada","Hanako Sato","Kenji Suzuki","Yuki Tanaka","Ken Ito","Aya Nakamura","Ryo Kobayashi"];
+const photoWho=(seed)=>NAMES[seed%NAMES.length]+" ("+t("ph_w_"+WHO[seed%3])+")";
 const shopOf=c=>SHOPS.find(x=>x.name===c.shop);
 const yearsIn=sh=>NOW_YEAR-sh.founded;
 const stars=r=>"★".repeat(Math.round(r))+"☆".repeat(5-Math.round(r));
